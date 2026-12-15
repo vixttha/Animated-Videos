@@ -1,0 +1,39 @@
+{
+  "branch_id": "br_c11855cccdc045d9a0ebb7cc2cef674e",
+  "changed_records": [
+    {
+      "after": "2c82e6958b743dda634783e11d93b85fba8d6252",
+      "before": "293797b43e256021da809714e3dd63d78e3f1c59",
+      "path": "branches/records/br_c11855cccdc045d9a0ebb7cc2cef674e.json"
+    },
+    {
+      "after": "9ae66f2c2e7b9d7b8629b49c5c23f8060aa692d4",
+      "before": null,
+      "path": "history/events/evt_02375b0203594643967559591d637eee.json"
+    }
+  ],
+  "expected_head": "10651a35b1632a70183753cb5f50d0f35f9664e1",
+  "id": "op_bccd68cd748b48fd8881634ee2fd76e5",
+  "intent_head": "6b018a0da5b570ebc36dfa2803c402dcb78f09cf",
+  "kind": "metadata",
+  "limitations": [],
+  "observed_head": "10651a35b1632a70183753cb5f50d0f35f9664e1",
+  "observed_refs": {
+    "A.R.C.H": "10651a35b1632a70183753cb5f50d0f35f9664e1",
+    "BART": "fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+    "Provenistem": "c8f34df8de0146015ca4e2d12114ee520af3ed8c",
+    "README-HQ": "d33751a14af4c3eaf2f6f2558cd4d5b350490350",
+    "main": "9335fdf77d64a466bb684d3ecc84234562f41ade",
+    "readme-publication/v0.0.1": "c26bc544efebf0a4bc591b26cd76a92dcc267ccd"
+  },
+  "observed_tree": "c3cf6802626b175073a44e8bd4055b80a26d00f1",
+  "operation": "context_decision",
+  "outcome": "verified",
+  "previous_receipt_id": null,
+  "readback_reference": "historical isolated Git effect tree and current unrelated ref readback",
+  "record_type": "receipt",
+  "recorded_at": "2026-12-15T06:54:36.149067+00:00",
+  "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+  "request_id": "op_a894114f6a714628b3bf07809a46ef3e",
+  "schema_version": 1
+}

@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;Animated&#45;Videos
 
-Source head: 6b018a0da5b570ebc36dfa2803c402dcb78f09cf
+Source head: 10651a35b1632a70183753cb5f50d0f35f9664e1
 
-Generated: 2026&#45;12&#45;15T06&#58;54&#58;35&#46;808020&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T06&#58;54&#58;36&#46;149067&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -31,7 +31,7 @@ Recorded branch events: 8. Use the machine-readable index, historical_timeline (
 
 Observation configuration: manual | External triggering: not established by saved view
 
-Live inventory: unverified by saved view | Pending operations: 1
+Live inventory: unverified by saved view | Pending operations: 0
 
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
@@ -55,7 +55,7 @@ Search the JSON index or use the read-only library helper to filter independent 
 | Branch / canonical record | Presence / freshness | Purpose / disposition / historical role | Activity / completion / integration / restrictions | Evidence / history |
 | --- | --- | --- | --- | --- |
 | [A&#46;R&#46;C&#46;H](../branches/records/br_5edb3dcbee084795a640e4b176d05e12.json) (canonical system branch) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_fad0af8989194162ad042846497212d9.json) · tip 649442ace49182882214f0fdf304985717e3680e · [discovered](../history/events/evt_7cdbedc635ed414e9d281336e61037b2.json) · 1 event(s) |
-| [BART](../branches/records/br_c11855cccdc045d9a0ebb7cc2cef674e.json) | present / fresh / identity observed / metadata_operation_reconciliation_required | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_fad0af8989194162ad042846497212d9.json) · tip fae54ebc84eddf921277b92e5afb9b2305bc9f41 · [context](../history/events/evt_02375b0203594643967559591d637eee.json) · 2 event(s) · [Unresolved metadata operation](../operations/requests/op_a894114f6a714628b3bf07809a46ef3e.json) · [Context](../history/events/evt_02375b0203594643967559591d637eee.json): Pinned asset engineering toolkit&#59; independent upstream product (recorded_current_revision) |
+| [BART](../branches/records/br_c11855cccdc045d9a0ebb7cc2cef674e.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_fad0af8989194162ad042846497212d9.json) · tip fae54ebc84eddf921277b92e5afb9b2305bc9f41 · [context](../history/events/evt_02375b0203594643967559591d637eee.json) · 2 event(s) · [Context](../history/events/evt_02375b0203594643967559591d637eee.json): Pinned asset engineering toolkit&#59; independent upstream product (recorded_current_revision) |
 | [main](../branches/records/br_7bf09a48e2a347548c499caf4a17fa57.json) (default branch) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_fad0af8989194162ad042846497212d9.json) · tip 9335fdf77d64a466bb684d3ecc84234562f41ade · [context](../history/events/evt_22fe595fbe2b4fec9ab5e920f3d34396.json) · 2 event(s) · [Context](../history/events/evt_22fe595fbe2b4fec9ab5e920f3d34396.json): Public studio homepage and authorized production entry point (recorded_current_revision) |
 | [Provenistem](../branches/records/br_036dbd36aad24067b56dc4209ad080d1.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_fad0af8989194162ad042846497212d9.json) · tip c8f34df8de0146015ca4e2d12114ee520af3ed8c · [discovered](../history/events/evt_eaa9992d641744d48367840d93aa47f8.json) · 1 event(s) |
 | [README&#45;HQ](../branches/records/br_b5f937c66d924807836625e153e83694.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_fad0af8989194162ad042846497212d9.json) · tip d33751a14af4c3eaf2f6f2558cd4d5b350490350 · [discovered](../history/events/evt_a31516f5d4d243d39b1881035de13e4c.json) · 1 event(s) |
