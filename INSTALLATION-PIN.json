@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "product": "README HQ",
+  "development_revision": "v0.0.7.9",
+  "distribution_version": "v0.0.7",
+  "upstream_repository": "vixttha/README-HQ",
+  "upstream_commit": "471938794058f70e931227cfb8acae3ac673327a",
+  "upstream_tree_sha": "80eaf9a7473c66b708ae305164562d63747ea1b2",
+  "upstream_package_path": "distribution",
+  "target_repository": "vixttha/Animated-Videos",
+  "target_branch": "README-HQ",
+  "source_files": 34,
+  "overlays": [
+    "INSTALLATION-PIN.json"
+  ],
+  "authorization": "Owner-directed download into own Animated-Videos repository; no official release authorization.",
+  "status": "Unpublished exact candidate snapshot; not an official release or qualified adoption. Preserve all upstream rights notices and do not represent staged permissions as effective publication."
+}
