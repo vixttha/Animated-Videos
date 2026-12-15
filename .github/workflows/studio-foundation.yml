@@ -16,7 +16,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       RUN_HEAD: ${{ github.sha }}
-      LIB: 792c4647fe7746206acf48627e82adaff1af7013
+      LIB: 792c4647fe7746206acf68627e82adaff1af7013
     steps:
       - name: Verify exact project and library revisions
         shell: bash
@@ -28,7 +28,7 @@ jobs:
           repo=json.loads(run("gh","api","repos/vixttha/Animated-Videos"))
           assert repo["id"]==1497344488 and repo["owner"]["login"]=="vixttha" and repo["default_branch"]=="main"
           base=pathlib.Path(os.environ["RUNNER_TEMP"])
-          for branch,sha in {"Provenistem":"c8f34df8de0146015ca4e2d12114ee520af3ed8c","README-HQ":"f0c94b9494b9cac642a7af23e9207cd176f5cff0","A.R.C.H":"649442ace49182882214f0fdf304985717e3680e"}.items():
+          for branch,sha in {"Provenistem":"c8f34df8de0146015ca4e2d12114ee520af3ed8c","README-HQ":"744e9ab3b803a17fb8ec4cfb0de1d3d3569d5e61","A.R.C.H":"649442ace49182882214f0fdf304985717e3680e"}.items():
               subprocess.run(["git","clone","--quiet","--single-branch","--branch",branch,"https://github.com/vixttha/Animated-Videos.git",str(base/branch)],check=True)
               actual=run("git","-C",str(base/branch),"rev-parse","HEAD")
               assert actual==sha,(branch,actual,sha)
@@ -136,7 +136,7 @@ jobs:
           repo="vixttha/Animated-Videos"; pid=1497344488
           auth="Owner request 2026-12-15: populate A.R.C.H and project foundation; context and manual inventory only"
           store=st.BareGitStore(base/"studio.git")
-          expected={"default_branch":"main","refs":{"main":"a30f5cb36c707a574d54777f4c29163dae0d41e8","BART":(base/"bart-head").read_text().strip(),"Provenistem":"c8f34df8de0146015ca4e2d12114ee520af3ed8c","README-HQ":"f0c94b9494b9cac642a7af23e9207cd176f5cff0","A.R.C.H":"649442ace49182882214f0fdf304985717e3680e"}}
+          expected={"default_branch":"main","refs":{"main":"a30f5cb36c707a574d54777f4c29163dae0d41e8","BART":(base/"bart-head").read_text().strip(),"Provenistem":"c8f34df8de0146015ca4e2d12114ee520af3ed8c","README-HQ":"744e9ab3b803a17fb8ec4cfb0de1d3d3569d5e61","A.R.C.H":"649442ace49182882214f0fdf304985717e3680e"}}
           assert st.inventory_heads(store)==expected
           m=st.load_tree(store.tree(store.head()))["manifest.json"]
           # Bounded owner-directed host attestation: bind exact repo, actor, operation, branch and actual local heads.
