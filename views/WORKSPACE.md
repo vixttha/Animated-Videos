@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 10651a35b1632a70183753cb5f50d0f35f9664e1
+Source head: 0fca8fe539e7052c99af64bb56b276f2dafbabf3
 
-Generated: 2026&#45;12&#45;15T06&#58;54&#58;36&#46;149067&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T06&#58;54&#58;36&#46;482026&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;15T06&#58;54&#58;34&#46;103693&#43;00
 
 Observation source: git&#58;bare
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -64,7 +64,7 @@ None recorded.
   - Recorded continuation at current revision: Choose first film concept before implementing production
   - Uncertainty: membership_not_evidenced
 - [Provenistem](../branches/records/br_036dbd36aad24067b56dc4209ad080d1.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip c8f34df8de0146015ca4e2d12114ee520af3ed8c
-  - Uncertainty: membership_not_evidenced
+  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [README&#45;HQ](../branches/records/br_b5f937c66d924807836625e153e83694.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip d33751a14af4c3eaf2f6f2558cd4d5b350490350
   - Uncertainty: membership_not_evidenced
 - [readme&#45;publication&#47;v0&#46;0&#46;1](../branches/records/br_cc3492c2a74f4f3dbc910ed3c32bc179.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip c26bc544efebf0a4bc591b26cd76a92dcc267ccd

@@ -1,0 +1,42 @@
+{
+  "actor": "vixttha",
+  "authority_reference": "Bounded owner instruction recorded for this repository and exact operation; no lifecycle, membership or policy change",
+  "authorization": "Owner request 2026-12-15: finish A.R.C.H population and close repository foundation; manual observation and branch context only",
+  "branch_id": "br_036dbd36aad24067b56dc4209ad080d1",
+  "expected_head": "0fca8fe539e7052c99af64bb56b276f2dafbabf3",
+  "expected_refs": {
+    "A.R.C.H": "0fca8fe539e7052c99af64bb56b276f2dafbabf3",
+    "BART": "fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+    "Provenistem": "c8f34df8de0146015ca4e2d12114ee520af3ed8c",
+    "README-HQ": "d33751a14af4c3eaf2f6f2558cd4d5b350490350",
+    "main": "9335fdf77d64a466bb684d3ecc84234562f41ade",
+    "readme-publication/v0.0.1": "c26bc544efebf0a4bc591b26cd76a92dcc267ccd"
+  },
+  "expected_tip": "c8f34df8de0146015ca4e2d12114ee520af3ed8c",
+  "expected_tree": "d56008edabf3133ee6ea81a901fe996fe8ad1d7f",
+  "id": "op_4dc4259b57604f3a97d0104597ab10a7",
+  "kind": "metadata",
+  "name": "Provenistem",
+  "operation": "context_decision",
+  "payload_digest": "eca986269c4c60f8f02a2330552b23af0485998d1d52bf108fa29726ef0cb575",
+  "planned_changes": [
+    {
+      "after": "dc39df283f7068bfb35504ad6bbe0438b55fbfb7",
+      "before": "1143bb5c9baf28bf51aa9a37106a7e43a76c0914",
+      "path": "branches/records/br_036dbd36aad24067b56dc4209ad080d1.json"
+    },
+    {
+      "after": "5a526e1cfeb7856bca9cfebbd6ded2a18cc65975",
+      "before": null,
+      "path": "history/events/evt_04507c458b644820aad9cbbd5514d7e2.json"
+    }
+  ],
+  "preservation_plan": "canonical metadata only; preserve every project ref and all prior records",
+  "preservation_ref": null,
+  "reason": "Owner-directed initial responsibilities and continuity; no production assignment",
+  "record_type": "request",
+  "recorded_at": "2026-12-15T06:54:36.482026+00:00",
+  "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+  "schema_version": 1,
+  "target_presence": "present"
+}
