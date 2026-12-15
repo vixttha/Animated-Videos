@@ -4,9 +4,9 @@ Derived navigation only. Canonical records remain authoritative.
 
 Repository: vixttha&#47;Animated&#45;Videos
 
-Source head: 10225bb97331534746dba6ca63c56a0d3a8877b8
+Source head: 6eea8c2b00b79afa892abdbfd4b73607911c925e
 
-Generated: 2026&#45;12&#45;15T06&#58;54&#58;38&#46;400003&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T06&#58;54&#58;38&#46;776676&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -31,7 +31,7 @@ Recorded branch events: 10. Use the machine-readable index, historical_timeline 
 
 Observation configuration: manual | External triggering: not established by saved view
 
-Live inventory: unverified by saved view | Pending operations: 0
+Live inventory: unverified by saved view | Pending operations: 1
 
 Scope: visible&#95;repository&#95;heads | Access: authorized&#95;visible
 
@@ -59,6 +59,6 @@ Search the JSON index or use the read-only library helper to filter independent 
 | [main](../branches/records/br_7bf09a48e2a347548c499caf4a17fa57.json) (default branch) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_fad0af8989194162ad042846497212d9.json) · tip 9335fdf77d64a466bb684d3ecc84234562f41ade · [context](../history/events/evt_22fe595fbe2b4fec9ab5e920f3d34396.json) · 2 event(s) · [Context](../history/events/evt_22fe595fbe2b4fec9ab5e920f3d34396.json): Public studio homepage and authorized production entry point (recorded_current_revision) |
 | [Provenistem](../branches/records/br_036dbd36aad24067b56dc4209ad080d1.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_fad0af8989194162ad042846497212d9.json) · tip c8f34df8de0146015ca4e2d12114ee520af3ed8c · [context](../history/events/evt_04507c458b644820aad9cbbd5514d7e2.json) · 2 event(s) · [Context](../history/events/evt_04507c458b644820aad9cbbd5514d7e2.json): Project&#45;owned ideas and feature library (recorded_current_revision) |
 | [README&#45;HQ](../branches/records/br_b5f937c66d924807836625e153e83694.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_fad0af8989194162ad042846497212d9.json) · tip d33751a14af4c3eaf2f6f2558cd4d5b350490350 · [context](../history/events/evt_eaa5e1590ad54ceea6115c62ee203806.json) · 2 event(s) · [Context](../history/events/evt_eaa5e1590ad54ceea6115c62ee203806.json): Independent documentation authoring and archive (recorded_current_revision) |
-| [readme&#45;publication&#47;v0&#46;0&#46;1](../branches/records/br_cc3492c2a74f4f3dbc910ed3c32bc179.json) | present / fresh / identity observed | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_fad0af8989194162ad042846497212d9.json) · tip c26bc544efebf0a4bc591b26cd76a92dcc267ccd · [discovered](../history/events/evt_8d20ab3294d94e5aac82eacfd6568fdf.json) · 1 event(s) |
+| [readme&#45;publication&#47;v0&#46;0&#46;1](../branches/records/br_cc3492c2a74f4f3dbc910ed3c32bc179.json) | present / fresh / identity observed / metadata_operation_reconciliation_required | Unknown / Unknown / Unknown | Unknown / Unknown / Unknown / Unknown | [Observation](../observations/runs/obs_fad0af8989194162ad042846497212d9.json) · tip c26bc544efebf0a4bc591b26cd76a92dcc267ccd · [discovered](../history/events/evt_8d20ab3294d94e5aac82eacfd6568fdf.json) · 1 event(s) · [Unresolved metadata operation](../operations/requests/op_780ae11b890e4c76b145a0ca7cec986e.json) |
 
 Each row links to the latest branch receipt and most recent event; the machine-readable index lists every recorded event and its evidence. Recorded classifications are not authenticated decisions.

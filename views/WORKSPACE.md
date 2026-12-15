@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 10225bb97331534746dba6ca63c56a0d3a8877b8
+Source head: 6eea8c2b00b79afa892abdbfd4b73607911c925e
 
-Generated: 2026&#45;12&#45;15T06&#58;54&#58;38&#46;400003&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T06&#58;54&#58;38&#46;776676&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;15T06&#58;54&#58;34&#46;103693&#43;00
 
 Observation source: git&#58;bare
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -74,4 +74,4 @@ None recorded.
   - Recorded continuation at current revision: Preserve frozen v0&#46;0&#46;1 archive&#59; no additional publication implied
   - Uncertainty: membership_not_evidenced
 - [readme&#45;publication&#47;v0&#46;0&#46;1](../branches/records/br_cc3492c2a74f4f3dbc910ed3c32bc179.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip c26bc544efebf0a4bc591b26cd76a92dcc267ccd
-  - Uncertainty: membership_not_evidenced
+  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
