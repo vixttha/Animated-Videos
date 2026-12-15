@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 649442ace49182882214f0fdf304985717e3680e
+Source head: 19c45e6dbd5b22ffb229a7cc0ed26d0dc65931e9
 
-Generated: 2026&#45;12&#45;15T06&#58;54&#58;34&#46;103693&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T06&#58;54&#58;34&#46;422822&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;15T06&#58;54&#58;34&#46;103693&#43;00
 
 Observation source: git&#58;bare
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -56,7 +56,7 @@ None recorded.
 - [BART](../branches/records/br_c11855cccdc045d9a0ebb7cc2cef674e.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip fae54ebc84eddf921277b92e5afb9b2305bc9f41
   - Uncertainty: membership_not_evidenced
 - [main](../branches/records/br_7bf09a48e2a347548c499caf4a17fa57.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 9335fdf77d64a466bb684d3ecc84234562f41ade
-  - Uncertainty: membership_not_evidenced
+  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [Provenistem](../branches/records/br_036dbd36aad24067b56dc4209ad080d1.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip c8f34df8de0146015ca4e2d12114ee520af3ed8c
   - Uncertainty: membership_not_evidenced
 - [README&#45;HQ](../branches/records/br_b5f937c66d924807836625e153e83694.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip d33751a14af4c3eaf2f6f2558cd4d5b350490350

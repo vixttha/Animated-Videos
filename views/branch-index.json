@@ -126,7 +126,9 @@
     },
     {
       "activity": "Unknown",
-      "attention": [],
+      "attention": [
+        "metadata_operation_reconciliation_required"
+      ],
       "bound_default_name": true,
       "classification_provenance": "recorded_not_authenticated",
       "completion": "Unknown",
@@ -168,6 +170,7 @@
       "observation_recorded_at": "2026-12-15T06:54:34.103693+00:00",
       "observation_source": "git:bare",
       "observed_activity": null,
+      "pending_metadata_operation_path": "operations/requests/op_76dd293452c147a190b16002b428736a.json",
       "possible_predecessors": [],
       "presence": "present",
       "previous_names": [],
@@ -373,7 +376,7 @@
       "tip": "c26bc544efebf0a4bc591b26cd76a92dcc267ccd"
     }
   ],
-  "canonical_digest": "b1c1d9d3db5dcfcba52a0d0d3f6bd5260642fc92c916a066148c9ce8144ce3e0",
+  "canonical_digest": "dd027fd772421877eee9ce63088d6b1678cfd83528e50bdf3b279132b3638932",
   "counts": {
     "absent": 0,
     "present": 6,
@@ -382,7 +385,7 @@
   },
   "coverage": "complete",
   "freshness": "fresh",
-  "generated_at": "2026-12-15T06:54:34.103693+00:00",
+  "generated_at": "2026-12-15T06:54:34.422822+00:00",
   "last_observed_at": "2026-12-15T06:54:34.103693+00:00",
   "last_successful_observation_at": "2026-12-15T06:54:34.103693+00:00",
   "last_successful_observation_id": "obs_fad0af8989194162ad042846497212d9",
@@ -412,11 +415,11 @@
     "latest_attempt_complete": true,
     "live_inventory": "unverified",
     "live_schedule": "unverified",
-    "pending_operations": 0
+    "pending_operations": 1
   },
   "repository": "vixttha/Animated-Videos",
   "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
-  "source_head": "649442ace49182882214f0fdf304985717e3680e",
+  "source_head": "19c45e6dbd5b22ffb229a7cc0ed26d0dc65931e9",
   "stale_after_seconds": 604800,
   "view_version": 1
 }
