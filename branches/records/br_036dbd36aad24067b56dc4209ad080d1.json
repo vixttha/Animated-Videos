@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Project-owned ideas and feature library",
+      "next_context": "Review initial catalog when choosing first film scope",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": "Future implementation and test evidence",
+      "source_references": [
+        {
+          "path": "ideas/INDEX.md",
+          "reference": "https://github.com/vixttha/Animated-Videos/blob/c8f34df8de0146015ca4e2d12114ee520af3ed8c/ideas/INDEX.md",
+          "revision": "c8f34df8de0146015ca4e2d12114ee520af3ed8c"
+        }
+      ],
+      "what_happened": "15 ideas and 24 proposed features validated; all ideas linked"
+    },
+    "event_id": "evt_04507c458b644820aad9cbbd5514d7e2",
+    "revision": "c8f34df8de0146015ca4e2d12114ee520af3ed8c"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-15T06:54:34.103693+00:00",
   "historical_role": "Unknown",

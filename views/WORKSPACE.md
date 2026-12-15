@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 0fca8fe539e7052c99af64bb56b276f2dafbabf3
+Source head: 1f4490f1bb4af554d8110f252c777724f54770a9
 
-Generated: 2026&#45;12&#45;15T06&#58;54&#58;36&#46;482026&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T06&#58;54&#58;36&#46;891341&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -64,6 +64,9 @@ None recorded.
   - Recorded continuation at current revision: Choose first film concept before implementing production
   - Uncertainty: membership_not_evidenced
 - [Provenistem](../branches/records/br_036dbd36aad24067b56dc4209ad080d1.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip c8f34df8de0146015ca4e2d12114ee520af3ed8c
+  - [Branch context](../history/events/evt_04507c458b644820aad9cbbd5514d7e2.json): Project&#45;owned ideas and feature library (recorded_current_revision)
+  - Recorded remaining context (does not discharge scope obligations): Future implementation and test evidence
+  - Recorded continuation at current revision: Review initial catalog when choosing first film scope
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [README&#45;HQ](../branches/records/br_b5f937c66d924807836625e153e83694.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip d33751a14af4c3eaf2f6f2558cd4d5b350490350
   - Uncertainty: membership_not_evidenced
