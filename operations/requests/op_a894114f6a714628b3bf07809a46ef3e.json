@@ -1,0 +1,42 @@
+{
+  "actor": "vixttha",
+  "authority_reference": "Bounded owner instruction recorded for this repository and exact operation; no lifecycle, membership or policy change",
+  "authorization": "Owner request 2026-12-15: finish A.R.C.H population and close repository foundation; manual observation and branch context only",
+  "branch_id": "br_c11855cccdc045d9a0ebb7cc2cef674e",
+  "expected_head": "9ec49a818bc2ee2b26072dc122a89fc99e67f06b",
+  "expected_refs": {
+    "A.R.C.H": "9ec49a818bc2ee2b26072dc122a89fc99e67f06b",
+    "BART": "fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+    "Provenistem": "c8f34df8de0146015ca4e2d12114ee520af3ed8c",
+    "README-HQ": "d33751a14af4c3eaf2f6f2558cd4d5b350490350",
+    "main": "9335fdf77d64a466bb684d3ecc84234562f41ade",
+    "readme-publication/v0.0.1": "c26bc544efebf0a4bc591b26cd76a92dcc267ccd"
+  },
+  "expected_tip": "fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+  "expected_tree": "a317c0b7db71c64c218c2fa2f8fb45cdfe2f1bf1",
+  "id": "op_a894114f6a714628b3bf07809a46ef3e",
+  "kind": "metadata",
+  "name": "BART",
+  "operation": "context_decision",
+  "payload_digest": "83652324281be5cc3974c249c4ea0776c33a134410d82cb6ae0e2a758b6e53a5",
+  "planned_changes": [
+    {
+      "after": "2c82e6958b743dda634783e11d93b85fba8d6252",
+      "before": "293797b43e256021da809714e3dd63d78e3f1c59",
+      "path": "branches/records/br_c11855cccdc045d9a0ebb7cc2cef674e.json"
+    },
+    {
+      "after": "9ae66f2c2e7b9d7b8629b49c5c23f8060aa692d4",
+      "before": null,
+      "path": "history/events/evt_02375b0203594643967559591d637eee.json"
+    }
+  ],
+  "preservation_plan": "canonical metadata only; preserve every project ref and all prior records",
+  "preservation_ref": null,
+  "reason": "Owner-directed initial responsibilities and continuity; no production assignment",
+  "record_type": "request",
+  "recorded_at": "2026-12-15T06:54:35.420664+00:00",
+  "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+  "schema_version": 1,
+  "target_presence": "present"
+}

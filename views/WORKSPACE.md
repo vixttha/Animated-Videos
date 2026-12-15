@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: ab71f0934bf53f1c5a9d8a73466a9945fcb7e81e
+Source head: 9ec49a818bc2ee2b26072dc122a89fc99e67f06b
 
-Generated: 2026&#45;12&#45;15T06&#58;54&#58;35&#46;115049&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T06&#58;54&#58;35&#46;420664&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;15T06&#58;54&#58;34&#46;103693&#43;00
 
 Observation source: git&#58;bare
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -54,7 +54,7 @@ None recorded.
 - [A&#46;R&#46;C&#46;H](../branches/records/br_5edb3dcbee084795a640e4b176d05e12.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 649442ace49182882214f0fdf304985717e3680e
   - Uncertainty: membership_not_evidenced
 - [BART](../branches/records/br_c11855cccdc045d9a0ebb7cc2cef674e.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip fae54ebc84eddf921277b92e5afb9b2305bc9f41
-  - Uncertainty: membership_not_evidenced
+  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [main](../branches/records/br_7bf09a48e2a347548c499caf4a17fa57.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 9335fdf77d64a466bb684d3ecc84234562f41ade
   - [Branch context](../history/events/evt_22fe595fbe2b4fec9ab5e920f3d34396.json): Public studio homepage and authorized production entry point (recorded_current_revision)
   - Recorded remaining context (does not discharge scope obligations): First film concept and production feasibility approval not yet given
