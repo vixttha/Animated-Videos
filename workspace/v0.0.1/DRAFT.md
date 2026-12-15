@@ -45,7 +45,7 @@ Independent branch tools keep distinct responsibilities and version lines; they 
 
 | Branch | Responsibility | Baseline |
 | --- | --- | --- |
-| [main](https://github.com/vixttha/Animated-Videos/tree/main) | Published project identity | Foundation |
+| `main` (published homepage) | Published project identity | Foundation |
 | [BART](https://github.com/vixttha/Animated-Videos/tree/BART) | Asset engineering | v0.0.3.4 development checkpoint; package 0.0.3 |
 | [Provenistem](https://github.com/vixttha/Animated-Videos/tree/Provenistem) | Ideas and features | Official v0.0.2.32 |
 | [A.R.C.H](https://github.com/vixttha/Animated-Videos/tree/A.R.C.H) | Repository library and workspace coordination | v0.0.1.4 integrated candidate |
