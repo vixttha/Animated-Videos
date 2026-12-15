@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "version": "v0.0.1",
+  "status": "published",
+  "target_repository": "vixttha/Animated-Videos",
+  "target_commit": "a30f5cb36c707a574d54777f4c29163dae0d41e8",
+  "prior_readme": "README.md",
+  "library_commit": "792c4647fe7746206acf68627e82adaff1af7013",
+  "library_version": "v0.1.11",
+  "selected_design": "studio-first",
+  "selection_file": "combinations/SELECTIONS.json",
+  "other_designs": "alternatives; not all applied",
+  "evidence": [
+    "https://github.com/vixttha/Animated-Videos/actions/runs/49478262844",
+    "https://github.com/vixttha/Animated-Videos/commit/c8f34df8de0146015ca4e2d12114ee520af3ed8c",
+    "https://github.com/vixttha/Animated-Videos/actions/runs/49481720630",
+    "https://github.com/vixttha/Animated-Videos/actions/runs/49482492008",
+    "https://github.com/vixttha/Animated-Videos/actions/runs/49482961729",
+    "https://github.com/vixttha/Animated-Videos/pull/1"
+  ],
+  "limits": [
+    "No film or rig exists",
+    "Public runner verified 118 distinct active technique records; not every planned technique is applied",
+    "First production action execution not checked",
+    "A.R.C.H canonical observation and context pending"
+  ],
+  "publication_commit": "9335fdf77d64a466bb684d3ecc84234562f41ade",
+  "owner_acceptance": {
+    "reference": "Owner reply, 2026-12-15: I approve of this",
+    "scope": "Initial project direction, Provenistem catalog and studio-first README design; reviewed draft remains pending final verification and explicit main integration decision.",
+    "reviewed_workspace_commit": "6f371c578335ca3d1d54abc9ec52c3321b28884c",
+    "reviewed_draft_blob": "b9eb5b6c2345f3d27f9f604f34193902fb6a386e"
+  },
+  "validation": {
+    "reference_checker": {
+      "result": "passed",
+      "profile": "reference",
+      "run_id": 49482492008,
+      "job_id": 152329167731,
+      "reviewed_workspace_commit": "27e47adc4c4f5377bb3ef2cf8924b1bb4d41e64e",
+      "isolated_candidate_commit": "00d5573cae2fc6f35c46614427cdebf332c1acff",
+      "draft_blob": "b9eb5b6c2345f3d27f9f604f34193902fb6a386e"
+    },
+    "linked_project_files": "Eight project file targets and pinned BART roadmap checked through GitHub readback",
+    "limits": "External link coverage and first action execution unchecked by native checker; rendered visual review not performed.",
+    "publication_review": {
+      "result": "passed",
+      "candidate_commit": "c26bc544efebf0a4bc591b26cd76a92dcc267ccd",
+      "run_id": 49482961729,
+      "job_id": 152330732076,
+      "artifact_id": 16852410880,
+      "artifact_retention_days": 30,
+      "viewports": [
+        1280,
+        390
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "readme_sha256": "82b67313adca9e5b2f6373a6588d51dcf20b19279d1bd75f67450114b0172834",
+      "visual_findings": "Four captured GitHub previews inspected; seven headings, four tables, distinct themes and no document or article overflow at either width. Mobile tables compact.",
+      "unchecked": "No film execution or full external-link audit claimed."
+    }
+  },
+  "publication_authorization": "Owner request 2026-12-15: Complete README v0.0.1 visual review, archive and publication; close foundation."
+}

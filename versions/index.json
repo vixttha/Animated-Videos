@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "version": "v0.0.1",
+      "status": "published",
+      "target_commit": "c26bc544efebf0a4bc591b26cd76a92dcc267ccd",
+      "publication_commit": "9335fdf77d64a466bb684d3ecc84234562f41ade",
+      "files": {
+        "README.md": "82b67313adca9e5b2f6373a6588d51dcf20b19279d1bd75f67450114b0172834",
+        "CHANGELOG.md": "748edf19fff331cb7a2d157ce686cac61bb482adf309d8fedf2581dadff5c569",
+        "EVIDENCE.json": "c402334b41f44a5869ed46f463c475f43331e7363207100c2f0dbc841370ff4d"
+      }
+    }
+  ]
+}
