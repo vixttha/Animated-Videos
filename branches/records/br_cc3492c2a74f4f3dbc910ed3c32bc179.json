@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-15T06:54:34.103693+00:00",
+  "historical_role": "Unknown",
+  "id": "br_cc3492c2a74f4f3dbc910ed3c32bc179",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_fad0af8989194162ad042846497212d9",
+  "last_seen": "2026-12-15T06:54:34.103693+00:00",
+  "name": "readme-publication/v0.0.1",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "c26bc544efebf0a4bc591b26cd76a92dcc267ccd"
+}

@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "BART",
+    "presence": "present",
+    "tip": "fae54ebc84eddf921277b92e5afb9b2305bc9f41"
+  },
+  "before": null,
+  "branch_id": "br_c11855cccdc045d9a0ebb7cc2cef674e",
+  "id": "evt_b2b2dbbbfd5d4e69867300860a55dbad",
+  "kind": "discovered",
+  "observation_id": "obs_fad0af8989194162ad042846497212d9",
+  "recorded_at": "2026-12-15T06:54:34.103693+00:00",
+  "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+  "schema_version": 1
+}

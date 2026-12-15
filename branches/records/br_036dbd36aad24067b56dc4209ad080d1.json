@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-15T06:54:34.103693+00:00",
+  "historical_role": "Unknown",
+  "id": "br_036dbd36aad24067b56dc4209ad080d1",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_fad0af8989194162ad042846497212d9",
+  "last_seen": "2026-12-15T06:54:34.103693+00:00",
+  "name": "Provenistem",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": false,
+  "tip": "c8f34df8de0146015ca4e2d12114ee520af3ed8c"
+}

@@ -1,0 +1,15 @@
+{
+  "after": {
+    "name": "README-HQ",
+    "presence": "present",
+    "tip": "d33751a14af4c3eaf2f6f2558cd4d5b350490350"
+  },
+  "before": null,
+  "branch_id": "br_b5f937c66d924807836625e153e83694",
+  "id": "evt_a31516f5d4d243d39b1881035de13e4c",
+  "kind": "discovered",
+  "observation_id": "obs_fad0af8989194162ad042846497212d9",
+  "recorded_at": "2026-12-15T06:54:34.103693+00:00",
+  "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+  "schema_version": 1
+}

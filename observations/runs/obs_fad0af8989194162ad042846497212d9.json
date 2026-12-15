@@ -1,0 +1,32 @@
+{
+  "coverage": "complete",
+  "expected_head": "649442ace49182882214f0fdf304985717e3680e",
+  "id": "obs_fad0af8989194162ad042846497212d9",
+  "limitations": [],
+  "pages": 1,
+  "provenance": {
+    "activity": {},
+    "completed_at": "2026-12-15T06:54:34.100716+00:00",
+    "metadata": {
+      "activity": "not_requested",
+      "integration": "not_requested",
+      "release": "not_requested"
+    },
+    "permission_scope": "authorized_visible",
+    "reference": "isolated bare Git heads; authority: Bounded owner instruction recorded for this repository and exact operation; no lifecycle, membership or policy change; actor: vixttha; request digest: 9f5c21cf8d02569397823d351e9bea697cfb0a2dc0bd34e63e940a6f41f058c2",
+    "scope": "visible_repository_heads",
+    "started_at": "2026-12-15T06:54:34.081143+00:00"
+  },
+  "recorded_at": "2026-12-15T06:54:34.103693+00:00",
+  "refs": {
+    "A.R.C.H": "649442ace49182882214f0fdf304985717e3680e",
+    "BART": "fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+    "Provenistem": "c8f34df8de0146015ca4e2d12114ee520af3ed8c",
+    "README-HQ": "d33751a14af4c3eaf2f6f2558cd4d5b350490350",
+    "main": "9335fdf77d64a466bb684d3ecc84234562f41ade",
+    "readme-publication/v0.0.1": "c26bc544efebf0a4bc591b26cd76a92dcc267ccd"
+  },
+  "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+  "schema_version": 1,
+  "source": "git:bare"
+}

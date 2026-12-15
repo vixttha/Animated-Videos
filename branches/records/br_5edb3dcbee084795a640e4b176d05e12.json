@@ -1,0 +1,22 @@
+{
+  "activity": "Unknown",
+  "completion": "Unknown",
+  "disposition": "Unknown",
+  "first_seen": "2026-12-15T06:54:34.103693+00:00",
+  "historical_role": "Unknown",
+  "id": "br_5edb3dcbee084795a640e4b176d05e12",
+  "identity_state": "observed",
+  "integration": "Unknown",
+  "last_observation": "obs_fad0af8989194162ad042846497212d9",
+  "last_seen": "2026-12-15T06:54:34.103693+00:00",
+  "name": "A.R.C.H",
+  "possible_predecessors": [],
+  "presence": "present",
+  "previous_names": [],
+  "purpose": "Unknown",
+  "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+  "restrictions": "Unknown",
+  "schema_version": 1,
+  "system_branch": true,
+  "tip": "649442ace49182882214f0fdf304985717e3680e"
+}
