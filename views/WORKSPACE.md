@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 5320ea8306d2faac826eb8fce6d64db1eca16f51
+Source head: ab71f0934bf53f1c5a9d8a73466a9945fcb7e81e
 
-Generated: 2026&#45;12&#45;15T06&#58;54&#58;34&#46;786064&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T06&#58;54&#58;35&#46;115049&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;15T06&#58;54&#58;34&#46;103693&#43;00
 
 Observation source: git&#58;bare
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -59,7 +59,7 @@ None recorded.
   - [Branch context](../history/events/evt_22fe595fbe2b4fec9ab5e920f3d34396.json): Public studio homepage and authorized production entry point (recorded_current_revision)
   - Recorded remaining context (does not discharge scope obligations): First film concept and production feasibility approval not yet given
   - Recorded continuation at current revision: Choose first film concept before implementing production
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - Uncertainty: membership_not_evidenced
 - [Provenistem](../branches/records/br_036dbd36aad24067b56dc4209ad080d1.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip c8f34df8de0146015ca4e2d12114ee520af3ed8c
   - Uncertainty: membership_not_evidenced
 - [README&#45;HQ](../branches/records/br_b5f937c66d924807836625e153e83694.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip d33751a14af4c3eaf2f6f2558cd4d5b350490350
