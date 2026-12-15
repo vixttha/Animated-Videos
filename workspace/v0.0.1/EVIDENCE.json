@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "version": "v0.0.1",
-  "status": "owner_approved_design_pending_final_validation",
+  "status": "owner_approved_design_reference_check_passed",
   "target_repository": "vixttha/Animated-Videos",
   "target_commit": "a30f5cb36c707a574d54777f4c29163dae0d41e8",
   "prior_readme": "README.md",
@@ -13,15 +13,16 @@
   "evidence": [
     "https://github.com/vixttha/Animated-Videos/actions/runs/49478262844",
     "https://github.com/vixttha/Animated-Videos/commit/c8f34df8de0146015ca4e2d12114ee520af3ed8c",
-    "https://github.com/vixttha/Animated-Videos/actions/runs/49481720630"
+    "https://github.com/vixttha/Animated-Videos/actions/runs/49481720630",
+    "https://github.com/vixttha/Animated-Videos/actions/runs/49482492008"
   ],
   "limits": [
     "No film or rig exists",
     "No rendered visual review or new production runtime evidence claimed",
     "Public runner verified all 118 distinct active technique records; effectiveness is unverified",
-    "Initial reference check detected ambiguous main link; corrected candidate requires fresh validation",
     "A.R.C.H bootstrap verified; first observation and context population still pending",
-    "No main publication performed"
+    "No main publication performed",
+    "Corrected draft passed native reference checker; visual review and first-action execution remain unchecked."
   ],
   "publication_commit": null,
   "owner_acceptance": {
@@ -29,5 +30,18 @@
     "scope": "Initial project direction, Provenistem catalog and studio-first README design; reviewed draft remains pending final verification and explicit main integration decision.",
     "reviewed_workspace_commit": "6f371c578335ca3d1d54abc9ec52c3321b28884c",
     "reviewed_draft_blob": "b9eb5b6c2345f3d27f9f604f34193902fb6a386e"
+  },
+  "validation": {
+    "reference_checker": {
+      "result": "passed",
+      "profile": "reference",
+      "run_id": 49482492008,
+      "job_id": 152329167731,
+      "reviewed_workspace_commit": "27e47adc4c4f5377bb3ef2cf8924b1bb4d41e64e",
+      "isolated_candidate_commit": "00d5573cae2fc6f35c46614427cdebf332c1acff",
+      "draft_blob": "b9eb5b6c2345f3d27f9f604f34193902fb6a386e"
+    },
+    "linked_project_files": "Eight project file targets and pinned BART roadmap checked through GitHub readback",
+    "limits": "External link coverage and first action execution unchecked by native checker; rendered visual review not performed."
   }
 }
