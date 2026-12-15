@@ -1,0 +1,2328 @@
+{
+  "schema_version": 1,
+  "target": "vixttha/Animated-Videos",
+  "target_commit": "a30f5cb36c707a574d54777f4c29163dae0d41e8",
+  "library_repository": "vixttha/README-HQ",
+  "library_branch": "README-Technique-Library",
+  "library_version": "v0.1.11",
+  "library_commit": "792c4647fe7746206acf48627e82adaff1af7013",
+  "catalog_blob": "d2b763905cd48a8a530a72225038b0a65b73e31e",
+  "recommended": "studio-first",
+  "designs": [
+    {
+      "id": "studio-first",
+      "title": "Studio identity & first production",
+      "goal": "Recommended for initial homepage: orient viewers and creators, route to a real first action, disclose what is not built.",
+      "steps": [
+        {
+          "id": "project-purpose-statement",
+          "title": "State the project’s purpose",
+          "path": "techniques/project-purpose-statement.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "value-proposition",
+          "title": "Value proposition",
+          "path": "techniques/value-proposition.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "audience-and-use-cases",
+          "title": "Audience and use cases",
+          "path": "techniques/audience-and-use-cases.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "project-status-and-maturity",
+          "title": "Project status and maturity",
+          "path": "techniques/project-status-and-maturity.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "capabilities-at-a-glance",
+          "title": "Capabilities at a glance",
+          "path": "techniques/capabilities-at-a-glance.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "scope-boundaries",
+          "title": "Scope boundaries",
+          "path": "techniques/scope-boundaries.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "known-limitations-and-workarounds",
+          "title": "Known limitations and workarounds",
+          "path": "techniques/known-limitations-and-workarounds.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "role-based-entry-points",
+          "title": "Route by reader task",
+          "path": "techniques/role-based-entry-points.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "one-prominent-first-action",
+          "title": "One prominent first action",
+          "path": "techniques/one-prominent-first-action.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "clear-heading-hierarchy",
+          "title": "Clear heading hierarchy",
+          "path": "techniques/clear-heading-hierarchy.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "descriptive-link-labels",
+          "title": "Descriptive link labels",
+          "path": "techniques/descriptive-link-labels.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "consistent-terms",
+          "title": "Consistent terms",
+          "path": "techniques/consistent-terms.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "concise-comparison-table",
+          "title": "Concise comparison table",
+          "path": "techniques/concise-comparison-table.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "progressive-disclosure",
+          "title": "Progressive disclosure",
+          "path": "techniques/progressive-disclosure.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "architecture-or-flow-diagram",
+          "title": "Architecture or flow diagram",
+          "path": "techniques/architecture-or-flow-diagram.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "text-equivalent-for-a-chart-or-diagram",
+          "title": "Text equivalent for a chart or diagram",
+          "path": "techniques/text-equivalent-for-a-chart-or-diagram.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "independent-version-lines",
+          "title": "Independent version lines",
+          "path": "techniques/independent-version-lines.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "distinguish-source-from-the-shipped-product",
+          "title": "Distinguish source from the shipped product",
+          "path": "techniques/distinguish-source-from-the-shipped-product.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "license-and-reuse-link",
+          "title": "License and reuse link",
+          "path": "techniques/license-and-reuse-link.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "claim-scope-labels",
+          "title": "Label the scope of compatibility evidence",
+          "path": "techniques/claim-scope-labels.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "declared-versus-observed-evidence",
+          "title": "Distinguish intended checks from results",
+          "path": "techniques/declared-versus-observed-evidence.md",
+          "status": "active",
+          "library_evidence": "verified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "permanent-proof-links",
+          "title": "Permanent proof links",
+          "path": "techniques/permanent-proof-links.md",
+          "status": "active",
+          "library_evidence": "verified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "snapshot-source-identity",
+          "title": "Snapshot source identity",
+          "path": "techniques/snapshot-source-identity.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "lightweight-link-verification",
+          "title": "Lightweight link verification",
+          "path": "techniques/lightweight-link-verification.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "human-guide-for-a-structured-inventory",
+          "title": "Human guide for a structured inventory",
+          "path": "techniques/human-guide-for-a-structured-inventory.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "support-and-issue-route",
+          "title": "Support and issue route",
+          "path": "techniques/support-and-issue-route.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "explain-where-project-decisions-are-made",
+          "title": "Explain where project decisions are made",
+          "path": "techniques/explain-where-project-decisions-are-made.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "roadmap-pointer",
+          "title": "Roadmap pointer",
+          "path": "techniques/roadmap-pointer.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "agent-instruction-pointer",
+          "title": "Link authoritative agent instructions",
+          "path": "techniques/agent-instruction-pointer.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "draft-archive-and-publication-stages",
+          "title": "Draft, archive, and publication stages",
+          "path": "techniques/draft-archive-and-publication-stages.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "table-of-contents-or-jump-links",
+          "title": "Table of contents or jump links",
+          "path": "techniques/table-of-contents-or-jump-links.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "alternatives-and-tradeoffs",
+          "title": "Alternatives and tradeoffs",
+          "path": "techniques/alternatives-and-tradeoffs.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "screenshot-or-result-preview",
+          "title": "Screenshot or result preview",
+          "path": "techniques/screenshot-or-result-preview.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "asset-caption-and-provenance",
+          "title": "Asset caption and provenance",
+          "path": "techniques/asset-caption-and-provenance.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "purpose-specific-image-alternatives",
+          "title": "Write image alternatives for their purpose",
+          "path": "techniques/purpose-specific-image-alternatives.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "theme-aware-images",
+          "title": "Theme-aware images",
+          "path": "techniques/theme-aware-images.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "captioned-video-walkthrough",
+          "title": "Captioned video walkthrough",
+          "path": "techniques/captioned-video-walkthrough.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "first-success-milestone",
+          "title": "Show a recognizable first result",
+          "path": "techniques/first-success-milestone.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "first-successful-result-link",
+          "title": "First successful result link",
+          "path": "techniques/first-successful-result-link.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "next-action-after-success",
+          "title": "Next action after success",
+          "path": "techniques/next-action-after-success.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "prerequisites-next-to-the-task",
+          "title": "Prerequisites next to the task",
+          "path": "techniques/prerequisites-next-to-the-task.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "prerequisite-or-installation-check",
+          "title": "Prerequisite or installation check",
+          "path": "techniques/prerequisite-or-installation-check.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "starting-directory-and-checkout",
+          "title": "Starting directory and checkout",
+          "path": "techniques/starting-directory-and-checkout.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "minimal-working-example",
+          "title": "Minimal working example",
+          "path": "techniques/minimal-working-example.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "copyable-quickstart",
+          "title": "Write a copyable Quickstart",
+          "path": "techniques/copyable-quickstart.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "sample-fixture-or-starter-input",
+          "title": "Sample fixture or starter input",
+          "path": "techniques/sample-fixture-or-starter-input.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "expected-output-contract",
+          "title": "Expected output contract",
+          "path": "techniques/expected-output-contract.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "offer-an-isolated-trial-command",
+          "title": "Offer an isolated trial command",
+          "path": "techniques/offer-an-isolated-trial-command.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "exact-revision-walkthrough",
+          "title": "Execute the documented walkthrough",
+          "path": "techniques/exact-revision-walkthrough.md",
+          "status": "active",
+          "library_evidence": "verified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "separate-platform-commands",
+          "title": "Separate platform commands",
+          "path": "techniques/separate-platform-commands.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "separate-guide-types",
+          "title": "Separate guide types",
+          "path": "techniques/separate-guide-types.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "task-local-help-link",
+          "title": "Task-local help link",
+          "path": "techniques/task-local-help-link.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "cleanup-or-reset-instructions",
+          "title": "Cleanup or reset instructions",
+          "path": "techniques/cleanup-or-reset-instructions.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "recovery-beside-the-failed-step",
+          "title": "Recovery beside the failed step",
+          "path": "techniques/recovery-beside-the-failed-step.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "rendered-review-at-two-widths",
+          "title": "Rendered review at two widths",
+          "path": "techniques/rendered-review-at-two-widths.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "give-color-coded-information-a-text-label",
+          "title": "Give color-coded information a text label",
+          "path": "techniques/give-color-coded-information-a-text-label.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "verify-which-readme-appears-on-the-repository-homepage",
+          "title": "Verify which README appears on the repository homepage",
+          "path": "techniques/verify-which-readme-appears-on-the-repository-homepage.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        }
+      ]
+    },
+    {
+      "id": "asset-rig",
+      "title": "Asset and rig production",
+      "goal": "For modelers and technical artists: guide asset provenance, dependencies, conversions and reviewed rig trials.",
+      "steps": [
+        {
+          "id": "project-purpose-statement",
+          "title": "State the project’s purpose",
+          "path": "techniques/project-purpose-statement.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "value-proposition",
+          "title": "Value proposition",
+          "path": "techniques/value-proposition.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "audience-and-use-cases",
+          "title": "Audience and use cases",
+          "path": "techniques/audience-and-use-cases.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "project-status-and-maturity",
+          "title": "Project status and maturity",
+          "path": "techniques/project-status-and-maturity.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "capabilities-at-a-glance",
+          "title": "Capabilities at a glance",
+          "path": "techniques/capabilities-at-a-glance.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "scope-boundaries",
+          "title": "Scope boundaries",
+          "path": "techniques/scope-boundaries.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "known-limitations-and-workarounds",
+          "title": "Known limitations and workarounds",
+          "path": "techniques/known-limitations-and-workarounds.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "role-based-entry-points",
+          "title": "Route by reader task",
+          "path": "techniques/role-based-entry-points.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "one-prominent-first-action",
+          "title": "One prominent first action",
+          "path": "techniques/one-prominent-first-action.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "clear-heading-hierarchy",
+          "title": "Clear heading hierarchy",
+          "path": "techniques/clear-heading-hierarchy.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "descriptive-link-labels",
+          "title": "Descriptive link labels",
+          "path": "techniques/descriptive-link-labels.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "consistent-terms",
+          "title": "Consistent terms",
+          "path": "techniques/consistent-terms.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "concise-comparison-table",
+          "title": "Concise comparison table",
+          "path": "techniques/concise-comparison-table.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "progressive-disclosure",
+          "title": "Progressive disclosure",
+          "path": "techniques/progressive-disclosure.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "architecture-or-flow-diagram",
+          "title": "Architecture or flow diagram",
+          "path": "techniques/architecture-or-flow-diagram.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "text-equivalent-for-a-chart-or-diagram",
+          "title": "Text equivalent for a chart or diagram",
+          "path": "techniques/text-equivalent-for-a-chart-or-diagram.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "independent-version-lines",
+          "title": "Independent version lines",
+          "path": "techniques/independent-version-lines.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "distinguish-source-from-the-shipped-product",
+          "title": "Distinguish source from the shipped product",
+          "path": "techniques/distinguish-source-from-the-shipped-product.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "license-and-reuse-link",
+          "title": "License and reuse link",
+          "path": "techniques/license-and-reuse-link.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "claim-scope-labels",
+          "title": "Label the scope of compatibility evidence",
+          "path": "techniques/claim-scope-labels.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "declared-versus-observed-evidence",
+          "title": "Distinguish intended checks from results",
+          "path": "techniques/declared-versus-observed-evidence.md",
+          "status": "active",
+          "library_evidence": "verified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "permanent-proof-links",
+          "title": "Permanent proof links",
+          "path": "techniques/permanent-proof-links.md",
+          "status": "active",
+          "library_evidence": "verified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "snapshot-source-identity",
+          "title": "Snapshot source identity",
+          "path": "techniques/snapshot-source-identity.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "lightweight-link-verification",
+          "title": "Lightweight link verification",
+          "path": "techniques/lightweight-link-verification.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "human-guide-for-a-structured-inventory",
+          "title": "Human guide for a structured inventory",
+          "path": "techniques/human-guide-for-a-structured-inventory.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "support-and-issue-route",
+          "title": "Support and issue route",
+          "path": "techniques/support-and-issue-route.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "explain-where-project-decisions-are-made",
+          "title": "Explain where project decisions are made",
+          "path": "techniques/explain-where-project-decisions-are-made.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "roadmap-pointer",
+          "title": "Roadmap pointer",
+          "path": "techniques/roadmap-pointer.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "agent-instruction-pointer",
+          "title": "Link authoritative agent instructions",
+          "path": "techniques/agent-instruction-pointer.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "draft-archive-and-publication-stages",
+          "title": "Draft, archive, and publication stages",
+          "path": "techniques/draft-archive-and-publication-stages.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "document-asset-catalog-identifiers",
+          "title": "Document asset catalog identifiers",
+          "path": "techniques/document-asset-catalog-identifiers.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "document-asset-library-registration",
+          "title": "Document asset library registration",
+          "path": "techniques/document-asset-library-registration.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "document-asset-library-relocatability",
+          "title": "Document asset library relocatability",
+          "path": "techniques/document-asset-library-relocatability.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "distinguish-linked-and-appended-asset-ownership",
+          "title": "Distinguish linked and appended asset ownership",
+          "path": "techniques/distinguish-linked-and-appended-asset-ownership.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "explain-packed-versus-external-asset-dependencies",
+          "title": "Explain packed versus external asset dependencies",
+          "path": "techniques/explain-packed-versus-external-asset-dependencies.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "identify-linked-asset-update-expectations",
+          "title": "Identify linked asset update expectations",
+          "path": "techniques/identify-linked-asset-update-expectations.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "explain-asset-import-setting-persistence",
+          "title": "Explain asset import setting persistence",
+          "path": "techniques/explain-asset-import-setting-persistence.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "identify-platform-specific-asset-import-assumptions",
+          "title": "Identify platform specific asset import assumptions",
+          "path": "techniques/identify-platform-specific-asset-import-assumptions.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "identify-required-assets-distributed-separately",
+          "title": "Identify required assets distributed separately",
+          "path": "techniques/identify-required-assets-distributed-separately.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "name-asset-instantiation-semantics",
+          "title": "Name asset instantiation semantics",
+          "path": "techniques/name-asset-instantiation-semantics.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "describe-asset-preview-generation",
+          "title": "Describe asset preview generation",
+          "path": "techniques/describe-asset-preview-generation.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "show-how-asset-variants-map-to-published-files",
+          "title": "Show how asset variants map to published files",
+          "path": "techniques/show-how-asset-variants-map-to-published-files.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "identify-git-lfs-pointer-versus-asset-bytes",
+          "title": "Identify Git LFS pointer versus asset bytes",
+          "path": "techniques/identify-git-lfs-pointer-versus-asset-bytes.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "explain-partial-large-asset-checkout-applicability",
+          "title": "Explain partial large-asset checkout applicability",
+          "path": "techniques/explain-partial-large-asset-checkout-applicability.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "list-what-each-format-can-read-write-and-preserve",
+          "title": "List what each format can read, write, and preserve",
+          "path": "techniques/list-what-each-format-can-read-write-and-preserve.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "artifact-verification-instructions",
+          "title": "Artifact verification instructions",
+          "path": "techniques/artifact-verification-instructions.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "expected-output-contract",
+          "title": "Expected output contract",
+          "path": "techniques/expected-output-contract.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "sample-fixture-or-starter-input",
+          "title": "Sample fixture or starter input",
+          "path": "techniques/sample-fixture-or-starter-input.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "first-success-milestone",
+          "title": "Show a recognizable first result",
+          "path": "techniques/first-success-milestone.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "exact-revision-walkthrough",
+          "title": "Execute the documented walkthrough",
+          "path": "techniques/exact-revision-walkthrough.md",
+          "status": "active",
+          "library_evidence": "verified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "asset-caption-and-provenance",
+          "title": "Asset caption and provenance",
+          "path": "techniques/asset-caption-and-provenance.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "purpose-specific-image-alternatives",
+          "title": "Write image alternatives for their purpose",
+          "path": "techniques/purpose-specific-image-alternatives.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "document-the-scripting-interface",
+          "title": "Document the scripting interface",
+          "path": "techniques/document-the-scripting-interface.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "map-each-claim-to-the-check-that-can-reproduce-it",
+          "title": "Map each claim to the check that can reproduce it",
+          "path": "techniques/map-each-claim-to-the-check-that-can-reproduce-it.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "recovery-beside-the-failed-step",
+          "title": "Recovery beside the failed step",
+          "path": "techniques/recovery-beside-the-failed-step.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "safe-configuration-example",
+          "title": "Safe configuration example",
+          "path": "techniques/safe-configuration-example.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "link-the-machine-readable-interface-contract",
+          "title": "Link the machine-readable interface contract",
+          "path": "techniques/link-the-machine-readable-interface-contract.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        }
+      ]
+    },
+    {
+      "id": "render-delivery",
+      "title": "Cloud rendering & video delivery",
+      "goal": "For producers: plan frame batches, artifact integrity and playback evidence with honest infrastructure limits.",
+      "steps": [
+        {
+          "id": "project-purpose-statement",
+          "title": "State the project’s purpose",
+          "path": "techniques/project-purpose-statement.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "value-proposition",
+          "title": "Value proposition",
+          "path": "techniques/value-proposition.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "audience-and-use-cases",
+          "title": "Audience and use cases",
+          "path": "techniques/audience-and-use-cases.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "project-status-and-maturity",
+          "title": "Project status and maturity",
+          "path": "techniques/project-status-and-maturity.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "capabilities-at-a-glance",
+          "title": "Capabilities at a glance",
+          "path": "techniques/capabilities-at-a-glance.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "scope-boundaries",
+          "title": "Scope boundaries",
+          "path": "techniques/scope-boundaries.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "known-limitations-and-workarounds",
+          "title": "Known limitations and workarounds",
+          "path": "techniques/known-limitations-and-workarounds.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "role-based-entry-points",
+          "title": "Route by reader task",
+          "path": "techniques/role-based-entry-points.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "one-prominent-first-action",
+          "title": "One prominent first action",
+          "path": "techniques/one-prominent-first-action.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "clear-heading-hierarchy",
+          "title": "Clear heading hierarchy",
+          "path": "techniques/clear-heading-hierarchy.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "descriptive-link-labels",
+          "title": "Descriptive link labels",
+          "path": "techniques/descriptive-link-labels.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "consistent-terms",
+          "title": "Consistent terms",
+          "path": "techniques/consistent-terms.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "concise-comparison-table",
+          "title": "Concise comparison table",
+          "path": "techniques/concise-comparison-table.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "progressive-disclosure",
+          "title": "Progressive disclosure",
+          "path": "techniques/progressive-disclosure.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "architecture-or-flow-diagram",
+          "title": "Architecture or flow diagram",
+          "path": "techniques/architecture-or-flow-diagram.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "text-equivalent-for-a-chart-or-diagram",
+          "title": "Text equivalent for a chart or diagram",
+          "path": "techniques/text-equivalent-for-a-chart-or-diagram.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "independent-version-lines",
+          "title": "Independent version lines",
+          "path": "techniques/independent-version-lines.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "distinguish-source-from-the-shipped-product",
+          "title": "Distinguish source from the shipped product",
+          "path": "techniques/distinguish-source-from-the-shipped-product.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "license-and-reuse-link",
+          "title": "License and reuse link",
+          "path": "techniques/license-and-reuse-link.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "claim-scope-labels",
+          "title": "Label the scope of compatibility evidence",
+          "path": "techniques/claim-scope-labels.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "declared-versus-observed-evidence",
+          "title": "Distinguish intended checks from results",
+          "path": "techniques/declared-versus-observed-evidence.md",
+          "status": "active",
+          "library_evidence": "verified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "permanent-proof-links",
+          "title": "Permanent proof links",
+          "path": "techniques/permanent-proof-links.md",
+          "status": "active",
+          "library_evidence": "verified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "snapshot-source-identity",
+          "title": "Snapshot source identity",
+          "path": "techniques/snapshot-source-identity.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "lightweight-link-verification",
+          "title": "Lightweight link verification",
+          "path": "techniques/lightweight-link-verification.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "human-guide-for-a-structured-inventory",
+          "title": "Human guide for a structured inventory",
+          "path": "techniques/human-guide-for-a-structured-inventory.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "support-and-issue-route",
+          "title": "Support and issue route",
+          "path": "techniques/support-and-issue-route.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "explain-where-project-decisions-are-made",
+          "title": "Explain where project decisions are made",
+          "path": "techniques/explain-where-project-decisions-are-made.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "roadmap-pointer",
+          "title": "Roadmap pointer",
+          "path": "techniques/roadmap-pointer.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "agent-instruction-pointer",
+          "title": "Link authoritative agent instructions",
+          "path": "techniques/agent-instruction-pointer.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "draft-archive-and-publication-stages",
+          "title": "Draft, archive, and publication stages",
+          "path": "techniques/draft-archive-and-publication-stages.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "benchmark-method-and-scope",
+          "title": "Benchmark method and scope",
+          "path": "techniques/benchmark-method-and-scope.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "show-a-benchmark-case-that-changes-the-takeaway",
+          "title": "Show a benchmark case that changes the takeaway",
+          "path": "techniques/show-a-benchmark-case-that-changes-the-takeaway.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "distinguish-workflow-job-output-from-an-artifact",
+          "title": "Distinguish workflow job output from an artifact",
+          "path": "techniques/distinguish-workflow-job-output-from-an-artifact.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "document-ci-artifact-retention-window",
+          "title": "Document CI artifact retention window",
+          "path": "techniques/document-ci-artifact-retention-window.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "artifact-verification-instructions",
+          "title": "Artifact verification instructions",
+          "path": "techniques/artifact-verification-instructions.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "show-how-to-verify-the-artifact-s-producer",
+          "title": "Show how to verify the artifact’s producer",
+          "path": "techniques/show-how-to-verify-the-artifact-s-producer.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "publish-release-asset-naming-selection-rules",
+          "title": "Publish release asset naming selection rules",
+          "path": "techniques/publish-release-asset-naming-selection-rules.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "document-immutable-asset-url-strategy",
+          "title": "Document immutable asset URL strategy",
+          "path": "techniques/document-immutable-asset-url-strategy.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "show-how-asset-variants-map-to-published-files",
+          "title": "Show how asset variants map to published files",
+          "path": "techniques/show-how-asset-variants-map-to-published-files.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "identify-git-lfs-pointer-versus-asset-bytes",
+          "title": "Identify Git LFS pointer versus asset bytes",
+          "path": "techniques/identify-git-lfs-pointer-versus-asset-bytes.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "document-automatic-retry-boundaries",
+          "title": "Document automatic retry boundaries",
+          "path": "techniques/document-automatic-retry-boundaries.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "explain-what-happens-when-a-step-is-repeated",
+          "title": "Explain what happens when a step is repeated",
+          "path": "techniques/explain-what-happens-when-a-step-is-repeated.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "save-or-persistence-checkpoint",
+          "title": "Save or persistence checkpoint",
+          "path": "techniques/save-or-persistence-checkpoint.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "show-a-restore-check-against-a-separate-destination",
+          "title": "Show a restore check against a separate destination",
+          "path": "techniques/show-a-restore-check-against-a-separate-destination.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "document-what-happens-with-concurrent-writers",
+          "title": "Document what happens with concurrent writers",
+          "path": "techniques/document-what-happens-with-concurrent-writers.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "preview-changes-before-applying-them",
+          "title": "Preview changes before applying them",
+          "path": "techniques/preview-changes-before-applying-them.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "expected-output-contract",
+          "title": "Expected output contract",
+          "path": "techniques/expected-output-contract.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "offer-a-smoke-test-and-a-full-reproduction-separately",
+          "title": "Offer a smoke test and a full reproduction separately",
+          "path": "techniques/offer-a-smoke-test-and-a-full-reproduction-separately.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "combined-commit-proof",
+          "title": "Combined-commit proof",
+          "path": "techniques/combined-commit-proof.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "publication-path-verification",
+          "title": "Publication-path verification",
+          "path": "techniques/publication-path-verification.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "map-each-claim-to-the-check-that-can-reproduce-it",
+          "title": "Map each claim to the check that can reproduce it",
+          "path": "techniques/map-each-claim-to-the-check-that-can-reproduce-it.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "show-the-permissions-automation-needs",
+          "title": "Show the permissions automation needs",
+          "path": "techniques/show-the-permissions-automation-needs.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "captioned-video-walkthrough",
+          "title": "Captioned video walkthrough",
+          "path": "techniques/captioned-video-walkthrough.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "first-successful-result-link",
+          "title": "First successful result link",
+          "path": "techniques/first-successful-result-link.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "screenshot-or-result-preview",
+          "title": "Screenshot or result preview",
+          "path": "techniques/screenshot-or-result-preview.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "recovery-beside-the-failed-step",
+          "title": "Recovery beside the failed step",
+          "path": "techniques/recovery-beside-the-failed-step.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "separate-diagnostic-capture-from-sharing",
+          "title": "Separate diagnostic capture from sharing",
+          "path": "techniques/separate-diagnostic-capture-from-sharing.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        }
+      ]
+    },
+    {
+      "id": "branch-continuity",
+      "title": "Branch-native studio continuity",
+      "goal": "For maintainers and agents: maintain independent production histories, decisions, versions and handoffs.",
+      "steps": [
+        {
+          "id": "project-purpose-statement",
+          "title": "State the project’s purpose",
+          "path": "techniques/project-purpose-statement.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "value-proposition",
+          "title": "Value proposition",
+          "path": "techniques/value-proposition.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "audience-and-use-cases",
+          "title": "Audience and use cases",
+          "path": "techniques/audience-and-use-cases.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "project-status-and-maturity",
+          "title": "Project status and maturity",
+          "path": "techniques/project-status-and-maturity.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "capabilities-at-a-glance",
+          "title": "Capabilities at a glance",
+          "path": "techniques/capabilities-at-a-glance.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "scope-boundaries",
+          "title": "Scope boundaries",
+          "path": "techniques/scope-boundaries.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "known-limitations-and-workarounds",
+          "title": "Known limitations and workarounds",
+          "path": "techniques/known-limitations-and-workarounds.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "role-based-entry-points",
+          "title": "Route by reader task",
+          "path": "techniques/role-based-entry-points.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "one-prominent-first-action",
+          "title": "One prominent first action",
+          "path": "techniques/one-prominent-first-action.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "clear-heading-hierarchy",
+          "title": "Clear heading hierarchy",
+          "path": "techniques/clear-heading-hierarchy.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "descriptive-link-labels",
+          "title": "Descriptive link labels",
+          "path": "techniques/descriptive-link-labels.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "consistent-terms",
+          "title": "Consistent terms",
+          "path": "techniques/consistent-terms.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "concise-comparison-table",
+          "title": "Concise comparison table",
+          "path": "techniques/concise-comparison-table.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "progressive-disclosure",
+          "title": "Progressive disclosure",
+          "path": "techniques/progressive-disclosure.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "architecture-or-flow-diagram",
+          "title": "Architecture or flow diagram",
+          "path": "techniques/architecture-or-flow-diagram.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "text-equivalent-for-a-chart-or-diagram",
+          "title": "Text equivalent for a chart or diagram",
+          "path": "techniques/text-equivalent-for-a-chart-or-diagram.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "independent-version-lines",
+          "title": "Independent version lines",
+          "path": "techniques/independent-version-lines.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "distinguish-source-from-the-shipped-product",
+          "title": "Distinguish source from the shipped product",
+          "path": "techniques/distinguish-source-from-the-shipped-product.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "license-and-reuse-link",
+          "title": "License and reuse link",
+          "path": "techniques/license-and-reuse-link.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "claim-scope-labels",
+          "title": "Label the scope of compatibility evidence",
+          "path": "techniques/claim-scope-labels.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "declared-versus-observed-evidence",
+          "title": "Distinguish intended checks from results",
+          "path": "techniques/declared-versus-observed-evidence.md",
+          "status": "active",
+          "library_evidence": "verified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "permanent-proof-links",
+          "title": "Permanent proof links",
+          "path": "techniques/permanent-proof-links.md",
+          "status": "active",
+          "library_evidence": "verified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "snapshot-source-identity",
+          "title": "Snapshot source identity",
+          "path": "techniques/snapshot-source-identity.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "lightweight-link-verification",
+          "title": "Lightweight link verification",
+          "path": "techniques/lightweight-link-verification.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "human-guide-for-a-structured-inventory",
+          "title": "Human guide for a structured inventory",
+          "path": "techniques/human-guide-for-a-structured-inventory.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "support-and-issue-route",
+          "title": "Support and issue route",
+          "path": "techniques/support-and-issue-route.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "explain-where-project-decisions-are-made",
+          "title": "Explain where project decisions are made",
+          "path": "techniques/explain-where-project-decisions-are-made.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "roadmap-pointer",
+          "title": "Roadmap pointer",
+          "path": "techniques/roadmap-pointer.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "agent-instruction-pointer",
+          "title": "Link authoritative agent instructions",
+          "path": "techniques/agent-instruction-pointer.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "draft-archive-and-publication-stages",
+          "title": "Draft, archive, and publication stages",
+          "path": "techniques/draft-archive-and-publication-stages.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "changelog-and-version-navigation",
+          "title": "Changelog and version navigation",
+          "path": "techniques/changelog-and-version-navigation.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "versioned-section-map",
+          "title": "Versioned section map",
+          "path": "techniques/versioned-section-map.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "turn-an-archived-readme-into-a-handoff",
+          "title": "Turn an archived README into a handoff",
+          "path": "techniques/turn-an-archived-readme-into-a-handoff.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "save-or-persistence-checkpoint",
+          "title": "Save or persistence checkpoint",
+          "path": "techniques/save-or-persistence-checkpoint.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "separate-guide-types",
+          "title": "Separate guide types",
+          "path": "techniques/separate-guide-types.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "relative-navigation",
+          "title": "Relative navigation",
+          "path": "techniques/relative-navigation.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "section-deep-links",
+          "title": "Section deep links",
+          "path": "techniques/section-deep-links.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "generate-repetitive-readme-sections-from-their-source",
+          "title": "Generate repetitive README sections from their source",
+          "path": "techniques/generate-repetitive-readme-sections-from-their-source.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "expose-discovery-metadata-through-the-readme",
+          "title": "Expose discovery metadata through the README",
+          "path": "techniques/expose-discovery-metadata-through-the-readme.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "show-the-permissions-automation-needs",
+          "title": "Show the permissions automation needs",
+          "path": "techniques/show-the-permissions-automation-needs.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "separate-diagnostic-capture-from-sharing",
+          "title": "Separate diagnostic capture from sharing",
+          "path": "techniques/separate-diagnostic-capture-from-sharing.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "security-reporting-route",
+          "title": "Security reporting route",
+          "path": "techniques/security-reporting-route.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "recognize-contribution-types-beyond-code",
+          "title": "Recognize contribution types beyond code",
+          "path": "techniques/recognize-contribution-types-beyond-code.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "give-a-deprecation-notice-a-replacement-and-timeline",
+          "title": "Give a deprecation notice a replacement and timeline",
+          "path": "techniques/give-a-deprecation-notice-a-replacement-and-timeline.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "send-readers-to-docs-for-their-installed-version",
+          "title": "Send readers to docs for their installed version",
+          "path": "techniques/send-readers-to-docs-for-their-installed-version.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "upgrade-or-migration-route",
+          "title": "Upgrade or migration route",
+          "path": "techniques/upgrade-or-migration-route.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "developer-entry-point",
+          "title": "Developer entry point",
+          "path": "techniques/developer-entry-point.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "contribution-route",
+          "title": "Contribution route",
+          "path": "techniques/contribution-route.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "task-local-help-link",
+          "title": "Task-local help link",
+          "path": "techniques/task-local-help-link.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "map-application-files-by-purpose",
+          "title": "Map application files by purpose",
+          "path": "techniques/map-application-files-by-purpose.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "copy-in-or-template-adoption-path",
+          "title": "Copy-in or template adoption path",
+          "path": "techniques/copy-in-or-template-adoption-path.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "describe-what-the-installer-changes",
+          "title": "Describe what the installer changes",
+          "path": "techniques/describe-what-the-installer-changes.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "preview-changes-before-applying-them",
+          "title": "Preview changes before applying them",
+          "path": "techniques/preview-changes-before-applying-them.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "give-readers-an-upgrade-preflight",
+          "title": "Give readers an upgrade preflight",
+          "path": "techniques/give-readers-an-upgrade-preflight.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "document-what-happens-with-concurrent-writers",
+          "title": "Document what happens with concurrent writers",
+          "path": "techniques/document-what-happens-with-concurrent-writers.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "document-automatic-retry-boundaries",
+          "title": "Document automatic retry boundaries",
+          "path": "techniques/document-automatic-retry-boundaries.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "explain-what-uninstall-removes-and-retains",
+          "title": "Explain what uninstall removes and retains",
+          "path": "techniques/explain-what-uninstall-removes-and-retains.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        }
+      ]
+    },
+    {
+      "id": "evidence-rights",
+      "title": "Evidence, rights & public trust",
+      "goal": "For reviewers: prove source and output claims, preserve rights and ensure accessible, privacy-aware presentation.",
+      "steps": [
+        {
+          "id": "project-purpose-statement",
+          "title": "State the project’s purpose",
+          "path": "techniques/project-purpose-statement.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "value-proposition",
+          "title": "Value proposition",
+          "path": "techniques/value-proposition.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "audience-and-use-cases",
+          "title": "Audience and use cases",
+          "path": "techniques/audience-and-use-cases.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "project-status-and-maturity",
+          "title": "Project status and maturity",
+          "path": "techniques/project-status-and-maturity.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "capabilities-at-a-glance",
+          "title": "Capabilities at a glance",
+          "path": "techniques/capabilities-at-a-glance.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "scope-boundaries",
+          "title": "Scope boundaries",
+          "path": "techniques/scope-boundaries.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "known-limitations-and-workarounds",
+          "title": "Known limitations and workarounds",
+          "path": "techniques/known-limitations-and-workarounds.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "role-based-entry-points",
+          "title": "Route by reader task",
+          "path": "techniques/role-based-entry-points.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "one-prominent-first-action",
+          "title": "One prominent first action",
+          "path": "techniques/one-prominent-first-action.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "clear-heading-hierarchy",
+          "title": "Clear heading hierarchy",
+          "path": "techniques/clear-heading-hierarchy.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "descriptive-link-labels",
+          "title": "Descriptive link labels",
+          "path": "techniques/descriptive-link-labels.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "consistent-terms",
+          "title": "Consistent terms",
+          "path": "techniques/consistent-terms.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "concise-comparison-table",
+          "title": "Concise comparison table",
+          "path": "techniques/concise-comparison-table.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "progressive-disclosure",
+          "title": "Progressive disclosure",
+          "path": "techniques/progressive-disclosure.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "architecture-or-flow-diagram",
+          "title": "Architecture or flow diagram",
+          "path": "techniques/architecture-or-flow-diagram.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "text-equivalent-for-a-chart-or-diagram",
+          "title": "Text equivalent for a chart or diagram",
+          "path": "techniques/text-equivalent-for-a-chart-or-diagram.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "independent-version-lines",
+          "title": "Independent version lines",
+          "path": "techniques/independent-version-lines.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "distinguish-source-from-the-shipped-product",
+          "title": "Distinguish source from the shipped product",
+          "path": "techniques/distinguish-source-from-the-shipped-product.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "license-and-reuse-link",
+          "title": "License and reuse link",
+          "path": "techniques/license-and-reuse-link.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "claim-scope-labels",
+          "title": "Label the scope of compatibility evidence",
+          "path": "techniques/claim-scope-labels.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "declared-versus-observed-evidence",
+          "title": "Distinguish intended checks from results",
+          "path": "techniques/declared-versus-observed-evidence.md",
+          "status": "active",
+          "library_evidence": "verified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "permanent-proof-links",
+          "title": "Permanent proof links",
+          "path": "techniques/permanent-proof-links.md",
+          "status": "active",
+          "library_evidence": "verified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "snapshot-source-identity",
+          "title": "Snapshot source identity",
+          "path": "techniques/snapshot-source-identity.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "lightweight-link-verification",
+          "title": "Lightweight link verification",
+          "path": "techniques/lightweight-link-verification.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "human-guide-for-a-structured-inventory",
+          "title": "Human guide for a structured inventory",
+          "path": "techniques/human-guide-for-a-structured-inventory.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "support-and-issue-route",
+          "title": "Support and issue route",
+          "path": "techniques/support-and-issue-route.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "explain-where-project-decisions-are-made",
+          "title": "Explain where project decisions are made",
+          "path": "techniques/explain-where-project-decisions-are-made.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "roadmap-pointer",
+          "title": "Roadmap pointer",
+          "path": "techniques/roadmap-pointer.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "agent-instruction-pointer",
+          "title": "Link authoritative agent instructions",
+          "path": "techniques/agent-instruction-pointer.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "draft-archive-and-publication-stages",
+          "title": "Draft, archive, and publication stages",
+          "path": "techniques/draft-archive-and-publication-stages.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "candidate_text_or_navigation"
+        },
+        {
+          "id": "map-each-claim-to-the-check-that-can-reproduce-it",
+          "title": "Map each claim to the check that can reproduce it",
+          "path": "techniques/map-each-claim-to-the-check-that-can-reproduce-it.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "exact-revision-walkthrough",
+          "title": "Execute the documented walkthrough",
+          "path": "techniques/exact-revision-walkthrough.md",
+          "status": "active",
+          "library_evidence": "verified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "expected-output-contract",
+          "title": "Expected output contract",
+          "path": "techniques/expected-output-contract.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "offer-a-smoke-test-and-a-full-reproduction-separately",
+          "title": "Offer a smoke test and a full reproduction separately",
+          "path": "techniques/offer-a-smoke-test-and-a-full-reproduction-separately.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "combined-commit-proof",
+          "title": "Combined-commit proof",
+          "path": "techniques/combined-commit-proof.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "publication-path-verification",
+          "title": "Publication-path verification",
+          "path": "techniques/publication-path-verification.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "artifact-verification-instructions",
+          "title": "Artifact verification instructions",
+          "path": "techniques/artifact-verification-instructions.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "show-how-to-verify-the-artifact-s-producer",
+          "title": "Show how to verify the artifact’s producer",
+          "path": "techniques/show-how-to-verify-the-artifact-s-producer.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "link-the-machine-readable-interface-contract",
+          "title": "Link the machine-readable interface contract",
+          "path": "techniques/link-the-machine-readable-interface-contract.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "turn-examples-into-regression-tests",
+          "title": "Turn examples into regression tests",
+          "path": "techniques/turn-examples-into-regression-tests.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "separate-diagnostic-capture-from-sharing",
+          "title": "Separate diagnostic capture from sharing",
+          "path": "techniques/separate-diagnostic-capture-from-sharing.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "security-reporting-route",
+          "title": "Security reporting route",
+          "path": "techniques/security-reporting-route.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "safe-configuration-example",
+          "title": "Safe configuration example",
+          "path": "techniques/safe-configuration-example.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "benchmark-method-and-scope",
+          "title": "Benchmark method and scope",
+          "path": "techniques/benchmark-method-and-scope.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "rendered-review-at-two-widths",
+          "title": "Rendered review at two widths",
+          "path": "techniques/rendered-review-at-two-widths.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "check-keyboard-navigation-on-the-rendered-readme",
+          "title": "Check keyboard navigation on the rendered README",
+          "path": "techniques/check-keyboard-navigation-on-the-rendered-readme.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "give-color-coded-information-a-text-label",
+          "title": "Give color-coded information a text label",
+          "path": "techniques/give-color-coded-information-a-text-label.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "purpose-specific-image-alternatives",
+          "title": "Write image alternatives for their purpose",
+          "path": "techniques/purpose-specific-image-alternatives.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "verify-which-readme-appears-on-the-repository-homepage",
+          "title": "Verify which README appears on the repository homepage",
+          "path": "techniques/verify-which-readme-appears-on-the-repository-homepage.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "relative-navigation",
+          "title": "Relative navigation",
+          "path": "techniques/relative-navigation.md",
+          "status": "active",
+          "library_evidence": "observed",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "section-deep-links",
+          "title": "Section deep links",
+          "path": "techniques/section-deep-links.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "asset-caption-and-provenance",
+          "title": "Asset caption and provenance",
+          "path": "techniques/asset-caption-and-provenance.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "captioned-video-walkthrough",
+          "title": "Captioned video walkthrough",
+          "path": "techniques/captioned-video-walkthrough.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "document-ci-artifact-retention-window",
+          "title": "Document CI artifact retention window",
+          "path": "techniques/document-ci-artifact-retention-window.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        },
+        {
+          "id": "document-browser-test-artifact-privacy",
+          "title": "Document browser test artifact privacy",
+          "path": "techniques/document-browser-test-artifact-privacy.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "distinguish-social-preview-from-product-branding-assets",
+          "title": "Distinguish social preview from product branding assets",
+          "path": "techniques/distinguish-social-preview-from-product-branding-assets.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "verification_or_future_evidence"
+        },
+        {
+          "id": "show-the-permissions-automation-needs",
+          "title": "Show the permissions automation needs",
+          "path": "techniques/show-the-permissions-automation-needs.md",
+          "status": "active",
+          "library_evidence": "unverified",
+          "disposition": "conditional_on_production_capability"
+        }
+      ]
+    }
+  ]
+}
