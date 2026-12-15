@@ -1,0 +1,42 @@
+{
+  "actor": "vixttha",
+  "authority_reference": "Bounded owner instruction recorded for this repository and exact operation; no lifecycle, membership or policy change",
+  "authorization": "Owner request 2026-12-15: finish A.R.C.H population and close repository foundation; manual observation and branch context only",
+  "branch_id": "br_b5f937c66d924807836625e153e83694",
+  "expected_head": "11859ab99681bb508c5b09eca94c6999c4765282",
+  "expected_refs": {
+    "A.R.C.H": "11859ab99681bb508c5b09eca94c6999c4765282",
+    "BART": "fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+    "Provenistem": "c8f34df8de0146015ca4e2d12114ee520af3ed8c",
+    "README-HQ": "d33751a14af4c3eaf2f6f2558cd4d5b350490350",
+    "main": "9335fdf77d64a466bb684d3ecc84234562f41ade",
+    "readme-publication/v0.0.1": "c26bc544efebf0a4bc591b26cd76a92dcc267ccd"
+  },
+  "expected_tip": "d33751a14af4c3eaf2f6f2558cd4d5b350490350",
+  "expected_tree": "b2bbc5348da521c0554890d4b5c38c64b0f4b7b1",
+  "id": "op_d66832689d1f4c85a6c1d1df4ae0e3e4",
+  "kind": "metadata",
+  "name": "README-HQ",
+  "operation": "context_decision",
+  "payload_digest": "6894d66c513473a423c97317c402d324168af33d9d12ad37bf2224d4f958812a",
+  "planned_changes": [
+    {
+      "after": "808144efe582ccb916d8c0c661cfbbd3c685283b",
+      "before": "5779b1d11e12641b7289c2042fbb47a25de12b79",
+      "path": "branches/records/br_b5f937c66d924807836625e153e83694.json"
+    },
+    {
+      "after": "570747e398ad9eabda59ad4e97662d9c53d4b066",
+      "before": null,
+      "path": "history/events/evt_eaa5e1590ad54ceea6115c62ee203806.json"
+    }
+  ],
+  "preservation_plan": "canonical metadata only; preserve every project ref and all prior records",
+  "preservation_ref": null,
+  "reason": "Owner-directed initial responsibilities and continuity; no production assignment",
+  "record_type": "request",
+  "recorded_at": "2026-12-15T06:54:37.598229+00:00",
+  "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+  "schema_version": 1,
+  "target_presence": "present"
+}
