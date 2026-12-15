@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "version": "v0.0.1",
-  "status": "draft_pending_owner_acceptance",
+  "status": "owner_approved_design_pending_final_validation",
   "target_repository": "vixttha/Animated-Videos",
   "target_commit": "a30f5cb36c707a574d54777f4c29163dae0d41e8",
   "prior_readme": "README.md",
@@ -12,13 +12,22 @@
   "other_designs": "alternatives; not all applied",
   "evidence": [
     "https://github.com/vixttha/Animated-Videos/actions/runs/49478262844",
-    "https://github.com/vixttha/Animated-Videos/commit/c8f34df8de0146015ca4e2d12114ee520af3ed8c"
+    "https://github.com/vixttha/Animated-Videos/commit/c8f34df8de0146015ca4e2d12114ee520af3ed8c",
+    "https://github.com/vixttha/Animated-Videos/actions/runs/49481720630"
   ],
   "limits": [
     "No film or rig exists",
-    "No rendered visual review or new runtime evidence claimed",
-    "Technique catalog metadata reviewed; individual records to be checked on public runner",
-    "No main publication authorized or performed"
+    "No rendered visual review or new production runtime evidence claimed",
+    "Public runner verified all 118 distinct active technique records; effectiveness is unverified",
+    "Initial reference check detected ambiguous main link; corrected candidate requires fresh validation",
+    "A.R.C.H bootstrap verified; first observation and context population still pending",
+    "No main publication performed"
   ],
-  "publication_commit": null
+  "publication_commit": null,
+  "owner_acceptance": {
+    "reference": "Owner reply, 2026-12-15: I approve of this",
+    "scope": "Initial project direction, Provenistem catalog and studio-first README design; reviewed draft remains pending final verification and explicit main integration decision.",
+    "reviewed_workspace_commit": "6f371c578335ca3d1d54abc9ec52c3321b28884c",
+    "reviewed_draft_blob": "b9eb5b6c2345f3d27f9f604f34193902fb6a386e"
+  }
 }
