@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 11859ab99681bb508c5b09eca94c6999c4765282
+Source head: 622aded3d8c2976dc79dad41bbe7f0cc40cb51eb
 
-Generated: 2026&#45;12&#45;15T06&#58;54&#58;37&#46;598229&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T06&#58;54&#58;38&#46;023414&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -69,6 +69,9 @@ None recorded.
   - Recorded continuation at current revision: Review initial catalog when choosing first film scope
   - Uncertainty: membership_not_evidenced
 - [README&#45;HQ](../branches/records/br_b5f937c66d924807836625e153e83694.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip d33751a14af4c3eaf2f6f2558cd4d5b350490350
+  - [Branch context](../history/events/evt_eaa5e1590ad54ceea6115c62ee203806.json): Independent documentation authoring and archive (recorded_current_revision)
+  - Recorded remaining context (does not discharge scope obligations): Future updates when production evidence exists
+  - Recorded continuation at current revision: Preserve frozen v0&#46;0&#46;1 archive&#59; no additional publication implied
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [readme&#45;publication&#47;v0&#46;0&#46;1](../branches/records/br_cc3492c2a74f4f3dbc910ed3c32bc179.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip c26bc544efebf0a4bc591b26cd76a92dcc267ccd
   - Uncertainty: membership_not_evidenced

@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "4dea1b6ab7ced98c1dbd687d74c928154adb816d494ba9d92ef65f2dd5fd4ad3",
+  "canonical_digest": "763a027f7be7c93df1fc01639140e6590cf8297e281ea518d490d2f5bec8a955",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-15T06:54:37.598229+00:00",
+  "generated_at": "2026-12-15T06:54:38.023414+00:00",
   "last_observed_at": "2026-12-15T06:54:34.103693+00:00",
   "last_successful_observation_at": "2026-12-15T06:54:34.103693+00:00",
   "last_successful_observation_id": "obs_fad0af8989194162ad042846497212d9",
@@ -44,7 +44,7 @@
   "participating": [],
   "repository": "vixttha/Animated-Videos",
   "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
-  "source_head": "11859ab99681bb508c5b09eca94c6999c4765282",
+  "source_head": "622aded3d8c2976dc79dad41bbe7f0cc40cb51eb",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -220,10 +220,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Independent documentation authoring and archive",
+          "next_context": "Preserve frozen v0.0.1 archive; no additional publication implied",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": "Future updates when production evidence exists",
+          "source_references": [
+            {
+              "path": "versions/index.json",
+              "reference": "https://github.com/vixttha/Animated-Videos/blob/d33751a14af4c3eaf2f6f2558cd4d5b350490350/versions/index.json",
+              "revision": "d33751a14af4c3eaf2f6f2558cd4d5b350490350"
+            }
+          ],
+          "what_happened": "Five 57-technique designs; README v0.0.1 published and archived"
+        },
+        "event_id": "evt_eaa5e1590ad54ceea6115c62ee203806",
+        "revision": "d33751a14af4c3eaf2f6f2558cd4d5b350490350"
+      },
       "branch_id": "br_b5f937c66d924807836625e153e83694",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "continuation": [],
       "current_presence": "present",
       "decision": null,
