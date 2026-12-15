@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 1f4490f1bb4af554d8110f252c777724f54770a9
+Source head: 6376e987e65359a4387e4598682be012d5074c31
 
-Generated: 2026&#45;12&#45;15T06&#58;54&#58;36&#46;891341&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T06&#58;54&#58;37&#46;251066&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;15T06&#58;54&#58;34&#46;103693&#43;00
 
 Observation source: git&#58;bare
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -67,7 +67,7 @@ None recorded.
   - [Branch context](../history/events/evt_04507c458b644820aad9cbbd5514d7e2.json): Project&#45;owned ideas and feature library (recorded_current_revision)
   - Recorded remaining context (does not discharge scope obligations): Future implementation and test evidence
   - Recorded continuation at current revision: Review initial catalog when choosing first film scope
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - Uncertainty: membership_not_evidenced
 - [README&#45;HQ](../branches/records/br_b5f937c66d924807836625e153e83694.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip d33751a14af4c3eaf2f6f2558cd4d5b350490350
   - Uncertainty: membership_not_evidenced
 - [readme&#45;publication&#47;v0&#46;0&#46;1](../branches/records/br_cc3492c2a74f4f3dbc910ed3c32bc179.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip c26bc544efebf0a4bc591b26cd76a92dcc267ccd
