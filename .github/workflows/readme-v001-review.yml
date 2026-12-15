@@ -1,0 +1,30 @@
+name: README v0.0.1 reference review
+on:
+  push:
+    branches: [README-HQ]
+    paths: ['.github/workflows/readme-v001-review.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Review the approved draft in a disposable checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --branch README-HQ https://github.com/vixttha/Animated-Videos.git "$RUNNER_TEMP/hq"
+          git -C "$RUNNER_TEMP/hq" checkout --quiet --detach 27e47adc4c4f5377bb3ef2cf8924b1bb4d41e64e
+          git clone --quiet --branch main https://github.com/vixttha/Animated-Videos.git "$RUNNER_TEMP/review"
+          test "$(git -C "$RUNNER_TEMP/review" rev-parse HEAD)" = a30f5cb36c707a574d54777f4c29163dae0d41e8
+          root="$RUNNER_TEMP/hq"
+          cp "$root/workspace/v0.0.1/DRAFT.md" "$RUNNER_TEMP/review/README.md"
+          git -C "$RUNNER_TEMP/review" -c user.name="Documentation review" -c user.email="review@example.invalid" commit -qam "Disposable README candidate"
+          python -m pip install --quiet --require-hashes -r "$root/tools/requirements.txt"
+          set +e
+          python "$root/tools/check_readme_hq.py" --repo "$RUNNER_TEMP/review" --ref HEAD --profile reference --receipt "$RUNNER_TEMP/readme-check.json"
+          rc=$?
+          set -e
+          cat "$RUNNER_TEMP/readme-check.json"
+          exit "$rc"
