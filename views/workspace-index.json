@@ -1,5 +1,5 @@
 {
-  "canonical_digest": "dd027fd772421877eee9ce63088d6b1678cfd83528e50bdf3b279132b3638932",
+  "canonical_digest": "15808975169b38d792c78a0defde7c5d0edbc05b74fc9f4a1ad32495f34d0912",
   "counts": {
     "not_participating": 0,
     "participating": 0,
@@ -8,7 +8,7 @@
   "coverage": "complete",
   "dependency_coverage": "recorded_scope_relationships_only",
   "freshness": "fresh",
-  "generated_at": "2026-12-15T06:54:34.422822+00:00",
+  "generated_at": "2026-12-15T06:54:34.786064+00:00",
   "last_observed_at": "2026-12-15T06:54:34.103693+00:00",
   "last_successful_observation_at": "2026-12-15T06:54:34.103693+00:00",
   "last_successful_observation_id": "obs_fad0af8989194162ad042846497212d9",
@@ -44,7 +44,7 @@
   "participating": [],
   "repository": "vixttha/Animated-Videos",
   "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
-  "source_head": "19c45e6dbd5b22ffb229a7cc0ed26d0dc65931e9",
+  "source_head": "5320ea8306d2faac826eb8fce6d64db1eca16f51",
   "stale_after_seconds": 604800,
   "unresolved": [
     {
@@ -108,10 +108,28 @@
     {
       "activity": "Unknown",
       "authority_status": "external_verification_required",
-      "branch_context": null,
+      "branch_context": {
+        "data": {
+          "description": "Public studio homepage and authorized production entry point",
+          "next_context": "Choose first film concept before implementing production",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": "First film concept and production feasibility approval not yet given",
+          "source_references": [
+            {
+              "path": "README.md",
+              "reference": "https://github.com/vixttha/Animated-Videos/blob/9335fdf77d64a466bb684d3ecc84234562f41ade/README.md",
+              "revision": "9335fdf77d64a466bb684d3ecc84234562f41ade"
+            }
+          ],
+          "what_happened": "README v0.0.1 published by PR #1; verified source and visual evidence"
+        },
+        "event_id": "evt_22fe595fbe2b4fec9ab5e920f3d34396",
+        "revision": "9335fdf77d64a466bb684d3ecc84234562f41ade"
+      },
       "branch_id": "br_7bf09a48e2a347548c499caf4a17fa57",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context_status": "recorded_current_revision",
       "continuation": [],
       "current_presence": "present",
       "decision": null,

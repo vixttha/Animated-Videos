@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 19c45e6dbd5b22ffb229a7cc0ed26d0dc65931e9
+Source head: 5320ea8306d2faac826eb8fce6d64db1eca16f51
 
-Generated: 2026&#45;12&#45;15T06&#58;54&#58;34&#46;422822&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T06&#58;54&#58;34&#46;786064&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -56,6 +56,9 @@ None recorded.
 - [BART](../branches/records/br_c11855cccdc045d9a0ebb7cc2cef674e.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip fae54ebc84eddf921277b92e5afb9b2305bc9f41
   - Uncertainty: membership_not_evidenced
 - [main](../branches/records/br_7bf09a48e2a347548c499caf4a17fa57.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip 9335fdf77d64a466bb684d3ecc84234562f41ade
+  - [Branch context](../history/events/evt_22fe595fbe2b4fec9ab5e920f3d34396.json): Public studio homepage and authorized production entry point (recorded_current_revision)
+  - Recorded remaining context (does not discharge scope obligations): First film concept and production feasibility approval not yet given
+  - Recorded continuation at current revision: Choose first film concept before implementing production
   - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
 - [Provenistem](../branches/records/br_036dbd36aad24067b56dc4209ad080d1.json) — Unresolved; recorded membership Unresolved; Unknown; present; purpose Unknown; disposition Unknown; completion Unknown; integration Unknown; tip c8f34df8de0146015ca4e2d12114ee520af3ed8c
   - Uncertainty: membership_not_evidenced
