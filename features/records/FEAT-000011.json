@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000011",
+  "title": "Scene assembly",
+  "summary": "Proposed project capability: Camera, lighting, materials and asset placement are recorded per shot.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000007"
+  ],
+  "acceptance_criteria": [
+    "Camera, lighting, materials and asset placement are recorded per shot."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

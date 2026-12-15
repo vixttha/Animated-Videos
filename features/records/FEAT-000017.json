@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000017",
+  "title": "Asset rights ledger",
+  "summary": "Proposed project capability: Every external asset has verified applicable permission and attribution or is excluded.",
+  "kind": "workflow",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000011"
+  ],
+  "acceptance_criteria": [
+    "Every external asset has verified applicable permission and attribution or is excluded."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

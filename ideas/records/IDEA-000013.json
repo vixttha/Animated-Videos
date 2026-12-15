@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000013",
+  "title": "BART feedback loop",
+  "summary": "Report reproducible toolkit bugs or capability gaps upstream without automatically modifying BART.",
+  "kind": "process",
+  "origin": {
+    "created_by": "joint",
+    "source": "Initial project planning discussion, 2026-12-15; proposed scope, not implementation authorization"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "medium",
+  "complexity": "low",
+  "categories": [
+    "bart"
+  ],
+  "benefits": [
+    "Improve BART from real production evidence"
+  ],
+  "risks": [
+    "Unapproved upstream scope expansion"
+  ],
+  "related_ideas": [
+    "IDEA-000001"
+  ],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Project foundation and production direction; not implementation evidence",
+      "repository": "vixttha/Animated-Videos",
+      "commit": "a30f5cb36c707a574d54777f4c29163dae0d41e8",
+      "path": "README.md"
+    }
+  ]
+}

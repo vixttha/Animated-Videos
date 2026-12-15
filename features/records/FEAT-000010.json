@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000010",
+  "title": "Animation clips",
+  "summary": "Proposed project capability: Keyframed motion is reproducible at the pinned scene revision.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000007"
+  ],
+  "acceptance_criteria": [
+    "Keyframed motion is reproducible at the pinned scene revision."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

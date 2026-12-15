@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000014",
+  "title": "Frame integrity checks",
+  "summary": "Proposed project capability: Validate exact expected frame range, dimensions, readable image files and hashes.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000010"
+  ],
+  "acceptance_criteria": [
+    "Validate exact expected frame range, dimensions, readable image files and hashes."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

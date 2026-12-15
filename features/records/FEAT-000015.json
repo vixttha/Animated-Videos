@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000015",
+  "title": "Video encoding",
+  "summary": "Proposed project capability: A playable encoded video matches the approved frame rate, duration and dimensions.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000009"
+  ],
+  "acceptance_criteria": [
+    "A playable encoded video matches the approved frame rate, duration and dimensions."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

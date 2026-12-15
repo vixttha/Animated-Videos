@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000023",
+  "title": "First film feasibility gate",
+  "summary": "Proposed project capability: Owner approves concept and scope after a bounded rig/render feasibility result.",
+  "kind": "workflow",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000014"
+  ],
+  "acceptance_criteria": [
+    "Owner approves concept and scope after a bounded rig/render feasibility result."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

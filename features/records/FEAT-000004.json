@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000004",
+  "title": "Asset inventory",
+  "summary": "Proposed project capability: Each asset records type, origin, source revision, rights and dependencies.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000004"
+  ],
+  "acceptance_criteria": [
+    "Each asset records type, origin, source revision, rights and dependencies."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

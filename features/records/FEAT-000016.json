@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000016",
+  "title": "Final video review",
+  "summary": "Proposed project capability: Inspect representative frames and the entire video; record technical and visual acceptance separately.",
+  "kind": "workflow",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000010"
+  ],
+  "acceptance_criteria": [
+    "Inspect representative frames and the entire video; record technical and visual acceptance separately."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

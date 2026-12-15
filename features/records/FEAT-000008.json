@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000008",
+  "title": "Rig definition",
+  "summary": "Proposed project capability: A reviewed armature or mechanical joint rig has named controls and documented constraints.",
+  "kind": "capability",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000006"
+  ],
+  "acceptance_criteria": [
+    "A reviewed armature or mechanical joint rig has named controls and documented constraints."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

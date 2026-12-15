@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000001",
+  "title": "Permanent animation production workspace",
+  "summary": "Create original animated videos with BART and Blender; keep the production repository distinct from upstream tool development.",
+  "kind": "product",
+  "origin": {
+    "created_by": "human",
+    "source": "Owner directive: Animated-Videos is where we make videos using BART; 2026-12-15"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "high",
+  "complexity": "medium",
+  "categories": [
+    "production"
+  ],
+  "benefits": [
+    "A reusable home for multiple films"
+  ],
+  "risks": [
+    "Scope drift into upstream product development"
+  ],
+  "related_ideas": [],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Project foundation and production direction; not implementation evidence",
+      "repository": "vixttha/Animated-Videos",
+      "commit": "a30f5cb36c707a574d54777f4c29163dae0d41e8",
+      "path": "README.md"
+    }
+  ]
+}

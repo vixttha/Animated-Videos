@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000001",
+  "title": "Project identity and directory",
+  "summary": "Proposed project capability: README states production purpose and links actual independent branches.",
+  "kind": "workflow",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000001"
+  ],
+  "acceptance_criteria": [
+    "README states production purpose and links actual independent branches."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000019",
+  "title": "Ideas and features tracking",
+  "summary": "Proposed project capability: Canonical Provenistem records and indexes agree; future capabilities remain proposals.",
+  "kind": "integration",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000012"
+  ],
+  "acceptance_criteria": [
+    "Canonical Provenistem records and indexes agree; future capabilities remain proposals."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

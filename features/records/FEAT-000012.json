@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000012",
+  "title": "Render benchmark",
+  "summary": "Proposed project capability: Measure representative frame time, memory and output size before selecting batch size.",
+  "kind": "workflow",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000008"
+  ],
+  "acceptance_criteria": [
+    "Measure representative frame time, memory and output size before selecting batch size."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000003",
+  "title": "Production branch isolation",
+  "summary": "Proposed project capability: A new film branch is created only after approval and existing tool branches remain independent.",
+  "kind": "workflow",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000003"
+  ],
+  "acceptance_criteria": [
+    "A new film branch is created only after approval and existing tool branches remain independent."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

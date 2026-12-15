@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000005",
+  "title": "Procedural asset creation",
+  "summary": "Proposed project capability: A pinned BART primitive job produces a verified mesh without altering inputs.",
+  "kind": "integration",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000005"
+  ],
+  "acceptance_criteria": [
+    "A pinned BART primitive job produces a verified mesh without altering inputs."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

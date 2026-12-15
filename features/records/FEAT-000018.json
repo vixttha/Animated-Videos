@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "FEAT-000018",
+  "title": "Public-data boundary",
+  "summary": "Proposed project capability: No confidential asset, secret or private identity is added to public production history.",
+  "kind": "workflow",
+  "lifecycle_status": "proposed",
+  "implementation_status": "not_planned",
+  "idea_ids": [
+    "IDEA-000011"
+  ],
+  "acceptance_criteria": [
+    "No confidential asset, secret or private identity is added to public production history."
+  ],
+  "testing": {
+    "status": "untested"
+  },
+  "evidence": [],
+  "release_membership": "NOT_ASSERTED"
+}

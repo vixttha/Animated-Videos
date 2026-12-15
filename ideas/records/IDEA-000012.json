@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "IDEA-000012",
+  "title": "Independent branch tools",
+  "summary": "Use Provenistem, A.R.C.H and README HQ for distinct project responsibilities without merging them into production source.",
+  "kind": "architecture",
+  "origin": {
+    "created_by": "joint",
+    "source": "Initial project planning discussion, 2026-12-15; proposed scope, not implementation authorization"
+  },
+  "lifecycle_status": "captured",
+  "implementation_status": "not_planned",
+  "testing": {
+    "status": "untested"
+  },
+  "importance": "high",
+  "complexity": "medium",
+  "categories": [
+    "coordination"
+  ],
+  "benefits": [
+    "Clear authority and separation"
+  ],
+  "risks": [
+    "Duplicate records or implied tool dependencies"
+  ],
+  "related_ideas": [
+    "IDEA-000001"
+  ],
+  "evidence": [
+    {
+      "relation": "context",
+      "claim": "Project foundation and production direction; not implementation evidence",
+      "repository": "vixttha/Animated-Videos",
+      "commit": "a30f5cb36c707a574d54777f4c29163dae0d41e8",
+      "path": "README.md"
+    }
+  ]
+}
