@@ -1,0 +1,17 @@
+{
+  "product": "Blender-Agent Refinement Toolkit",
+  "version": "v0.0.3.4 integrated development checkpoint; package version 0.0.3",
+  "upstream_repository": "vixttha/Blender-Agent-Refinement-Toolkit",
+  "upstream_commit": "e0e887a5e991a7a6ed7597e4a36dd47a49cd8ccb",
+  "upstream_tree": "6672f83e5db15783de67fd42622dd0c6e27ee98f",
+  "target_repository": "vixttha/Animated-Videos",
+  "target_branch": "BART",
+  "source_files": 42,
+  "excluded": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/publish-release.yml",
+    ".github/workflows/release-approval.yml"
+  ],
+  "reason": "Do not activate upstream CI or release automation in the consumer repository.",
+  "status": "Source snapshot; no fresh runtime qualification performed."
+}
