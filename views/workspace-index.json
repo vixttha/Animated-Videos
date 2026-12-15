@@ -1,0 +1,42 @@
+{
+  "canonical_digest": "67efd629425a7e02928224c1196fab62d51452c8bac4c36af4a0fc4117ff125a",
+  "counts": {
+    "not_participating": 0,
+    "participating": 0,
+    "unresolved": 0
+  },
+  "coverage": "unavailable",
+  "dependency_coverage": "recorded_scope_relationships_only",
+  "freshness": "unavailable",
+  "generated_at": "2026-12-15T06:19:32.852822+00:00",
+  "last_observed_at": null,
+  "last_successful_observation_at": null,
+  "last_successful_observation_id": null,
+  "limitations": [
+    "no observation recorded"
+  ],
+  "not_participating": [],
+  "observation_configuration": {
+    "host_schedule_activation": "unverified",
+    "interval_seconds": null,
+    "mode": "manual"
+  },
+  "observation_id": null,
+  "observation_path": null,
+  "observation_provenance": null,
+  "observation_source": null,
+  "operational_status": {
+    "latest_attempt_complete": false,
+    "live_inventory": "unverified",
+    "live_schedule": "unverified",
+    "pending_operations": 0
+  },
+  "participating": [],
+  "repository": "vixttha/Animated-Videos",
+  "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+  "source_head": "b232afd1f42b01e0ee30c2779fd79e8eca7b194f",
+  "stale_after_seconds": 604800,
+  "unresolved": [],
+  "view_version": 2,
+  "workspace_id": "ws_1acef4053db448108e020c115b7d7eae"
+}

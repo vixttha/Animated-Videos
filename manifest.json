@@ -1,0 +1,12 @@
+{
+  "canonical_branch": "A.R.C.H",
+  "default_branch": "main",
+  "id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+  "installed_at": "2026-12-15T06:19:32.852822+00:00",
+  "provider": "github",
+  "provider_id": 1497344488,
+  "repository": "vixttha/Animated-Videos",
+  "schema_version": 1,
+  "source_revision": "6bb1751735a116a28b05ff08e76f691974eb199a",
+  "workspace_id": "ws_1acef4053db448108e020c115b7d7eae"
+}
