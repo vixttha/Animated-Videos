@@ -21,7 +21,7 @@ jobs:
       - name: Verify exact project and library revisions
         shell: bash
         run: |
-          set -euo pipefail
+          set -euxo pipefail
           test "$(gh api repos/vixttha/Animated-Videos --jq .id)" = 1497344488
           test "$(gh api repos/vixttha/Animated-Videos --jq .owner.login)" = vixttha
           test "$(gh api repos/vixttha/Animated-Videos --jq .default_branch)" = main
