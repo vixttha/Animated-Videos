@@ -21,18 +21,22 @@ jobs:
       - name: Verify exact project and library revisions
         shell: bash
         run: |
-          set -euxo pipefail
-          test "$(gh api repos/vixttha/Animated-Videos --jq .id)" = 1497344488
-          test "$(gh api repos/vixttha/Animated-Videos --jq .owner.login)" = vixttha
-          test "$(gh api repos/vixttha/Animated-Videos --jq .default_branch)" = main
-          for b in Provenistem README-HQ A.R.C.H; do
-            git clone --quiet --single-branch --branch "$b" https://github.com/vixttha/Animated-Videos.git "$RUNNER_TEMP/$b"
-          done
-          test "$(git -C "$RUNNER_TEMP/Provenistem" rev-parse HEAD)" = c8f34df8de0146015ca4e2d12114ee520af3ed8c
-          test "$(git -C "$RUNNER_TEMP/README-HQ" rev-parse HEAD)" = f0c94b9494b9cac642a7af23e9207cd176f5cff0
-          test "$(git -C "$RUNNER_TEMP/A.R.C.H" rev-parse HEAD)" = 649442ace49182882214f0fdf304985717e3680e
-          git clone --quiet --depth 1 --single-branch --branch README-Technique-Library https://github.com/vixttha/README-HQ.git "$RUNNER_TEMP/techniques"
-          test "$(git -C "$RUNNER_TEMP/techniques" rev-parse HEAD)" = "$LIB"
+          set -euo pipefail
+          python - <<'PY'
+          import json, subprocess, os, pathlib
+          def run(*args): return subprocess.check_output(args,text=True).strip()
+          repo=json.loads(run("gh","api","repos/vixttha/Animated-Videos"))
+          assert repo["id"]==1497344488 and repo["owner"]["login"]=="vixttha" and repo["default_branch"]=="main"
+          base=pathlib.Path(os.environ["RUNNER_TEMP"])
+          for branch,sha in {"Provenistem":"c8f34df8de0146015ca4e2d12114ee520af3ed8c","README-HQ":"f0c94b9494b9cac642a7af23e9207cd176f5cff0","A.R.C.H":"649442ace49182882214f0fdf304985717e3680e"}.items():
+              subprocess.run(["git","clone","--quiet","--single-branch","--branch",branch,"https://github.com/vixttha/Animated-Videos.git",str(base/branch)],check=True)
+              actual=run("git","-C",str(base/branch),"rev-parse","HEAD")
+              assert actual==sha,(branch,actual,sha)
+          subprocess.run(["git","clone","--quiet","--depth","1","--single-branch","--branch","README-Technique-Library","https://github.com/vixttha/README-HQ.git",str(base/"techniques")],check=True)
+          actual=run("git","-C",str(base/"techniques"),"rev-parse","HEAD")
+          assert actual==os.environ["LIB"],(actual,os.environ["LIB"])
+          print("All exact repository identities and revisions verified")
+          PY
       - name: Validate Provenistem catalog
         shell: bash
         run: |
@@ -188,7 +192,10 @@ jobs:
           store=base/"studio.git"
           candidate=subprocess.check_output(["git","--git-dir",str(store),"rev-parse","refs/heads/A.R.C.H"],text=True).strip()
           subprocess.run(["git","--git-dir",str(store),"merge-base","--is-ancestor",expected["A.R.C.H"],candidate],check=True)
-          subprocess.run(["git","--git-dir",str(store),"push",url,"refs/heads/A.R.C.H:refs/heads/A.R.C.H"],check=True)
+          import base64
+          header="AUTHORIZATION: basic "+base64.b64encode(("x-access-token:"+os.environ["GH_TOKEN"]).encode()).decode()
+          env={**os.environ,"GIT_CONFIG_COUNT":"1","GIT_CONFIG_KEY_0":"http.https://github.com/.extraheader","GIT_CONFIG_VALUE_0":header}
+          subprocess.run(["git","--git-dir",str(store),"push",url,"refs/heads/A.R.C.H:refs/heads/A.R.C.H"],env=env,check=True)
           assert remote()=={**expected,"A.R.C.H":candidate}
           print("Verified live A.R.C.H readback: "+candidate+"; every other branch unchanged after workflow cleanup.")
           PY
