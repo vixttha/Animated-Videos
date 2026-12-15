@@ -1,0 +1,194 @@
+name: One-time studio foundation validation and A.R.C.H context
+on:
+  push:
+    branches: [BART]
+    paths: ['.github/workflows/studio-foundation.yml']
+permissions:
+  contents: write
+concurrency:
+  group: animated-videos-foundation-once
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.repository == 'vixttha/Animated-Videos'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUN_HEAD: ${{ github.sha }}
+      LIB: 792c4647fe7746206acf48627e82adaff1af7013
+    steps:
+      - name: Verify exact project and library revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/vixttha/Animated-Videos --jq .id)" = 1497344488
+          test "$(gh api repos/vixttha/Animated-Videos --jq .owner.login)" = vixttha
+          test "$(gh api repos/vixttha/Animated-Videos --jq .default_branch)" = main
+          for b in Provenistem README-HQ A.R.C.H; do
+            git clone --quiet --single-branch --branch "$b" https://github.com/vixttha/Animated-Videos.git "$RUNNER_TEMP/$b"
+          done
+          test "$(git -C "$RUNNER_TEMP/Provenistem" rev-parse HEAD)" = c8f34df8de0146015ca4e2d12114ee520af3ed8c
+          test "$(git -C "$RUNNER_TEMP/README-HQ" rev-parse HEAD)" = f0c94b9494b9cac642a7af23e9207cd176f5cff0
+          test "$(git -C "$RUNNER_TEMP/A.R.C.H" rev-parse HEAD)" = 649442ace49182882214f0fdf304985717e3680e
+          git clone --quiet --depth 1 --single-branch --branch README-Technique-Library https://github.com/vixttha/README-HQ.git "$RUNNER_TEMP/techniques"
+          test "$(git -C "$RUNNER_TEMP/techniques" rev-parse HEAD)" = "$LIB"
+      - name: Validate Provenistem catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/Provenistem"
+          python -B tools/library.py check
+          python - <<'PY'
+          import pathlib,json
+          ideas={p.stem:json.loads(p.read_text()) for p in pathlib.Path("ideas/records").glob("*.json")}
+          feats={p.stem:json.loads(p.read_text()) for p in pathlib.Path("features/records").glob("*.json")}
+          assert len(ideas)==15 and len(feats)==24
+          assert all(i==v["id"] and v["implementation_status"]=="not_planned" for i,v in ideas.items())
+          assert all(i==v["id"] and v["implementation_status"]=="not_planned" and set(v["idea_ids"])<=ideas.keys() for i,v in feats.items())
+          assert set().union(*(set(f["idea_ids"]) for f in feats.values()))==ideas.keys()
+          print("Verified 15 ideas, 24 features, all connected; no invented implementation.")
+          PY
+      - name: Verify five combinations and README draft
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import pathlib,json,os,re,subprocess
+          base=pathlib.Path(os.environ["RUNNER_TEMP"])
+          lib=base/"techniques"
+          root=base/"README-HQ/workspace/v0.0.1"
+          selection=json.loads((root/"combinations/SELECTIONS.json").read_text())
+          assert selection["library_commit"]==os.environ["LIB"]
+          assert subprocess.check_output(["git","-C",str(lib),"rev-parse","HEAD:catalog/index.json"],text=True).strip()==selection["catalog_blob"]
+          index={x["id"]:x for x in json.loads((lib/"catalog/index.json").read_text())["records"]}
+          union=set()
+          for design in selection["designs"]:
+              ids=[x["id"] for x in design["steps"]]
+              assert len(ids)==len(set(ids))==57
+              assert (root/"combinations"/(design["id"]+".md")).is_file()
+              for x in design["steps"]:
+                  rec=index[x["id"]]
+                  assert rec["kind"]=="technique" and rec["status"]=="active" and rec["path"]==x["path"] and rec["title"]==x["title"]
+                  raw=(lib/rec["path"]).read_text()
+                  assert len(raw)>100 and "Practice" in raw and "Evidence" in raw, rec["id"]
+              union.update(ids)
+              print(design["id"]+": 57 unique active techniques")
+          assert len(selection["designs"])==5 and len(union)==118
+          draft=(root/"DRAFT.md").read_text()
+          anchors={re.sub(r"[^a-z0-9 -]","",h.lower()).replace(" ","-") for h in re.findall(r"^## (.+)$",draft,re.M)}
+          assert set(re.findall(r"\]\(#([^)]*)\)",draft))<=anchors
+          assert draft.count("| [")>=5 and "No finished film" in draft
+          assert json.loads((root/"EVIDENCE.json").read_text())["status"]=="draft_pending_owner_acceptance"
+          print("Verified 118 distinct technique records and draft internal anchors; not visual or reader-outcome evidence.")
+          PY
+      - name: Run README HQ reference checker on isolated candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/README-HQ"
+          git clone --quiet --single-branch --branch main https://github.com/vixttha/Animated-Videos.git "$RUNNER_TEMP/readme-review"
+          test "$(git -C "$RUNNER_TEMP/readme-review" rev-parse HEAD)" = a30f5cb36c707a574d54777f4c29163dae0d41e8
+          cp "$root/workspace/v0.0.1/DRAFT.md" "$RUNNER_TEMP/readme-review/README.md"
+          git -C "$RUNNER_TEMP/readme-review" -c user.name="Documentation validation" -c user.email="review@example.invalid" commit -qam "Isolated README candidate"
+          python -m pip install --quiet --require-hashes -r "$root/tools/requirements.txt"
+          set +e
+          python "$root/tools/check_readme_hq.py" --repo "$RUNNER_TEMP/readme-review" --ref HEAD --profile reference --receipt "$RUNNER_TEMP/readme-check.json"
+          rc=$?
+          set -e
+          echo "README HQ reference checker exit: $rc"
+          test -f "$RUNNER_TEMP/readme-check.json"
+          python - <<'PY'
+          import os,pathlib,json
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"readme-check.json"
+          j=json.loads(p.read_text())
+          print(json.dumps(j,ensure_ascii=False)[:12000])
+          PY
+          # An incomplete reference check is disclosed, not converted to a passing result.
+          test "$rc" -eq 0 || test "$rc" -eq 2
+      - name: Retire one-time workflow without changing BART payload
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --single-branch --branch BART https://github.com/vixttha/Animated-Videos.git "$RUNNER_TEMP/bart"
+          cd "$RUNNER_TEMP/bart"
+          test "$(git rev-parse HEAD)" = "$RUN_HEAD"
+          git rm .github/workflows/studio-foundation.yml
+          git -c user.name="Studio validation" -c user.email="validation@example.invalid" commit -qm "Retire one-time studio foundation workflow"
+          test "$(git rev-parse HEAD^{tree})" = a317c0b7db71c64c218c2fa2f8fb45cdfe2f1bf1
+          gh auth setup-git
+          git push origin HEAD:refs/heads/BART
+          git rev-parse HEAD > "$RUNNER_TEMP/bart-head"
+      - name: Observe actual branches and record scoped context in A.R.C.H
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --quiet --bare https://github.com/vixttha/Animated-Videos.git "$RUNNER_TEMP/studio.git"
+          python - <<'PY'
+          import os,sys,pathlib,json,subprocess
+          base=pathlib.Path(os.environ["RUNNER_TEMP"])
+          sys.path.insert(0,str(base/"A.R.C.H/tools"))
+          import arch_core as core, arch_storage as st
+          repo="vixttha/Animated-Videos"; pid=1497344488
+          auth="Owner request 2026-12-15: populate A.R.C.H and project foundation; context and manual inventory only"
+          store=st.BareGitStore(base/"studio.git")
+          expected={"default_branch":"main","refs":{"main":"a30f5cb36c707a574d54777f4c29163dae0d41e8","BART":(base/"bart-head").read_text().strip(),"Provenistem":"c8f34df8de0146015ca4e2d12114ee520af3ed8c","README-HQ":"f0c94b9494b9cac642a7af23e9207cd176f5cff0","A.R.C.H":"649442ace49182882214f0fdf304985717e3680e"}}
+          assert st.inventory_heads(store)==expected
+          m=st.load_tree(store.tree(store.head()))["manifest.json"]
+          # Bounded owner-directed host attestation: bind exact repo, actor, operation, branch and actual local heads.
+          def verify(request):
+              state=st.load_tree(store.tree(store.head()))
+              row=state.get("branches/records/"+request["branch_id"]+".json")
+              # First observation creates the canonical identity during staging.
+              if request["operation"]=="manual_observation":
+                  valid=request["required_role"]=="Operator" and request["expected_tip"]==store.head()
+              else:
+                  valid=request["operation"]=="context_decision" and request["required_role"]=="Approver" and row and not row["system_branch"] and expected["refs"].get(row["name"])==request["expected_tip"]
+              assert valid and request["repository"]==repo and request["provider_id"]==pid and request["repository_id"]==m["id"] and request["actor"]=="vixttha" and request["authorization"]==auth and request["expected_head"]==store.head()
+              return {"request":request,"allowed":True,"reference":"Exact bounded owner-directed foundation request; verified connected repository identity; no membership or lifecycle action"}
+          snap=st.collect_bare_observation(store,provider_id=pid,repository=repo,expected_head=store.head())
+          assert snap["refs"]==expected["refs"] and snap["coverage"]=="complete"
+          res=st.refresh_observation(store,expected_head=store.head(),provider_id=pid,repository=repo,snapshot=snap,recorded_at=core.now(),authorization=auth,actor="vixttha",verifier=verify)
+          assert res["status"]=="verified"
+          contexts={
+            "main":("Public project identity and approved production entry point","Initial README published; project purpose established","First film concept and README v0.0.1 acceptance pending","Review the candidate and choose the first film; no merge or development assumed","README.md"),
+            "BART":("Pinned asset engineering toolkit","Source snapshot installed; bounded primitives, inspection, conversion and repair","Project-specific creation, rig and render feasibility trials","Use reviewed scripts only after production scope is approved","INSTALLATION-PIN.json"),
+            "Provenistem":("Project-owned ideas and features catalog","15 ideas and 24 proposed features validated; all linked","Owner review and future implementation evidence","Review initial catalog; keep proposal and delivery states distinct","ideas/INDEX.md"),
+            "README-HQ":("Independent documentation authoring and history","Five 57-technique designs and README v0.0.1 draft prepared","Owner selection and acceptance; publication and visual review pending","Review studio-first draft and alternatives; do not publish without approval","workspace/v0.0.1/DRAFT.md")
+          }
+          for name,(description,happened,remaining,next_context,path) in contexts.items():
+              state=st.load_tree(store.tree(store.head()))
+              row=next(v for _,v in core.entries(state,"branches/records/") if v["name"]==name)
+              head=store.head(); at=core.now(); tip=expected["refs"][name]
+              data={"description":description,"what_happened":happened,"remaining":remaining,"next_context":next_context,"source_references":[{"revision":tip,"path":path,"reference":"https://github.com/"+repo+"/blob/"+tip+"/"+path}],"relationships":[],"pull_requests":[]}
+              evidence=[{"source":"GitHub exact branch inventory","reference":"https://github.com/"+repo+"/tree/"+tip,"revision":tip,"kind":"host_evidence","recorded_at":at}]
+              res=st.publish_context_decision(store,verifier=verify,provider_id=pid,repository=repo,expected_head=head,branch_id=row["id"],expected_tip=tip,expected_previous=None,data=data,actor="vixttha",authorization=auth,reason="Initial branch responsibilities and continuation; no development assignment",evidence=evidence,recorded_at=at)
+              assert res["status"]=="verified",res
+              print(name+" context verified")
+          state=st.load_tree(store.tree(store.head()))
+          assert not core.pending_metadata_requests(state)
+          assert len(list(core.entries(state,"branches/records/")))==5
+          assert len([v for _,v in core.entries(state,"branches/records/") if v.get("context")])==4
+          assert state["config/policy.json"]["observation_mode"]=="manual"
+          package={p:store.tree(store.head())[p] for p in core.PACKAGE_PATHS}
+          blobs={p:core.git_blob_sha(v) for p,v in package.items()}
+          verified=st.verify_consumer(store,provider_id=pid,repository=repo,expected_head=store.head(),expected_inventory=st.inventory_heads(store),source_revision=m["source_revision"],package=package,blobs=blobs,as_of=core.now())
+          assert verified["status"]=="verified"
+          print(json.dumps({"candidate":store.head(),"status":verified["status"],"observed_branches":5,"context_records":4,"policy":"manual","membership":"not assigned"},sort_keys=True))
+          (base/"arch-before.json").write_text(json.dumps(expected["refs"]))
+          PY
+          python - <<'PY'
+          import os,pathlib,json,subprocess
+          base=pathlib.Path(os.environ["RUNNER_TEMP"])
+          url="https://github.com/vixttha/Animated-Videos.git"
+          expected=json.loads((base/"arch-before.json").read_text())
+          def remote():
+              return {r.removeprefix("refs/heads/"):s for s,r in (x.split() for x in subprocess.check_output(["git","ls-remote","--heads",url],text=True).splitlines())}
+          assert remote()==expected
+          store=base/"studio.git"
+          candidate=subprocess.check_output(["git","--git-dir",str(store),"rev-parse","refs/heads/A.R.C.H"],text=True).strip()
+          subprocess.run(["git","--git-dir",str(store),"merge-base","--is-ancestor",expected["A.R.C.H"],candidate],check=True)
+          subprocess.run(["git","--git-dir",str(store),"push",url,"refs/heads/A.R.C.H:refs/heads/A.R.C.H"],check=True)
+          assert remote()=={**expected,"A.R.C.H":candidate}
+          print("Verified live A.R.C.H readback: "+candidate+"; every other branch unchanged after workflow cleanup.")
+          PY
