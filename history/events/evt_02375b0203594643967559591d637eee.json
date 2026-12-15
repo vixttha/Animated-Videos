@@ -1,0 +1,51 @@
+{
+  "actor": "vixttha",
+  "after": {
+    "name": "BART",
+    "presence": "present",
+    "tip": "fae54ebc84eddf921277b92e5afb9b2305bc9f41"
+  },
+  "after_context": {
+    "description": "Pinned asset engineering toolkit; independent upstream product",
+    "next_context": "Use reviewed asset scripts only after production scope approval",
+    "pull_requests": [],
+    "relationships": [],
+    "remaining": "Project-specific asset creation, rig and render trials",
+    "source_references": [
+      {
+        "path": "INSTALLATION-PIN.json",
+        "reference": "https://github.com/vixttha/Animated-Videos/blob/fae54ebc84eddf921277b92e5afb9b2305bc9f41/INSTALLATION-PIN.json",
+        "revision": "fae54ebc84eddf921277b92e5afb9b2305bc9f41"
+      }
+    ],
+    "what_happened": "Source snapshot imported; original tree preserved"
+  },
+  "authority_reference": "Bounded owner instruction recorded for this repository and exact operation; no lifecycle, membership or policy change",
+  "authorization": "Owner request 2026-12-15: finish A.R.C.H population and close repository foundation; manual observation and branch context only",
+  "before": {
+    "name": "BART",
+    "presence": "present",
+    "tip": "fae54ebc84eddf921277b92e5afb9b2305bc9f41"
+  },
+  "before_context": null,
+  "branch_id": "br_c11855cccdc045d9a0ebb7cc2cef674e",
+  "evidence": [
+    {
+      "kind": "host_evidence",
+      "recorded_at": "2026-12-15T06:54:35.420664+00:00",
+      "reference": "https://github.com/vixttha/Animated-Videos/tree/fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+      "revision": "fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+      "source": "GitHub exact branch inventory"
+    }
+  ],
+  "expected_head": "9ec49a818bc2ee2b26072dc122a89fc99e67f06b",
+  "id": "evt_02375b0203594643967559591d637eee",
+  "kind": "context",
+  "observation_id": "obs_fad0af8989194162ad042846497212d9",
+  "occurred_at": null,
+  "previous_context_id": null,
+  "reason": "Owner-directed initial responsibilities and continuity; no production assignment",
+  "recorded_at": "2026-12-15T06:54:35.420664+00:00",
+  "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+  "schema_version": 1
+}

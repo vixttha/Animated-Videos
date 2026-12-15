@@ -70,7 +70,26 @@
       "bound_default_name": false,
       "classification_provenance": "recorded_not_authenticated",
       "completion": "Unknown",
-      "context_status": "not_recorded",
+      "context": {
+        "data": {
+          "description": "Pinned asset engineering toolkit; independent upstream product",
+          "next_context": "Use reviewed asset scripts only after production scope approval",
+          "pull_requests": [],
+          "relationships": [],
+          "remaining": "Project-specific asset creation, rig and render trials",
+          "source_references": [
+            {
+              "path": "INSTALLATION-PIN.json",
+              "reference": "https://github.com/vixttha/Animated-Videos/blob/fae54ebc84eddf921277b92e5afb9b2305bc9f41/INSTALLATION-PIN.json",
+              "revision": "fae54ebc84eddf921277b92e5afb9b2305bc9f41"
+            }
+          ],
+          "what_happened": "Source snapshot imported; original tree preserved"
+        },
+        "event_id": "evt_02375b0203594643967559591d637eee",
+        "revision": "fae54ebc84eddf921277b92e5afb9b2305bc9f41"
+      },
+      "context_status": "recorded_current_revision",
       "current_presence": "present",
       "default_branch": false,
       "disposition": "Unknown",
@@ -92,6 +111,77 @@
           "occurred_at": null,
           "path": "history/events/evt_b2b2dbbbfd5d4e69867300860a55dbad.json",
           "recorded_at": "2026-12-15T06:54:34.103693+00:00",
+          "source": "git:bare"
+        },
+        {
+          "after": {
+            "name": "BART",
+            "presence": "present",
+            "tip": "fae54ebc84eddf921277b92e5afb9b2305bc9f41"
+          },
+          "before": {
+            "name": "BART",
+            "presence": "present",
+            "tip": "fae54ebc84eddf921277b92e5afb9b2305bc9f41"
+          },
+          "chronology": "occurrence_unavailable",
+          "context_decision": {
+            "actor": "vixttha",
+            "after": {
+              "name": "BART",
+              "presence": "present",
+              "tip": "fae54ebc84eddf921277b92e5afb9b2305bc9f41"
+            },
+            "after_context": {
+              "description": "Pinned asset engineering toolkit; independent upstream product",
+              "next_context": "Use reviewed asset scripts only after production scope approval",
+              "pull_requests": [],
+              "relationships": [],
+              "remaining": "Project-specific asset creation, rig and render trials",
+              "source_references": [
+                {
+                  "path": "INSTALLATION-PIN.json",
+                  "reference": "https://github.com/vixttha/Animated-Videos/blob/fae54ebc84eddf921277b92e5afb9b2305bc9f41/INSTALLATION-PIN.json",
+                  "revision": "fae54ebc84eddf921277b92e5afb9b2305bc9f41"
+                }
+              ],
+              "what_happened": "Source snapshot imported; original tree preserved"
+            },
+            "authority_reference": "Bounded owner instruction recorded for this repository and exact operation; no lifecycle, membership or policy change",
+            "authorization": "Owner request 2026-12-15: finish A.R.C.H population and close repository foundation; manual observation and branch context only",
+            "before": {
+              "name": "BART",
+              "presence": "present",
+              "tip": "fae54ebc84eddf921277b92e5afb9b2305bc9f41"
+            },
+            "before_context": null,
+            "branch_id": "br_c11855cccdc045d9a0ebb7cc2cef674e",
+            "evidence": [
+              {
+                "kind": "host_evidence",
+                "recorded_at": "2026-12-15T06:54:35.420664+00:00",
+                "reference": "https://github.com/vixttha/Animated-Videos/tree/fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+                "revision": "fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+                "source": "GitHub exact branch inventory"
+              }
+            ],
+            "expected_head": "9ec49a818bc2ee2b26072dc122a89fc99e67f06b",
+            "id": "evt_02375b0203594643967559591d637eee",
+            "kind": "context",
+            "observation_id": "obs_fad0af8989194162ad042846497212d9",
+            "occurred_at": null,
+            "previous_context_id": null,
+            "reason": "Owner-directed initial responsibilities and continuity; no production assignment",
+            "recorded_at": "2026-12-15T06:54:35.420664+00:00",
+            "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
+            "schema_version": 1
+          },
+          "id": "evt_02375b0203594643967559591d637eee",
+          "kind": "context",
+          "observation_path": "observations/runs/obs_fad0af8989194162ad042846497212d9.json",
+          "occurred_at": null,
+          "path": "history/events/evt_02375b0203594643967559591d637eee.json",
+          "recorded_at": "2026-12-15T06:54:35.420664+00:00",
           "source": "git:bare"
         }
       ],
@@ -466,7 +556,7 @@
       "tip": "c26bc544efebf0a4bc591b26cd76a92dcc267ccd"
     }
   ],
-  "canonical_digest": "1e89abdaf84cbc23485f143d69aac41b617d499ef71638fa532c1e049126d14d",
+  "canonical_digest": "5d1ce691817599ab0050ff0d5a61b1cc432ac291d27badaa7e0ece7eece76f76",
   "counts": {
     "absent": 0,
     "present": 6,
@@ -475,7 +565,7 @@
   },
   "coverage": "complete",
   "freshness": "fresh",
-  "generated_at": "2026-12-15T06:54:35.420664+00:00",
+  "generated_at": "2026-12-15T06:54:35.808020+00:00",
   "last_observed_at": "2026-12-15T06:54:34.103693+00:00",
   "last_successful_observation_at": "2026-12-15T06:54:34.103693+00:00",
   "last_successful_observation_id": "obs_fad0af8989194162ad042846497212d9",
@@ -509,7 +599,7 @@
   },
   "repository": "vixttha/Animated-Videos",
   "repository_id": "repo_a1cb6bdf1d2c46e899d8ae33d558eca5",
-  "source_head": "9ec49a818bc2ee2b26072dc122a89fc99e67f06b",
+  "source_head": "6b018a0da5b570ebc36dfa2803c402dcb78f09cf",
   "stale_after_seconds": 604800,
   "view_version": 1
 }

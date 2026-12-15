@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Pinned asset engineering toolkit; independent upstream product",
+      "next_context": "Use reviewed asset scripts only after production scope approval",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": "Project-specific asset creation, rig and render trials",
+      "source_references": [
+        {
+          "path": "INSTALLATION-PIN.json",
+          "reference": "https://github.com/vixttha/Animated-Videos/blob/fae54ebc84eddf921277b92e5afb9b2305bc9f41/INSTALLATION-PIN.json",
+          "revision": "fae54ebc84eddf921277b92e5afb9b2305bc9f41"
+        }
+      ],
+      "what_happened": "Source snapshot imported; original tree preserved"
+    },
+    "event_id": "evt_02375b0203594643967559591d637eee",
+    "revision": "fae54ebc84eddf921277b92e5afb9b2305bc9f41"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-15T06:54:34.103693+00:00",
   "historical_role": "Unknown",
