@@ -22,7 +22,7 @@ The production workspace and its independent tool branches serve different purpo
 | [BART](https://github.com/vixttha/Animated-Videos/tree/BART) | Pinned BART source snapshot for asset production |
 | [Provenistem](https://github.com/vixttha/Animated-Videos/tree/Provenistem) | Blank ideas and features library for this project |
 | [README-HQ](https://github.com/vixttha/Animated-Videos/tree/README-HQ) | Pinned README HQ review candidate for documentation |
-| A.R.C.H | Repository branch library and workspace coordination; bootstrap requires verification |
+| [A.R.C.H](https://github.com/vixttha/Animated-Videos/tree/A.R.C.H) | Repository branch library and workspace coordination; verified bootstrap, first observation pending |
 
 See [all branches](https://github.com/vixttha/Animated-Videos/branches) for the actual repository inventory. Each tool retains its upstream identity, license and independent versioning.
 
