@@ -1,6 +1,25 @@
 {
   "activity": "Unknown",
   "completion": "Unknown",
+  "context": {
+    "data": {
+      "description": "Historical documentation publication candidate",
+      "next_context": "Retain exact historical candidate; no retirement or deletion authorized",
+      "pull_requests": [],
+      "relationships": [],
+      "remaining": "No current implementation assignment",
+      "source_references": [
+        {
+          "path": "README.md",
+          "reference": "https://github.com/vixttha/Animated-Videos/blob/c26bc544efebf0a4bc591b26cd76a92dcc267ccd/README.md",
+          "revision": "c26bc544efebf0a4bc591b26cd76a92dcc267ccd"
+        }
+      ],
+      "what_happened": "PR #1 merged; exact candidate bytes published"
+    },
+    "event_id": "evt_1f5cf6f61f234ed0a2c3957c2f8d4b27",
+    "revision": "c26bc544efebf0a4bc591b26cd76a92dcc267ccd"
+  },
   "disposition": "Unknown",
   "first_seen": "2026-12-15T06:54:34.103693+00:00",
   "historical_role": "Unknown",
