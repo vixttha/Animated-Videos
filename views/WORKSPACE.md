@@ -4,9 +4,9 @@ Derived navigation; one current unreleased workspace per repository.
 
 [Repository Branch Library](REPOSITORY-OVERVIEW.md) · [Machine-readable workspace](workspace-index.json)
 
-Source head: 523272fce94be608f9e8b40e46203803a7c68b5f
+Source head: c1421d4ec0539aa2562ba92a264777ba597582e9
 
-Generated: 2026&#45;12&#45;15T06&#58;54&#58;39&#46;240512&#43;00&#58;00
+Generated: 2026&#45;12&#45;15T06&#58;54&#58;39&#46;640988&#43;00&#58;00
 
 Coverage: complete | Freshness: fresh
 
@@ -16,7 +16,7 @@ Last complete observation: 2026&#45;12&#45;15T06&#58;54&#58;34&#46;103693&#43;00
 
 Observation source: git&#58;bare
 
-Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 1
+Live inventory: unverified by saved view | Observation mode: manual | Pending operations: 0
 
 Recorded acceptance references are not independently authenticated. Integration is not release. Relationships are recorded claims, not an exhaustive dependency scan.
 
@@ -77,4 +77,4 @@ None recorded.
   - [Branch context](../history/events/evt_1f5cf6f61f234ed0a2c3957c2f8d4b27.json): Historical documentation publication candidate (recorded_current_revision)
   - Recorded remaining context (does not discharge scope obligations): No current implementation assignment
   - Recorded continuation at current revision: Retain exact historical candidate&#59; no retirement or deletion authorized
-  - Uncertainty: membership_not_evidenced, metadata_operation_reconciliation_required
+  - Uncertainty: membership_not_evidenced
