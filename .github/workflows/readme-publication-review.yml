@@ -43,19 +43,20 @@ jobs:
                       context=browser.new_context(viewport={"width":width,"height":height},color_scheme=theme,device_scale_factor=1)
                       page=context.new_page()
                       page.goto(url,wait_until="domcontentloaded",timeout=60000)
+                      page.wait_for_timeout(800)
                       article=page.locator("article.markdown-body").first
                       article.wait_for(timeout=30000)
                       assert "Original 3D films" in article.inner_text()
                       assert "README version: v0.0.1" in article.inner_text()
                       tag= f"{width}-{theme}"
                       path=out/(tag+".png")
-                      article.screenshot(path=str(path),timeout=30000,animations="disabled")
+                      page.screenshot(path=str(path),full_page=True,timeout=30000,animations="disabled")
                       metrics=article.evaluate("""e => ({width:e.clientWidth,scrollWidth:e.scrollWidth,headings:[...e.querySelectorAll('h1,h2')].map(x=>x.textContent.trim()),tables:e.querySelectorAll('table').length,background:getComputedStyle(e).backgroundColor,foreground:getComputedStyle(e).color,documentWidth:document.documentElement.scrollWidth,viewport:innerWidth})""")
                       assert metrics["tables"]>=3 and len(metrics["headings"])>=7
                       assert metrics["scrollWidth"] <= metrics["width"]+2, metrics
                       results.append({"view":tag,**metrics})
                       img=Image.open(path).convert("RGB")
-                      img.thumbnail((540,1200))
+                      img.thumbnail((600,1350))
                       buf=io.BytesIO()
                       img.save(buf,format="JPEG",quality=48)
                       encoded=base64.b64encode(buf.getvalue()).decode()
@@ -72,7 +73,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: readme-v001-visual-review
+          name: readme-v001-visual-review-retry
           path: |
             ${{ runner.temp }}/visual-review
             ${{ runner.temp }}/readme-check.json
