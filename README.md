@@ -1,43 +1,77 @@
 # Animated Videos
 
-An independent production workspace for creating original animated videos with [BART (Blender-Agent Refinement Toolkit)](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit) and Blender.
+**Original 3D films, made with BART and Blender.**
 
-**Status:** Production foundation. No completed film, production-ready rig or validated rendering pipeline has been published yet.
+Animated Videos is an independent creative production workspace for developing characters, creatures, props, environments and animated films. We use [BART — Blender-Agent Refinement Toolkit](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit) for asset engineering and Blender for the wider production process.
 
-## What we make
+> **Production status:** Foundation established. No finished film, production-ready rig or validated render pipeline yet. README version: v0.0.1 (documentation only, not a film or BART release).
 
-- Original 3D characters, creatures, props and environments.
-- Refined meshes, materials, rigs and reusable animation clips.
-- Storyboards, scenes, lighting, camera work and rendered videos.
+[Explore the production plan](#production-plan) · [Find the tool branches](#branch-directory) · [Review evidence](#verified-foundation) · [Asset rights](#asset-rights-and-public-visibility)
 
-BART provides bounded asset creation, inspection, conversion and mesh repair. Rigging, animation and rendering beyond its current interface will use reviewed Blender production scripts. Findings about BART belong in its upstream issue tracker; this repository is not BART's product source.
+## Start here
 
-## Repository directory
+Explore the [initial ideas](https://github.com/vixttha/Animated-Videos/blob/Provenistem/ideas/INDEX.md) and [proposed features](https://github.com/vixttha/Animated-Videos/blob/Provenistem/features/INDEX.md) to understand the studio direction. The first useful outcome is a clear understanding of what is planned, what is already present, and which decision comes next.
 
-The production workspace and its independent tool branches serve different purposes. They are not merged into each other.
-
-| Branch | Responsibility |
+| Reader | Where to go |
 | --- | --- |
-| [main](https://github.com/vixttha/Animated-Videos/tree/main) | Project identity and approved production entry point |
-| [BART](https://github.com/vixttha/Animated-Videos/tree/BART) | Pinned BART source snapshot for asset production |
-| [Provenistem](https://github.com/vixttha/Animated-Videos/tree/Provenistem) | Blank ideas and features library for this project |
-| [README-HQ](https://github.com/vixttha/Animated-Videos/tree/README-HQ) | Pinned README HQ review candidate for documentation |
-| [A.R.C.H](https://github.com/vixttha/Animated-Videos/tree/A.R.C.H) | Repository branch library and workspace coordination; verified bootstrap, first observation pending |
+| Viewer | This page; no completed film is available yet. |
+| Creator | [BART documentation](https://github.com/vixttha/Animated-Videos/blob/BART/README.md) for current asset capabilities and prerequisites. |
+| Maintainer or agent | [Branch directory](#branch-directory), [A.R.C.H library](https://github.com/vixttha/Animated-Videos/tree/A.R.C.H) and the catalog. |
+| Documentation reviewer | [README v0.0.1 workspace](https://github.com/vixttha/Animated-Videos/tree/README-HQ/workspace/v0.0.1). |
 
-See [all branches](https://github.com/vixttha/Animated-Videos/branches) for the actual repository inventory. Each tool retains its upstream identity, license and independent versioning.
+## Production plan
 
-## Production workflow
+```text
+Concept → Storyboard → 3D assets → Refinement → Rigging
+        → Animation → Scenes & cameras → Frames → Video → Review
+```
 
-Concept and storyboard → asset creation → mesh refinement → rigging → animation → scene and camera setup → frame rendering → video assembly → visual and technical validation.
+Each authorized film is intended to have a distinct production branch. Preserve original assets and record their sources, rights, dependencies and validation results. Start with a bounded feasibility pilot before committing to a longer production.
 
-Start with the BART branch's README and installation pin to inspect its capabilities and prerequisites. Review the intended film concept before starting a production branch. Preserve source assets, use reviewed scripts, and validate model deformation, animation and rendered frames before accepting a video.
+| Stage | Planned output | Current scope |
+| --- | --- | --- |
+| Concept | Story, characters, scenes and shot list | Proposal; first film not selected |
+| Asset engineering | Models and validated mesh transformations | BART source present; fresh project trials pending |
+| Rigging and animation | Rig controls, deformation checks and clips | Planned Blender work; not a current BART capability claim |
+| Cinematic production | Materials, lights, cameras and scenes | Planned |
+| Rendering and delivery | Frame batches, checksums and encoded video | Planned public CPU runner benchmark and encoding |
+| Review and preservation | Technical and visual review, source references and final output | Planned |
 
-Use one scoped agent lane for each authorized task. Rendering and verification are intended to use free standard GitHub-hosted public runners only; no rendering workflow or completed run is claimed here.
+BART's documented operations are primitive creation, inspection, conversion and bounded mesh repair. It does not establish a complete rigging or video pipeline. Reviewed Blender scripts will be evaluated separately. See [BART's scope and roadmap](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/blob/e0e887a5e991a7a6ed7597e4a36dd47a49cd8ccb/docs/ROADMAP.md).
 
-## Asset rights and visibility
+## Branch directory
 
-Use original or appropriately licensed assets, textures, audio and dependencies. Keep attribution and provenance with each production. This public repository must not contain confidential material. Making it private later does not revoke previously obtained copies. Upstream tool licenses remain applicable; no blanket license for new film assets is granted here.
+Independent branch tools keep distinct responsibilities and version lines; they are not mandatory runtime dependencies or merged wholesale into film source.
 
-## Tool sources
+| Branch | Responsibility | Baseline |
+| --- | --- | --- |
+| `main` (published homepage) | Published project identity | Foundation |
+| [BART](https://github.com/vixttha/Animated-Videos/tree/BART) | Asset engineering | v0.0.3.4 development checkpoint; package 0.0.3 |
+| [Provenistem](https://github.com/vixttha/Animated-Videos/tree/Provenistem) | Ideas and features | Official v0.0.2.32 |
+| [A.R.C.H](https://github.com/vixttha/Animated-Videos/tree/A.R.C.H) | Repository library and workspace coordination | v0.0.1.4 integrated candidate |
+| [README-HQ](https://github.com/vixttha/Animated-Videos/tree/README-HQ) | Documentation design and history | v0.0.7.9 candidate; distribution v0.0.7 |
 
-[BART](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit) · [Provenistem](https://github.com/vixttha/Provenistem) · [A.R.C.H](https://github.com/vixttha/A.R.C.H-Active-Retired-Continuous-History) · [README HQ](https://github.com/vixttha/README-HQ)
+The [actual branch list](https://github.com/vixttha/Animated-Videos/branches) is authoritative for visible refs. The owner decides production scope and publication; branch presence does not grant execution or merge authority.
+
+## Verified foundation
+
+| Claim | Evidence | Limit |
+| --- | --- | --- |
+| BART source imported | [Pinned installation](https://github.com/vixttha/Animated-Videos/blob/c271bf4692edfcea0c6979ee1f81d5521dca4b44/INSTALLATION-PIN.json) | No fresh rig or render trial |
+| Provenistem source installed | [Official package pin](https://github.com/vixttha/Animated-Videos/blob/b27756aa25a11e6a7d5067adc0f173d7d9711911/INSTALLATION-PIN.json) | Source integrity is not feature implementation |
+| A.R.C.H bootstrap completed | [Public runner receipt](https://github.com/vixttha/Animated-Videos/actions/runs/49478262844) | Bootstrap alone is not a live observation |
+| README HQ candidate imported | [Source pin](https://github.com/vixttha/Animated-Videos/blob/cfbc1ed896ddb2d923b662b56f433f88df9b5efe/INSTALLATION-PIN.json) | Unpublished candidate; no official release claim |
+
+Rendering is intended to use standard free GitHub-hosted public runners. Benchmark representative frames, then choose frame ranges and output settings. Do not claim throughput, visual quality or video readiness before evidence exists.
+
+## Asset rights and public visibility
+
+Use original or appropriately licensed assets, textures, sound and dependencies. Record source and attribution for each asset; keep secrets and confidential material out of public history. Making a repository private later does not recall previously obtained copies.
+
+Upstream licenses remain applicable to the individual tools. No blanket license for new film assets is granted by this README.
+
+## Contribute and continue
+
+Report project-specific issues in [Animated Videos issues](https://github.com/vixttha/Animated-Videos/issues) and reproducible toolkit defects in [BART issues](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues). Include exact revisions and relevant non-confidential evidence. Major scope and publication decisions require owner approval.
+
+**Next milestone:** Choose the first film concept and approve a bounded asset, rig and rendering feasibility trial. No specific character, duration or visual style is assumed.
