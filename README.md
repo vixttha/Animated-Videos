@@ -6,7 +6,7 @@
 
 - Owner-approved V20 design: 201 approved decisions; AV-LAW-001 intentionally unresolved.
 - G0 applicable prerequisites for the bounded G1 software-pipeline test: closed.
-- G1: owner-authorized; first execution is initiated by this branch's push-triggered, manually inspectable workflow.
+- G1: owner-authorized; first preflight attempt stopped at Python action configuration before BART tests or rendering. Correction prepared; no rerun authorized yet.
 - The Seedkeeper: first-film concept approved; detailed character and environment specifications remain creative candidates until separately accepted.
 - No finished film, production-ready character rig, or G2 rendering authorization is claimed.
 

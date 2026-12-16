@@ -1,6 +1,6 @@
 # G1 — Minimum Production Capability
 
-**Status:** Owner-authorized 2026-12-16; implementation is bounded to this scope. Workflow result: NOT YET TESTED at commit preparation.
+**Status:** Owner-authorized 2026-12-16. Initial workflow run #49901584819 stopped at setup-python because `cache: false` is not a supported input. Python 3.12.16 installed, then the action failed; BART tests, Blender, FFmpeg, frame generation, and reproduction did not start. The invalid input is corrected in the branch. No rerun has been authorized.
 
 ## Purpose
 
@@ -13,7 +13,7 @@ Demonstrate that the repository can reproducibly exercise a minimal asset-to-vid
 - Tracking issue: https://github.com/vixttha/Animated-Videos/issues/2.
 - Parent baseline: `main` commit `9335fdf77d64a466bb684d3ecc84234562f41ade`.
 - BART consumer snapshot: branch commit `fae54ebc84eddf921277b92e5afb9b2305bc9f41`; embedded upstream source commit `e0e887a5e991a7a6ed7597e4a36dd47a49cd8ccb`; package version `0.0.3`.
-- One agent; two sequential GitHub-hosted jobs, never concurrent: primary test and clean reproduction. The workflow is push-triggered only when a commit to `Production-Pipeline` begins with `[run-g1]`; documentation-only pushes do not run it.
+- One agent; two sequential GitHub-hosted jobs, never concurrent: primary test and clean reproduction. The workflow is push-triggered only when a commit to `Production-Pipeline` begins with `[run-g1]` and changes `scripts/g1/**`; documentation-only or workflow-only corrective commits do not run it. A further run after a failure requires explicit owner authorization.
 - Main, other branches, upstream repositories, and permanent lifecycle states are not modified. No PR or merge.
 - No secrets, write tokens, external assets, music, fonts, paid services, GPU, scheduled jobs, or automatic retries.
 

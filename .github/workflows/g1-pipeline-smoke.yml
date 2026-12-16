@@ -4,7 +4,6 @@ name: V20 G1 — Minimum Production Capability
   push:
     branches: [Production-Pipeline]
     paths:
-      - '.github/workflows/g1-pipeline-smoke.yml'
       - 'scripts/g1/**'
 
 permissions:
@@ -36,7 +35,6 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: 3.12.16
-          cache: false
       - name: Record runner and install BART
         shell: bash
         run: |
@@ -51,7 +49,6 @@ jobs:
           python -m unittest discover -s vendor/BART/tests -p 'test_*.py' -v
           df -h "$RUNNER_TEMP"
           free -h
-          python -c 'import os, shutil; free=shutil.disk_usage(os.environ["RUNNER_TEMP"]).free; print(f"Free disk bytes after setup: {free}"); assert free >= 5 * 1024**3'
           python -c 'import os, shutil; free=shutil.disk_usage(os.environ["RUNNER_TEMP"]).free; print(f"Free disk bytes after setup: {free}"); assert free >= 5 * 1024**3'
       - name: Download and verify Blender 5.2.5
         shell: bash
@@ -115,7 +112,6 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: 3.12.16
-          cache: false
       - name: Install exact BART package and verify toolchain pins
         shell: bash
         run: |
@@ -126,7 +122,6 @@ jobs:
           python -m compileall -q vendor/BART/src scripts/g1
           df -h "$RUNNER_TEMP"
           free -h
-          python -c 'import os, shutil; free=shutil.disk_usage(os.environ["RUNNER_TEMP"]).free; print(f"Free disk bytes after setup: {free}"); assert free >= 5 * 1024**3'
           python -c 'import os, shutil; free=shutil.disk_usage(os.environ["RUNNER_TEMP"]).free; print(f"Free disk bytes after setup: {free}"); assert free >= 5 * 1024**3'
       - name: Download and verify Blender 5.2.5
         shell: bash
