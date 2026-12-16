@@ -1,0 +1,53 @@
+{
+  "record_version": "1.0.0",
+  "studio": "Animated Videos",
+  "roadmap_revision": "1.0.0",
+  "last_reconciled": "2026-12-16",
+  "branches": {
+    "main": {
+      "role": "Curated public studio homepage",
+      "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade"
+    },
+    "Production-Pipeline": {
+      "role": "Technical production engine and G1 evidence",
+      "accepted_candidate": "58a095633ae99b013c0e81da4207cf5c0a35278c",
+      "acceptance_documentation_head_at_registration": "887660fb4f31823434a510f187f44db4b3819d15"
+    },
+    "Production-HQ": {
+      "role": "Film catalog, creative specifications, production plans and history",
+      "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade"
+    },
+    "Asset-Library": {
+      "role": "Reusable asset catalog, provenance, validation and promotion",
+      "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade",
+      "initial_commit": "e913829a45c4eb4f8a4203e9d35f0b705aa7d43a",
+      "asset_count": 0
+    },
+    "film/AV-0001-the-seedkeeper": {
+      "role": "Independent first-film workspace",
+      "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade",
+      "initial_commit": "1dd87982222cd088be12aeb55af7058ae7e2b527"
+    }
+  },
+  "tools": {
+    "BART": "fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+    "Blender_tested_version": "5.2.5",
+    "FFmpeg_tested_version": "9.1"
+  },
+  "films": [
+    {
+      "film_id": "AV-0001",
+      "title": "The Seedkeeper",
+      "branch": "film/AV-0001-the-seedkeeper",
+      "status": "preproduction_specification_complete",
+      "asset_status": "not_built",
+      "render_status": "blocked_no_compliant_route",
+      "release_status": "not_started"
+    }
+  ],
+  "architecture": {
+    "AV-LAW-001": "unresolved",
+    "agent_count": 1,
+    "lifecycle": "Head -> Worker -> Validate -> Internal Auditor -> Head"
+  }
+}
