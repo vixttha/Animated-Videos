@@ -1,0 +1,55 @@
+{
+  "record_version": "1.0.0",
+  "asset_id": "AV-0001-CHAR-001",
+  "name": "REPLACE WITH ASSET NAME",
+  "category": "character",
+  "version": "1.0.0",
+  "status": "draft",
+  "source": {
+    "native_path": "REPLACE WITH PATH",
+    "sha256": "REPLACE WITH 64-CHARACTER SHA256",
+    "branch": "REPLACE WITH SOURCE BRANCH",
+    "commit": "REPLACE WITH 40-CHARACTER COMMIT",
+    "source_format": "REPLACE WITH NATIVE FORMAT"
+  },
+  "provenance": {
+    "creation_method": "REPLACE WITH ORIGINAL OR LICENSED SOURCE METHOD",
+    "creator": "REPLACE WITH CREATOR OR RIGHTS HOLDER",
+    "source_references": [],
+    "attribution": "",
+    "modification_history": []
+  },
+  "rights": {
+    "rights_holder": "REPLACE WITH RIGHTS HOLDER",
+    "status": "unknown",
+    "license": "",
+    "evidence": [],
+    "restrictions": ["Do not promote while rights status is unknown."]
+  },
+  "dependencies": [],
+  "technical_validation": {
+    "status": "pending",
+    "criteria": [],
+    "evidence": [],
+    "intentional_exceptions": []
+  },
+  "artistic_validation": {
+    "status": "pending",
+    "criteria": [],
+    "evidence": [],
+    "review_context": ""
+  },
+  "compatibility": {
+    "blender_version": "",
+    "bart_revision": "",
+    "formats": [],
+    "rig_compatibility": []
+  },
+  "previews": [],
+  "lifecycle": {
+    "created_on": "2026-12-16",
+    "updated_on": "2026-12-16",
+    "promoted_from": null,
+    "notes": ["Template only. Replace placeholders and validate against the schema before catalog registration."]
+  }
+}
