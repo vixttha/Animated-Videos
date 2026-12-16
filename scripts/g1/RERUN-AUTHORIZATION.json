@@ -1,0 +1,18 @@
+{
+  "authorization": "owner-approved",
+  "date": "2026-12-16",
+  "repository": "vixttha/Animated-Videos",
+  "branch": "Production-Pipeline",
+  "scope": "one additional G1 workflow execution only",
+  "previous_attempt": "https://github.com/vixttha/Animated-Videos/actions/runs/49901584819",
+  "previous_failure": "actions/setup-python rejected unsupported cache: false input after Python 3.12.16 installed; BART tests and downstream stages did not run",
+  "correction": "Remove unsupported cache input from both setup-python steps; omit cache input to keep caching disabled",
+  "workflow_constraints": [
+    "single agent",
+    "one sequential primary job followed by one clean-reproduction job",
+    "one workflow execution; no automatic retry",
+    "standard free public GitHub-hosted Ubuntu runners only",
+    "no secrets, paid services, GPU, main merge, release, or external repository writes"
+  ],
+  "stop_condition": "After this workflow execution, stop at G1 evidence review. Any further execution requires new explicit owner authorization."
+}
