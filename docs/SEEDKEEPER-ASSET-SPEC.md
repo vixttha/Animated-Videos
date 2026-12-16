@@ -1,5 +1,8 @@
 # The Seedkeeper — model-ready asset and rig specification candidate
 
+> Historical initial planning draft retained for traceability. The canonical completed AV-0001 asset specification is now `film/AV-0001-the-seedkeeper/docs/ASSET-SPECIFICATIONS.md`; use that branch for current production direction.
+
+
 **Status:** Planning specification only. Dimensions and component decisions below are proposed modeling targets, not yet owner-approved final art or built assets.
 
 ## Permanent identity and records
