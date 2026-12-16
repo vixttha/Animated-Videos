@@ -6,7 +6,7 @@
 
 - Owner-approved V20 design: 201 approved decisions; AV-LAW-001 intentionally unresolved.
 - G0 applicable prerequisites for the bounded G1 software-pipeline test: closed.
-- G1: following run #49907081410, the owner authorized one final bounded remediation and one final G1 execution. This branch adds strict Python-standard-library PNG RGB8 decoding (all five PNG row filters), lossless temporary PPM P6 intermediates, a newline-tolerant LGPL verifier that still rejects GPL/nonfree builds, and a built-in FFmpeg PPM decoder with `--disable-zlib` and no external codec libraries. The original 24 PNG frames remain authoritative; PPM intermediates are deleted after encoding. Local preflight passed 19 unit tests, Python compilation, shell syntax, and a 24-frame 640×360 PPM encode/full-decode smoke test using system FFmpeg 7.1.5. The final pinned FFmpeg 9.1 / Blender / BART G1 workflow is pending; no G1 pass is claimed.
+- G1: final authorized run [#49917202081](https://github.com/vixttha/Animated-Videos/actions/runs/49917202081) passed 67 BART tests, 19 PPM/LGPL tests, Blender 5.2.5 verification, signed FFmpeg 9.1 source verification/build, LGPL verification, and PPM decoder presence. It stopped at the PPM smoke command because the null muxer auto-selected disabled `wrapped_avframe`; the already-enabled MPEG-4 encoder was not explicitly selected. No actual BART asset processing, Blender rendering, MP4 encoding, selective recovery, or clean-runner reproduction was reached. The one authorized run is consumed; no further code change or workflow execution is authorized without fresh owner approval.
 - The Seedkeeper: first-film concept approved; detailed character and environment specifications remain creative candidates until separately accepted.
 - No finished film, production-ready character rig, or G2 rendering authorization is claimed.
 
@@ -17,6 +17,7 @@
 - `docs/G0-PREREQUISITE-CLOSURE.md` — closed G1 prerequisites and explicit remaining blockers.
 - `docs/G1-EXECUTION-SCOPE.md` — exact bounded software integration and regression scope.
 - `docs/G1-PPM-REMEDIATION-AUTHORIZATION-2026-12-16.md` — final owner-authorized PPM/FFmpeg remediation and one-run boundary.
+- `docs/G1-PPM-REMEDIATION-RESULT-2026-12-16.md` — final run evidence and remaining smoke-test blocker.
 - `LICENSE.md` — PolyForm Strict 1.0.0 applies only to original pipeline software on this branch; creative materials remain separately reserved.
 - `docs/SEEDKEEPER-CREATIVE-SPEC.md` — first-film creative direction.
 - `docs/SEEDKEEPER-ASSET-SPEC.md` — model-ready, proposed asset and rig breakdown.

@@ -1,6 +1,6 @@
 # G1 — Minimum Production Capability
 
-**Status:** After workflow [#49907081410](https://github.com/vixttha/Animated-Videos/actions/runs/49907081410), the owner explicitly authorized one final bounded remediation and one final G1 workflow execution. This candidate fixes the two FFmpeg blockers without adding external FFmpeg libraries: a strict Python-standard-library PNG RGB8 decoder converts the authoritative PNG frames to lossless temporary PPM P6 intermediates, and a whitespace-normalized LGPL verifier correctly handles FFmpeg's multiline LGPL notice while continuing to reject GPL/nonfree declarations. FFmpeg is explicitly configured with `--disable-zlib`, the built-in PPM decoder, and no external codec libraries. Nineteen local unit tests, Python compilation, shell syntax, and a 24-frame 640×360 PPM encode/full-decode smoke test with system FFmpeg 7.1.5 passed. The final pinned BART/Blender 5.2.5/FFmpeg 9.1 G1 execution is authorized once and is pending this commit; no G1 pass is claimed.
+**Status:** The final owner-authorized run [#49917202081](https://github.com/vixttha/Animated-Videos/actions/runs/49917202081) completed with failure at the FFmpeg PPM smoke-test command. It passed 67 pinned BART tests, 19 PPM/LGPL tests, Blender 5.2.5 checksum verification, FFmpeg 9.1 official signature verification, source compilation/installation, LGPL 2.1-or-later validation, and PPM decoder/MPEG-4 encoder presence. The build remains explicitly zlib-disabled with GPL/nonfree and external codec libraries excluded. The smoke command failed because the null muxer auto-selected wrapped_avframe, which was intentionally not enabled; the test did not explicitly select the already-enabled MPEG-4 encoder. The actual BART asset pipeline, Blender rendering, PPM-to-MP4 assembly, selective recovery, and clean-runner reproduction were not reached. The one authorized final execution is consumed. Do not change code or run another workflow without fresh explicit owner approval.
 
 ## Purpose
 
@@ -117,3 +117,32 @@ Implementation boundary:
 Local preflight evidence: 19 unit tests passed; Python byte-compilation and shell syntax checks passed; a 24-frame 640×360 PPM sequence encoded and fully decoded with system FFmpeg 7.1.5 (format smoke only, not a substitute for pinned FFmpeg 9.1); the license verifier accepted a multiline LGPL 2.1 fixture and rejected the installed GPL build.
 
 Stop at the first failed gate. No automatic retries, further workflow runs, main merge, PR, release, G2, creative film rendering, external repository writes, paid infrastructure, or scope expansion. If this one final run fails, preserve the evidence and return to the owner for a new decision.
+
+
+## Final G1 execution result — workflow 49917202081 (2026-12-16)
+
+**Workflow:** https://github.com/vixttha/Animated-Videos/actions/runs/49917202081  
+**Candidate commit:** c84e18d420140d291440cc39c41927032d4523ef  
+**Conclusion:** Failure at the FFmpeg PPM smoke-test output encoder selection. This was the fourth and final workflow execution currently authorized by the owner.
+
+Verified before the failure:
+- All 67 pinned BART tests passed.
+- All 19 new PNG-to-PPM and LGPL tests passed.
+- Blender 5.2.5 official archive checksum passed.
+- FFmpeg 9.1 official source PGP signature passed.
+- FFmpeg 9.1 compiled and installed.
+- FFmpeg reported LGPL 2.1-or-later; the repaired whitespace-normalized license check passed.
+- The FFmpeg build configuration explicitly included --disable-zlib, --disable-gpl and --disable-nonfree; the no-external-codec-library guard passed.
+- The built-in PPM decoder and native MPEG-4 encoder were both present.
+
+The remaining failure is confined to the build smoke-test command. It invokes the null muxer without an explicit video encoder. Because --disable-everything intentionally excludes wrapped_avframe, FFmpeg's automatic selection fails with "Default encoder for format null (codec wrapped_avframe) is probably disabled." The PPM decoder and MPEG-4 encoder were already built and listed. The minimal correction is to explicitly select the existing encoder in the smoke command, for example: ffmpeg -v error -f image2 -i ppm-smoke.ppm -frames:v 1 -c:v mpeg4 -f null -. This adds no library or codec and does not change the dependency boundary. The same explicit-encoder command passed a local format smoke check using system FFmpeg 7.1.5; this is not evidence that the pinned FFmpeg 9.1 command passed.
+
+Not reached:
+- BART asset creation/inspection/repair/conversion in the G1 fixture.
+- Blender scene/frame rendering.
+- Conversion of actual Blender output PNGs to temporary PPM.
+- FFmpeg MP4 assembly, metadata validation and full decode.
+- Selective recovery and clean-runner 24-frame reproduction.
+- G1 acceptance or G2 eligibility.
+
+The run is consumed. No additional code change or workflow execution is authorized without fresh owner approval. Preserve this result and return to the owner for a new decision.

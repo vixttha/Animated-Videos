@@ -47,3 +47,14 @@ Implementation preserves the no-external-FFmpeg-library boundary:
 The final workflow will rerun pinned BART tests, Blender 5.2.5 verification, signed FFmpeg 9.1 build/license/PPM smoke, the full BART asset and Blender render/recovery pipeline, PPM-to-MP4 assembly/full decode, and the sequential clean-runner reproduction. The PNG outputs remain authoritative; temporary PPM files are deleted after encoding and are not uploaded.
 
 This is the fourth and final currently authorized workflow execution. Stop at the first failure; no retry or further run is authorized without fresh owner approval.
+
+
+## Final G1 run result — workflow 49917202081 (2026-12-16)
+
+Workflow https://github.com/vixttha/Animated-Videos/actions/runs/49917202081 completed with failure at the FFmpeg PPM smoke-test output selection. Commit c84e18d420140d291440cc39c41927032d4523ef contains the PPM converter and LGPL repair.
+
+Passed: 67 pinned BART tests; 19 PNG-to-PPM/LGPL tests; Blender 5.2.5 archive checksum; FFmpeg 9.1 official source signature; FFmpeg source build/install; LGPL 2.1-or-later verification; no-GPL/nonfree/no-zlib/no-external-codec-library build guard; built-in PPM decoder and native MPEG-4 encoder presence.
+
+Failure: the PPM smoke command uses the null muxer without specifying an encoder. With --disable-everything, wrapped_avframe is intentionally absent, so FFmpeg cannot auto-select it. The minimal test-only correction is to specify -c:v mpeg4 before -f null -. This keeps the same built-in encoder and no-external-library architecture. The equivalent explicit-encoder command passed a local system FFmpeg 7.1.5 smoke check, not the pinned 9.1 build.
+
+The G1 asset pipeline, Blender rendering, actual PPM conversion, MP4 encoding/full decode, selective recovery, and clean-runner reproduction were skipped. The fourth/final currently authorized workflow run is consumed. No further code change or workflow execution is authorized without new explicit owner approval.
