@@ -17,8 +17,8 @@ One agent performs Head → Worker → Validate → Internal Auditor → Head. T
 - `A.R.C.H`: repository branch library and workspace coordination; not a scheduler.
 - `README-HQ`: documentation design and history.
 - `Production-Pipeline`: permanent production-engineering workspace, reusable capabilities, templates, manifests, and pipeline evidence. Created from main baseline `9335fdf77d64a466bb684d3ecc84234562f41ade`.
-- `Production-HQ`: established from main baseline `9335fdf77d64a466bb684d3ecc84234562f41ade`; owns film identities, creative specifications, production plans and history. Head at roadmap registration: `e1211f43015915e010af9869a4658e76885e2bdd`.
-- `Asset-Library`: established from the same main baseline; owns reusable asset identities, versions, provenance, validation and promotion. Head: `c27b4790357c13b0ab297e35a760c627b07dd892`; catalog intentionally empty.
+- `Production-HQ`: established from main baseline `9335fdf77d64a466bb684d3ecc84234562f41ade`; owns film identities, creative specifications, production plans and history. Current head at roadmap registration: `d6a2acce2fb6f68fe9ddb5a5e404b25a9b3d3dd7`.
+- `Asset-Library`: established from the same main baseline; owns reusable asset identities, versions, provenance, validation and promotion. Current head: `32d77598ba2a392b9294b55000104fee2a3aad27`; catalog intentionally empty.
 - `film/AV-0001-the-seedkeeper`: established from the same main baseline; owns AV-0001 film-specific specifications and future source assets. Specification commit: `1dd87982222cd088be12aeb55af7058ae7e2b527`.
 - Individual film branches: created only under explicit roadmap or film authorization; AV-0001 is the only film workspace established so far.
 
