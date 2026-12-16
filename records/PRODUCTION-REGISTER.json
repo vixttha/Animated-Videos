@@ -3,6 +3,7 @@
   "studio": "Animated Videos",
   "roadmap_revision": "1.0.0",
   "last_reconciled": "2026-12-16",
+  "pin_semantics": "Cross-branch commit pins are immutable snapshots captured at last_reconciled; query live GitHub branch refs for current heads.",
   "branches": {
     "main": {
       "role": "Curated public studio homepage",
@@ -12,7 +13,7 @@
       "role": "Technical production engine and G1 evidence",
       "accepted_candidate": "58a095633ae99b013c0e81da4207cf5c0a35278c",
       "acceptance_documentation_head_at_registration": "887660fb4f31823434a510f187f44db4b3819d15",
-      "current_head": "8ba8b3903613c64ba705a058af62c877efa39867"
+      "last_reconciled_head": "45d490f954f80f19f7754913acecb2aa6077a937"
     },
     "Production-HQ": {
       "role": "Film catalog, creative specifications, production plans and history",
@@ -24,13 +25,13 @@
       "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade",
       "initial_commit": "e913829a45c4eb4f8a4203e9d35f0b705aa7d43a",
       "asset_count": 0,
-      "current_head": "32d77598ba2a392b9294b55000104fee2a3aad27"
+      "last_reconciled_head": "32d77598ba2a392b9294b55000104fee2a3aad27"
     },
     "film/AV-0001-the-seedkeeper": {
       "role": "Independent first-film workspace",
       "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade",
       "initial_commit": "1dd87982222cd088be12aeb55af7058ae7e2b527",
-      "current_head": "5589a6a6e19e3818b6782d1f1538c43ff6eacaa7"
+      "last_reconciled_head": "5589a6a6e19e3818b6782d1f1538c43ff6eacaa7"
     }
   },
   "tools": {
