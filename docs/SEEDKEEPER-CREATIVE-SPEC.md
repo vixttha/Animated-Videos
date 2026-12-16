@@ -1,5 +1,8 @@
 # The Seedkeeper — creative specification
 
+> Historical initial planning draft retained for traceability. The canonical completed AV-0001 specification is now `film/AV-0001-the-seedkeeper/docs/CREATIVE-SPEC.md`; use that branch for current production direction.
+
+
 **Film identity:** AV-0001 (proposed permanent identity).  
 **Concept:** Owner-approved as the first V20 film.  
 **Detailed art direction:** Candidate for owner review; no production asset has yet been created.
