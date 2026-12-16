@@ -23,15 +23,31 @@
     "lifecycle"
   ],
   "properties": {
-    "record_version": { "const": "1.0.0" },
+    "record_version": {
+      "const": "1.0.0"
+    },
     "asset_id": {
       "type": "string",
       "pattern": "^AV-[0-9]{4}-[A-Z0-9-]+$"
     },
-    "name": { "type": "string", "minLength": 1 },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
     "category": {
       "type": "string",
-      "enum": ["character", "prop", "environment", "rig", "material", "animation", "camera", "lighting", "effect", "scene"]
+      "enum": [
+        "character",
+        "prop",
+        "environment",
+        "rig",
+        "material",
+        "animation",
+        "camera",
+        "lighting",
+        "effect",
+        "scene"
+      ]
     },
     "version": {
       "type": "string",
@@ -39,45 +55,120 @@
     },
     "status": {
       "type": "string",
-      "enum": ["draft", "candidate", "validated", "deprecated", "superseded", "retired"]
+      "enum": [
+        "draft",
+        "candidate",
+        "validated",
+        "deprecated",
+        "superseded",
+        "retired"
+      ]
     },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["native_path", "sha256", "branch", "commit"],
+      "required": [
+        "native_path",
+        "sha256",
+        "branch",
+        "commit"
+      ],
       "properties": {
-        "native_path": { "type": "string", "minLength": 1 },
-        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-        "branch": { "type": "string", "minLength": 1 },
-        "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
-        "source_format": { "type": "string" }
+        "native_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "source_format": {
+          "type": "string"
+        }
       }
     },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["creation_method", "creator", "source_references", "modification_history"],
+      "required": [
+        "creation_method",
+        "creator",
+        "source_references",
+        "modification_history"
+      ],
       "properties": {
-        "creation_method": { "type": "string", "minLength": 1 },
-        "creator": { "type": "string", "minLength": 1 },
-        "source_references": { "type": "array", "items": { "type": "string" } },
-        "attribution": { "type": "string" },
-        "modification_history": { "type": "array", "items": { "type": "string" } }
+        "creation_method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_references": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "modification_history": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "rights": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["rights_holder", "status", "license", "evidence", "restrictions"],
+      "required": [
+        "rights_holder",
+        "status",
+        "license",
+        "evidence",
+        "restrictions"
+      ],
       "properties": {
-        "rights_holder": { "type": "string", "minLength": 1 },
+        "rights_holder": {
+          "type": "string",
+          "minLength": 1
+        },
         "status": {
           "type": "string",
-          "enum": ["original_project_work", "licensed_external", "public_domain", "unknown"]
+          "enum": [
+            "original_project_work",
+            "licensed_external",
+            "public_domain",
+            "unknown"
+          ]
         },
-        "license": { "type": "string" },
-        "evidence": { "type": "array", "items": { "type": "string" } },
-        "restrictions": { "type": "array", "items": { "type": "string" } }
+        "license": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "dependencies": {
@@ -85,45 +176,127 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["asset_id", "version", "required"],
+        "required": [
+          "asset_id",
+          "version",
+          "required"
+        ],
         "properties": {
-          "asset_id": { "type": "string", "minLength": 1 },
-          "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
-          "required": { "type": "boolean" }
+          "asset_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+          },
+          "required": {
+            "type": "boolean"
+          }
         }
       }
     },
     "technical_validation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "criteria", "evidence"],
+      "required": [
+        "status",
+        "criteria",
+        "evidence"
+      ],
       "properties": {
-        "status": { "type": "string", "enum": ["pending", "pass", "fail", "not_applicable"] },
-        "criteria": { "type": "array", "items": { "type": "string" } },
-        "evidence": { "type": "array", "items": { "type": "string" } },
-        "intentional_exceptions": { "type": "array", "items": { "type": "string" } }
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "pass",
+            "fail",
+            "not_applicable"
+          ]
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "intentional_exceptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "artistic_validation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "criteria", "evidence"],
+      "required": [
+        "status",
+        "criteria",
+        "evidence"
+      ],
       "properties": {
-        "status": { "type": "string", "enum": ["pending", "pass", "fail", "not_applicable"] },
-        "criteria": { "type": "array", "items": { "type": "string" } },
-        "evidence": { "type": "array", "items": { "type": "string" } },
-        "review_context": { "type": "string" }
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "pass",
+            "fail",
+            "not_applicable"
+          ]
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "review_context": {
+          "type": "string"
+        }
       }
     },
     "compatibility": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["blender_version", "bart_revision", "formats", "rig_compatibility"],
+      "required": [
+        "blender_version",
+        "bart_revision",
+        "formats",
+        "rig_compatibility"
+      ],
       "properties": {
-        "blender_version": { "type": "string" },
-        "bart_revision": { "type": "string" },
-        "formats": { "type": "array", "items": { "type": "string" } },
-        "rig_compatibility": { "type": "array", "items": { "type": "string" } }
+        "blender_version": {
+          "type": "string"
+        },
+        "bart_revision": {
+          "type": "string"
+        },
+        "formats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rig_compatibility": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "previews": {
@@ -131,34 +304,94 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["path", "sha256"],
+        "required": [
+          "path",
+          "sha256"
+        ],
         "properties": {
-          "path": { "type": "string", "minLength": 1 },
-          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-          "view_description": { "type": "string" }
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "view_description": {
+            "type": "string"
+          }
         }
       }
     },
     "lifecycle": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["created_on", "updated_on", "notes"],
+      "required": [
+        "created_on",
+        "updated_on",
+        "notes"
+      ],
       "properties": {
-        "created_on": { "type": "string", "format": "date" },
-        "updated_on": { "type": "string", "format": "date" },
-        "promoted_from": { "type": ["string", "null"] },
-        "notes": { "type": "array", "items": { "type": "string" } }
+        "created_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "updated_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "promoted_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     }
   },
   "allOf": [
     {
-      "if": { "properties": { "status": { "const": "validated" } }, "required": ["status"] },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "validated"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
       "then": {
         "properties": {
-          "rights": { "properties": { "status": { "not": { "const": "unknown" } } } },
-          "technical_validation": { "properties": { "status": { "const": "pass" } } },
-          "artistic_validation": { "properties": { "status": "pass" } }
+          "rights": {
+            "properties": {
+              "status": {
+                "not": {
+                  "const": "unknown"
+                }
+              }
+            }
+          },
+          "technical_validation": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            }
+          },
+          "artistic_validation": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            }
+          }
         }
       }
     }
