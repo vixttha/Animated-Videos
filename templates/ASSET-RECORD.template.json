@@ -1,15 +1,15 @@
 {
   "record_version": "1.0.0",
-  "asset_id": "AV-0001-CHAR-001",
+  "asset_id": "AV-0000-PLACEHOLDER-000",
   "name": "REPLACE WITH ASSET NAME",
   "category": "character",
   "version": "1.0.0",
   "status": "draft",
   "source": {
     "native_path": "REPLACE WITH PATH",
-    "sha256": "REPLACE WITH 64-CHARACTER SHA256",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
     "branch": "REPLACE WITH SOURCE BRANCH",
-    "commit": "REPLACE WITH 40-CHARACTER COMMIT",
+    "commit": "0000000000000000000000000000000000000000",
     "source_format": "REPLACE WITH NATIVE FORMAT"
   },
   "provenance": {
@@ -24,7 +24,9 @@
     "status": "unknown",
     "license": "",
     "evidence": [],
-    "restrictions": ["Do not promote while rights status is unknown."]
+    "restrictions": [
+      "Do not promote while rights status is unknown."
+    ]
   },
   "dependencies": [],
   "technical_validation": {
@@ -50,6 +52,8 @@
     "created_on": "2026-12-16",
     "updated_on": "2026-12-16",
     "promoted_from": null,
-    "notes": ["Template only. Replace placeholders and validate against the schema before catalog registration."]
+    "notes": [
+      "Template only. Replace all placeholder values, especially zero hashes and zero commit, before using a candidate record."
+    ]
   }
 }
