@@ -31,3 +31,14 @@
 - Python 3.12.16 release: https://www.python.org/downloads/release/python-31216/
 - FFmpeg 9.1 source and release verification: https://www.ffmpeg.org/download.html
 - FFmpeg licensing: https://www.ffmpeg.org/legal.html
+
+
+## Roadmap execution update — 2026-12-16
+
+A later owner authorization directed execution of the seven-phase roadmap. Three branches have now been established from main baseline `9335fdf77d64a466bb684d3ecc84234562f41ade`:
+
+- `Production-HQ` — film identities, creative specifications, production plans and histories.
+- `Asset-Library` — reusable asset catalog, schema, provenance, validation and promotion policy. Its catalog is empty; no asset has been promoted.
+- `film/AV-0001-the-seedkeeper` — independent AV-0001 preproduction workspace.
+
+This update does not alter the historical scope of the original G0 closure. It does not close AV-LAW-001, authorize creative rendering, or claim that film assets or an animatic have been built.
