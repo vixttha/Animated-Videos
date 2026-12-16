@@ -1,0 +1,48 @@
+{
+  "record_version": "1.0.0",
+  "film_id": "AV-0001",
+  "title": "The Seedkeeper",
+  "branch": "film/AV-0001-the-seedkeeper",
+  "status": "preproduction_specification_complete",
+  "concept_status": "owner_approved",
+  "detailed_specification_status": "agent_completed_within_approved_scope",
+  "visual_acceptance_status": "pending_preview_review",
+  "asset_status": "not_built",
+  "rig_status": "not_built",
+  "animatic_status": "not_created",
+  "rendering_status": "blocked_no_compliant_route_under_current_constraints",
+  "release_status": "not_started",
+  "output": {
+    "duration_seconds": 6,
+    "frame_rate": 24,
+    "frame_start": 1,
+    "frame_end": 144,
+    "aspect_ratio": "16:9",
+    "target_resolution": "1920x1080",
+    "preview_resolution": "640x360",
+    "shot_count": 1,
+    "dialogue": false,
+    "audio_required": false
+  },
+  "pinned_references": {
+    "main_baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade",
+    "production_pipeline_branch": "887660fb4f31823434a510f187f44db4b3819d15",
+    "g1_accepted_candidate": "58a095633ae99b013c0e81da4207cf5c0a35278c",
+    "bart_branch": "fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+    "blender_tested_version": "5.2.5",
+    "ffmpeg_tested_version": "9.1"
+  },
+  "authority": {
+    "single_agent": true,
+    "head_worker_validate_internal_auditor_head": true,
+    "no_paid_infrastructure": true,
+    "no_alternative_infrastructure_without_owner_authorization": true,
+    "github_actions_scope": "software_project_development_and_testing_only",
+    "av_law_001": "unresolved"
+  },
+  "rights": {
+    "external_creative_assets": "not_permitted_without_verified_rights_and_recorded_approval",
+    "creative_materials_license": "reserved_all_rights_no_license_granted",
+    "audio": "not_required_for_initial_version"
+  }
+}
