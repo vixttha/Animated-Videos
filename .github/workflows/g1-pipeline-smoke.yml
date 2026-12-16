@@ -1,0 +1,155 @@
+name: V20 G1 — Minimum Production Capability
+
+"on":
+  push:
+    branches: [Production-Pipeline]
+    paths:
+      - '.github/workflows/g1-pipeline-smoke.yml'
+      - 'scripts/g1/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v20-g1-production-pipeline
+  cancel-in-progress: false
+
+jobs:
+  primary-test:
+    if: startsWith(github.event.head_commit.message, '[run-g1]')
+    name: BART → Blender → FFmpeg / recovery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Production-Pipeline source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Checkout exact BART consumer snapshot
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: vixttha/Animated-Videos
+          ref: fae54ebc84eddf921277b92e5afb9b2305bc9f41
+          path: vendor/BART
+          persist-credentials: false
+      - name: Set up Python 3.12.16
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: 3.12.16
+          cache: false
+      - name: Record runner and install BART
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Runner OS: $RUNNER_OS / $RUNNER_ARCH / $ImageOS $ImageVersion"
+          python --version
+          python -m pip --version
+          python -m pip install "setuptools==80.9.0"
+          python -m pip install --no-deps --no-build-isolation ./vendor/BART
+          python -m blender_agent version
+          python -m compileall -q vendor/BART/src vendor/BART/tests scripts/g1
+          python -m unittest discover -s vendor/BART/tests -p 'test_*.py' -v
+          df -h "$RUNNER_TEMP"
+          free -h
+          python -c 'import os, shutil; free=shutil.disk_usage(os.environ["RUNNER_TEMP"]).free; print(f"Free disk bytes after setup: {free}"); assert free >= 5 * 1024**3'
+          python -c 'import os, shutil; free=shutil.disk_usage(os.environ["RUNNER_TEMP"]).free; print(f"Free disk bytes after setup: {free}"); assert free >= 5 * 1024**3'
+      - name: Download and verify Blender 5.2.5
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz"
+          curl --fail --location --silent --show-error "$URL" -o "$RUNNER_TEMP/blender.tar.xz"
+          echo "6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204  $RUNNER_TEMP/blender.tar.xz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP/blender" --strip-components=1
+          "$RUNNER_TEMP/blender/blender" --version | head -n 3
+          echo "BLENDER_BIN=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+      - name: Build minimal signed FFmpeg 9.1 (no GPL/nonfree components)
+        shell: bash
+        run: bash scripts/g1/build_ffmpeg.sh
+      - name: Execute BART asset-to-video regression and selective recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/g1-primary"
+          python scripts/g1/run_g1.py --mode primary --output-root "$RUNNER_TEMP/g1-primary"
+          mkdir -p artifacts/g1/frames artifacts/g1/reports
+          cp "$RUNNER_TEMP/g1-primary/frames/"*.png artifacts/g1/frames/
+          cp "$RUNNER_TEMP/g1-primary/g1-smoke-test.mp4" artifacts/g1/
+          cp "$RUNNER_TEMP/g1-primary/reports/"*.json artifacts/g1/reports/
+          cp "$RUNNER_TEMP/ffmpeg-build/ffmpeg-configure.txt" artifacts/g1/reports/
+          cp "$RUNNER_TEMP/ffmpeg-build/ffmpeg-buildconf.txt" artifacts/g1/reports/
+      - name: Upload temporary G1 review evidence
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: g1-reference
+          path: artifacts/g1
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 6
+
+  clean-reproduction:
+    if: startsWith(github.event.head_commit.message, '[run-g1]')
+    name: Fresh-runner 24-frame reproduction
+    needs: primary-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout Production-Pipeline source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Checkout exact BART consumer snapshot
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: vixttha/Animated-Videos
+          ref: fae54ebc84eddf921277b92e5afb9b2305bc9f41
+          path: vendor/BART
+          persist-credentials: false
+      - name: Download primary reference frames and manifest
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: g1-reference
+          path: reference
+      - name: Set up Python 3.12.16
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: 3.12.16
+          cache: false
+      - name: Install exact BART package and verify toolchain pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install "setuptools==80.9.0"
+          python -m pip install --no-deps --no-build-isolation ./vendor/BART
+          python -m blender_agent version
+          python -m compileall -q vendor/BART/src scripts/g1
+          df -h "$RUNNER_TEMP"
+          free -h
+          python -c 'import os, shutil; free=shutil.disk_usage(os.environ["RUNNER_TEMP"]).free; print(f"Free disk bytes after setup: {free}"); assert free >= 5 * 1024**3'
+          python -c 'import os, shutil; free=shutil.disk_usage(os.environ["RUNNER_TEMP"]).free; print(f"Free disk bytes after setup: {free}"); assert free >= 5 * 1024**3'
+      - name: Download and verify Blender 5.2.5
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error "https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz" -o "$RUNNER_TEMP/blender.tar.xz"
+          echo "6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204  $RUNNER_TEMP/blender.tar.xz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP/blender" --strip-components=1
+          "$RUNNER_TEMP/blender/blender" --version | head -n 3
+          echo "BLENDER_BIN=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+      - name: Recreate source asset and render all 24 frames on a clean runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/g1-reproduction"
+          python scripts/g1/run_g1.py --mode reproduce --output-root "$RUNNER_TEMP/g1-reproduction" --reference-dir reference/frames --reference-manifest reference/reports/manifest.json
+          mkdir -p artifacts/reproduction
+          cp "$RUNNER_TEMP/g1-reproduction/reports/reproduction-compare.json" artifacts/reproduction/
+      - name: Upload clean reproduction receipt
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: g1-reproduction-receipt
+          path: artifacts/reproduction
+          if-no-files-found: error
+          retention-days: 7

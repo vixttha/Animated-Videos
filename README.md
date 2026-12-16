@@ -1,77 +1,36 @@
-# Animated Videos
+# Animated Videos — Production Pipeline
 
-**Original 3D films, made with BART and Blender.**
+**Permanent V20 production-engineering workspace.** This branch owns the approved master production blueprint, reusable pipeline capabilities, templates, manifests, and G1 engineering evidence. It does not replace the responsibilities of BART, Provenistem, A.R.C.H, README HQ, Production-HQ, Asset-Library, or individual film workspaces.
 
-Animated Videos is an independent creative production workspace for developing characters, creatures, props, environments and animated films. We use [BART — Blender-Agent Refinement Toolkit](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit) for asset engineering and Blender for the wider production process.
+## Current state
 
-> **Production status:** Foundation established. No finished film, production-ready rig or validated render pipeline yet. README version: v0.0.1 (documentation only, not a film or BART release).
+- Owner-approved V20 design: 201 approved decisions; AV-LAW-001 intentionally unresolved.
+- G0 applicable prerequisites for the bounded G1 software-pipeline test: closed.
+- G1: owner-authorized; first execution is initiated by this branch's push-triggered, manually inspectable workflow.
+- The Seedkeeper: first-film concept approved; detailed character and environment specifications remain creative candidates until separately accepted.
+- No finished film, production-ready character rig, or G2 rendering authorization is claimed.
 
-[Explore the production plan](#production-plan) · [Find the tool branches](#branch-directory) · [Review evidence](#verified-foundation) · [Asset rights](#asset-rights-and-public-visibility)
+## Responsibilities
 
-## Start here
+- `docs/MASTER-PRODUCTION-BLUEPRINT.md` — consolidated V20 architecture.
+- `docs/DECISION-REGISTER.json` — all 202 decision identities and traceability mappings.
+- `docs/G0-PREREQUISITE-CLOSURE.md` — closed G1 prerequisites and explicit remaining blockers.
+- `docs/G1-EXECUTION-SCOPE.md` — exact bounded software integration and regression scope.
+- `docs/SEEDKEEPER-CREATIVE-SPEC.md` — first-film creative direction.
+- `docs/SEEDKEEPER-ASSET-SPEC.md` — model-ready, proposed asset and rig breakdown.
+- `scripts/g1/` — minimal G1 test scripts.
+- `.github/workflows/g1-pipeline-smoke.yml` — sequential, single-lane public-runner software test.
 
-Explore the [initial ideas](https://github.com/vixttha/Animated-Videos/blob/Provenistem/ideas/INDEX.md) and [proposed features](https://github.com/vixttha/Animated-Videos/blob/Provenistem/features/INDEX.md) to understand the studio direction. The first useful outcome is a clear understanding of what is planned, what is already present, and which decision comes next.
+## Tool responsibilities
 
-| Reader | Where to go |
-| --- | --- |
-| Viewer | This page; no completed film is available yet. |
-| Creator | [BART documentation](https://github.com/vixttha/Animated-Videos/blob/BART/README.md) for current asset capabilities and prerequisites. |
-| Maintainer or agent | [Branch directory](#branch-directory), [A.R.C.H library](https://github.com/vixttha/Animated-Videos/tree/A.R.C.H) and the catalog. |
-| Documentation reviewer | [README v0.0.1 workspace](https://github.com/vixttha/Animated-Videos/tree/README-HQ/workspace/v0.0.1). |
+BART is the primary asset-engineering toolkit within its verified capabilities: primitive creation, inspection, conversion, and bounded mesh repair. Blender handles scene construction, rigging, animation, rendering, and operations outside BART's scope. FFmpeg assembles and validates the small G1 test video. The G1 codec is MPEG-4 Part 2 from a minimal FFmpeg build with GPL and nonfree components disabled; this is not a final-film delivery decision.
 
-## Production plan
+## Execution and safety
 
-```text
-Concept → Storyboard → 3D assets → Refinement → Rigging
-        → Animation → Scenes & cameras → Frames → Video → Review
-```
+The G1 workflow is restricted to software development and testing of this repository's pipeline. It uses one sequential primary job and one clean-reproduction job, one workflow concurrency group, pinned actions and source/tool versions, read-only repository permissions, no secrets, no GPU, no paid infrastructure, no schedule, and no automatic retry. The workflow is not a general-purpose creative render service. GitHub-hosted Actions is not authorized for The Seedkeeper's final creative rendering.
 
-Each authorized film is intended to have a distinct production branch. Preserve original assets and record their sources, rights, dependencies and validation results. Start with a bounded feasibility pilot before committing to a longer production.
+The workflow runs only on a deliberate push to `Production-Pipeline` whose commit message begins `[run-g1]`; documentation-only pushes do not execute it. The active tracking issue is [#2](https://github.com/vixttha/Animated-Videos/issues/2). No main changes, merges, releases, external repository writes, lifecycle operations, extra branches, meta-prompts, or advanced qualification are authorized.
 
-| Stage | Planned output | Current scope |
-| --- | --- | --- |
-| Concept | Story, characters, scenes and shot list | Proposal; first film not selected |
-| Asset engineering | Models and validated mesh transformations | BART source present; fresh project trials pending |
-| Rigging and animation | Rig controls, deformation checks and clips | Planned Blender work; not a current BART capability claim |
-| Cinematic production | Materials, lights, cameras and scenes | Planned |
-| Rendering and delivery | Frame batches, checksums and encoded video | Planned public CPU runner benchmark and encoding |
-| Review and preservation | Technical and visual review, source references and final output | Planned |
+## How to read results
 
-BART's documented operations are primitive creation, inspection, conversion and bounded mesh repair. It does not establish a complete rigging or video pipeline. Reviewed Blender scripts will be evaluated separately. See [BART's scope and roadmap](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/blob/e0e887a5e991a7a6ed7597e4a36dd47a49cd8ccb/docs/ROADMAP.md).
-
-## Branch directory
-
-Independent branch tools keep distinct responsibilities and version lines; they are not mandatory runtime dependencies or merged wholesale into film source.
-
-| Branch | Responsibility | Baseline |
-| --- | --- | --- |
-| `main` (published homepage) | Published project identity | Foundation |
-| [BART](https://github.com/vixttha/Animated-Videos/tree/BART) | Asset engineering | v0.0.3.4 development checkpoint; package 0.0.3 |
-| [Provenistem](https://github.com/vixttha/Animated-Videos/tree/Provenistem) | Ideas and features | Official v0.0.2.32 |
-| [A.R.C.H](https://github.com/vixttha/Animated-Videos/tree/A.R.C.H) | Repository library and workspace coordination | v0.0.1.4 integrated candidate |
-| [README-HQ](https://github.com/vixttha/Animated-Videos/tree/README-HQ) | Documentation design and history | v0.0.7.9 candidate; distribution v0.0.7 |
-
-The [actual branch list](https://github.com/vixttha/Animated-Videos/branches) is authoritative for visible refs. The owner decides production scope and publication; branch presence does not grant execution or merge authority.
-
-## Verified foundation
-
-| Claim | Evidence | Limit |
-| --- | --- | --- |
-| BART source imported | [Pinned installation](https://github.com/vixttha/Animated-Videos/blob/c271bf4692edfcea0c6979ee1f81d5521dca4b44/INSTALLATION-PIN.json) | No fresh rig or render trial |
-| Provenistem source installed | [Official package pin](https://github.com/vixttha/Animated-Videos/blob/b27756aa25a11e6a7d5067adc0f173d7d9711911/INSTALLATION-PIN.json) | Source integrity is not feature implementation |
-| A.R.C.H bootstrap completed | [Public runner receipt](https://github.com/vixttha/Animated-Videos/actions/runs/49478262844) | Bootstrap alone is not a live observation |
-| README HQ candidate imported | [Source pin](https://github.com/vixttha/Animated-Videos/blob/cfbc1ed896ddb2d923b662b56f433f88df9b5efe/INSTALLATION-PIN.json) | Unpublished candidate; no official release claim |
-
-Rendering is intended to use standard free GitHub-hosted public runners. Benchmark representative frames, then choose frame ranges and output settings. Do not claim throughput, visual quality or video readiness before evidence exists.
-
-## Asset rights and public visibility
-
-Use original or appropriately licensed assets, textures, sound and dependencies. Record source and attribution for each asset; keep secrets and confidential material out of public history. Making a repository private later does not recall previously obtained copies.
-
-Upstream licenses remain applicable to the individual tools. No blanket license for new film assets is granted by this README.
-
-## Contribute and continue
-
-Report project-specific issues in [Animated Videos issues](https://github.com/vixttha/Animated-Videos/issues) and reproducible toolkit defects in [BART issues](https://github.com/vixttha/Blender-Agent-Refinement-Toolkit/issues). Include exact revisions and relevant non-confidential evidence. Major scope and publication decisions require owner approval.
-
-**Next milestone:** Choose the first film concept and approve a bounded asset, rig and rendering feasibility trial. No specific character, duration or visual style is assumed.
+A green workflow is evidence for the bounded G1 test only. It is not proof of character rigging, film readiness, artistic acceptance, G2 infrastructure eligibility, or publication approval. Preserve failures and stop for review rather than silently relaxing acceptance thresholds.
