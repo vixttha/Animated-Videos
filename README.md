@@ -23,6 +23,10 @@ Production-HQ coordinates film work. It does not replace the technical responsib
 - `POLICY.md`: authority, branch, approval and record rules.
 - `RIGHTS-AND-LICENSING.md`: rights boundary.
 
+## Reusable technique reference
+
+The README-HQ workspace preserves five project-specific combinations of 57 distinct techniques each: studio-first, asset-rig, render-delivery, branch-continuity and evidence-rights. They are proposals, not claims that all techniques are implemented. Their selection manifest pins the separate `vixttha/README-HQ` `README-Technique-Library` v0.1.11 at commit `792c4647fe7746206acf68627e82adaff1af7013`.
+
 ## Branch directory
 
 | Branch | Responsibility |
