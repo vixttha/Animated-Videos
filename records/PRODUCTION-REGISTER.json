@@ -11,7 +11,8 @@
     "Production-Pipeline": {
       "role": "Technical production engine and G1 evidence",
       "accepted_candidate": "58a095633ae99b013c0e81da4207cf5c0a35278c",
-      "acceptance_documentation_head_at_registration": "887660fb4f31823434a510f187f44db4b3819d15"
+      "acceptance_documentation_head_at_registration": "887660fb4f31823434a510f187f44db4b3819d15",
+      "current_head": "5dbd64d30b3d85abab2ef70047b1be4cb7e38af4"
     },
     "Production-HQ": {
       "role": "Film catalog, creative specifications, production plans and history",
@@ -23,7 +24,7 @@
       "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade",
       "initial_commit": "e913829a45c4eb4f8a4203e9d35f0b705aa7d43a",
       "asset_count": 0,
-      "current_head": "c27b4790357c13b0ab297e35a760c627b07dd892"
+      "current_head": "32d77598ba2a392b9294b55000104fee2a3aad27"
     },
     "film/AV-0001-the-seedkeeper": {
       "role": "Independent first-film workspace",
