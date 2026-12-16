@@ -50,6 +50,9 @@ jobs:
           df -h "$RUNNER_TEMP"
           free -h
           python -c 'import os, shutil; free=shutil.disk_usage(os.environ["RUNNER_TEMP"]).free; print(f"Free disk bytes after setup: {free}"); assert free >= 5 * 1024**3'
+      - name: Test G1 PNG-to-PPM conversion and FFmpeg license guards
+        shell: bash
+        run: python -m unittest discover -s scripts/g1 -p 'test_*.py' -v
       - name: Download and verify Blender 5.2.5
         shell: bash
         run: |
@@ -76,6 +79,7 @@ jobs:
           cp "$RUNNER_TEMP/g1-primary/reports/"*.json artifacts/g1/reports/
           cp "$RUNNER_TEMP/ffmpeg-build/ffmpeg-configure.txt" artifacts/g1/reports/
           cp "$RUNNER_TEMP/ffmpeg-build/ffmpeg-buildconf.txt" artifacts/g1/reports/
+          cp "$RUNNER_TEMP/ffmpeg-build/ffmpeg-license.txt" artifacts/g1/reports/
       - name: Upload temporary G1 review evidence
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

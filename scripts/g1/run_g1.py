@@ -1,18 +1,17 @@
 from __future__ import annotations
 import argparse
-import binascii
 import hashlib
 import json
 import os
 import platform
 import resource
 import shutil
-import struct
 import subprocess
 import sys
 import time
-import zlib
 from pathlib import Path
+
+from png_to_ppm import convert_png_to_ppm, decode_png_rgb8
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts" / "g1"
@@ -45,50 +44,14 @@ def max_child_rss_mib() -> float:
 
 
 def png_info(path: Path):
-    data = path.read_bytes()
-    if not data.startswith(b"\x89PNG\r\n\x1a\n"):
-        raise RuntimeError(f"Bad PNG signature: {path}")
-    pos = 8
-    idat = []
-    ihdr = None
-    saw_end = False
-    while pos < len(data):
-        if pos + 12 > len(data):
-            raise RuntimeError(f"Truncated PNG chunk: {path}")
-        length = struct.unpack(">I", data[pos:pos + 4])[0]
-        kind = data[pos + 4:pos + 8]
-        start = pos + 8
-        end = start + length
-        if end + 4 > len(data):
-            raise RuntimeError(f"Truncated PNG data: {path}")
-        payload = data[start:end]
-        expected_crc = struct.unpack(">I", data[end:end + 4])[0]
-        actual_crc = binascii.crc32(kind + payload) & 0xffffffff
-        if actual_crc != expected_crc:
-            raise RuntimeError(f"PNG CRC mismatch: {path}")
-        if kind == b"IHDR":
-            if length != 13:
-                raise RuntimeError(f"Invalid IHDR length: {path}")
-            ihdr = struct.unpack(">IIBBBBB", payload)
-        elif kind == b"IDAT":
-            idat.append(payload)
-        elif kind == b"IEND":
-            saw_end = True
-            pos = end + 4
-            break
-        pos = end + 4
-    if not ihdr or not saw_end or pos != len(data):
-        raise RuntimeError(f"PNG missing required chunks or has trailing bytes: {path}")
-    width, height, depth, color, compression, filtering, interlace = ihdr
-    if (width, height, depth, color, compression, filtering, interlace) != (640, 360, 8, 2, 0, 0, 0):
-        raise RuntimeError(f"PNG profile mismatch: {path} {ihdr}")
-    raw = zlib.decompress(b"".join(idat))
-    stride = 1 + width * 3
-    if len(raw) != height * stride:
-        raise RuntimeError(f"PNG decoded scanline size mismatch: {path}")
-    if any(raw[y * stride] not in (0, 1, 2, 3, 4) for y in range(height)):
-        raise RuntimeError(f"Invalid PNG filter byte: {path}")
-    return {"width": width, "height": height, "bit_depth": depth, "color_type": "RGB", "decoded_bytes": len(raw)}
+    width, height, rgb = decode_png_rgb8(path.read_bytes(), expected_size=(640, 360))
+    return {
+        "width": width,
+        "height": height,
+        "bit_depth": 8,
+        "color_type": "RGB",
+        "decoded_bytes": len(rgb),
+    }
 
 
 def validate_frames(frame_dir: Path):
@@ -103,6 +66,29 @@ def validate_frames(frame_dir: Path):
     extras = [p.name for p in frame_dir.glob("frame_*.png") if p.name not in expected_names]
     if extras:
         raise RuntimeError(f"Unexpected frame files: {extras}")
+    return records
+
+
+
+def convert_frames_to_ppm(frame_dir: Path, ppm_dir: Path):
+    expected_names = {f"frame_{i:04d}.ppm" for i in range(1, 25)}
+    if ppm_dir.exists() and any(ppm_dir.iterdir()):
+        raise RuntimeError(f"PPM intermediate directory is not empty: {ppm_dir}")
+    ppm_dir.mkdir(parents=True, exist_ok=True)
+    records = []
+    for frame in range(1, 25):
+        png_path = frame_dir / f"frame_{frame:04d}.png"
+        ppm_path = ppm_dir / f"frame_{frame:04d}.ppm"
+        info = convert_png_to_ppm(png_path, ppm_path, expected_size=(640, 360))
+        records.append({
+            "frame": frame,
+            "png_sha256": sha256(png_path),
+            "ppm_sha256": sha256(ppm_path),
+            **info,
+        })
+    extras = [p.name for p in ppm_dir.iterdir() if p.name not in expected_names]
+    if extras:
+        raise RuntimeError(f"Unexpected PPM intermediate files: {extras}")
     return records
 
 
@@ -182,25 +168,41 @@ def primary(out: Path, blender: str):
     if not all(final_hashes[number] for number in (5, 12, 19)):
         raise RuntimeError("Selective recovery did not regenerate all requested frames")
 
+    ppm_dir = out / "ppm-intermediates"
+    ppm_records = convert_frames_to_ppm(frames, ppm_dir)
+    (reports / "ppm-conversion.json").write_text(
+        json.dumps({"format": "PPM P6", "lossless_rgb8": True, "temporary_only": True, "frames": ppm_records}, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
     ffmpeg = os.environ.get("FFMPEG_BIN", shutil.which("ffmpeg"))
     ffprobe = os.environ.get("FFPROBE_BIN", shutil.which("ffprobe"))
     if not ffmpeg or not ffprobe:
         raise RuntimeError("Pinned FFmpeg/FFprobe build is unavailable")
     ffmpeg_version = run([ffmpeg, "-version"], capture=True).splitlines()[0]
     ffmpeg_buildconf = run([ffmpeg, "-buildconf"], capture=True)
-    if "--enable-gpl" in ffmpeg_buildconf or "--enable-nonfree" in ffmpeg_buildconf:
-        raise RuntimeError("FFmpeg build unexpectedly enables GPL/nonfree components")
+    forbidden_flags = ("--enable-gpl", "--enable-nonfree", "--enable-zlib", "--enable-lib")
+    if any(flag in ffmpeg_buildconf for flag in forbidden_flags) or "--disable-zlib" not in ffmpeg_buildconf:
+        raise RuntimeError("FFmpeg build unexpectedly enables GPL, nonfree, zlib, or external libraries")
+    if "ffmpeg version 9.1" not in ffmpeg_version:
+        raise RuntimeError(f"Unexpected FFmpeg version: {ffmpeg_version}")
     encoders = run([ffmpeg, "-hide_banner", "-encoders"], capture=True)
     if "mpeg4" not in encoders:
         raise RuntimeError("FFmpeg native MPEG-4 encoder is unavailable")
+    decoders = run([ffmpeg, "-hide_banner", "-decoders"], capture=True)
+    if not any(len(parts := line.split()) > 1 and parts[1] == "ppm" for line in decoders.splitlines()):
+        raise RuntimeError("FFmpeg built-in PPM decoder is unavailable")
     video = out / "g1-smoke-test.mp4"
-    run([ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-framerate", "24", "-start_number", "1", "-i", str(frames / "frame_%04d.png"), "-frames:v", "24", "-c:v", "mpeg4", "-q:v", "2", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(video)])
+    run([ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-framerate", "24", "-start_number", "1", "-i", str(ppm_dir / "frame_%04d.ppm"), "-frames:v", "24", "-c:v", "mpeg4", "-q:v", "2", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(video)])
     probe = json.loads(run([ffprobe, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=codec_name,width,height,r_frame_rate,avg_frame_rate,nb_frames", "-show_entries", "format=duration", "-of", "json", str(video)], capture=True))
     stream = probe["streams"][0]
     duration = float(probe["format"]["duration"])
     if (stream.get("codec_name"), stream.get("width"), stream.get("height"), stream.get("r_frame_rate"), stream.get("nb_frames")) != ("mpeg4", 640, 360, "24/1", "24") or abs(duration - 1.0) > 1 / 24:
         raise RuntimeError(f"MP4 metadata mismatch: {probe}")
     run([ffmpeg, "-v", "error", "-i", str(video), "-f", "null", "/dev/null"])
+    shutil.rmtree(ppm_dir)
+    if ppm_dir.exists():
+        raise RuntimeError("Temporary PPM intermediates were not removed after encoding")
 
     inputs = {
         "pipeline_commit": os.environ.get("GITHUB_SHA", "unknown"),
@@ -215,12 +217,15 @@ def primary(out: Path, blender: str):
         "ffmpeg_binary_sha256": os.environ.get("FFMPEG_BINARY_SHA256", "unknown"),
         "ffprobe_binary_sha256": os.environ.get("FFPROBE_BINARY_SHA256", "unknown"),
         "ffmpeg_configure": os.environ.get("FFMPEG_CONFIGURE", "unknown"),
+        "ffmpeg_build_script_sha256": sha256(SCRIPTS / "build_ffmpeg.sh"),
+        "ffmpeg_license_verifier_sha256": sha256(SCRIPTS / "verify_ffmpeg_license.py"),
+        "png_to_ppm_script_sha256": sha256(SCRIPTS / "png_to_ppm.py"),
         "scene_script_sha256": sha256(SCRIPTS / "prepare_scene.py"),
         "render_script_sha256": sha256(SCRIPTS / "render_frames.py"),
         "compare_script_sha256": sha256(SCRIPTS / "compare_frames.py"),
         "runner_class": "ubuntu-24.04-x64",
     }
-    settings = {"resolution": [640, 360], "fps": 24, "frames": [1, 24], "frame_count": 24, "engine": "Cycles CPU", "samples": 16, "seed": 123, "denoising": False, "adaptive_sampling": False, "rotation_degrees": [0, 90], "interpolation": "LINEAR", "cache": "none", "output": "PNG RGB 8-bit; MP4 MPEG-4 Part 2; no audio"}
+    settings = {"resolution": [640, 360], "fps": 24, "frames": [1, 24], "frame_count": 24, "engine": "Cycles CPU", "samples": 16, "seed": 123, "denoising": False, "adaptive_sampling": False, "rotation_degrees": [0, 90], "interpolation": "LINEAR", "cache": "none", "output": "Authoritative PNG RGB 8-bit; lossless temporary PPM P6 intermediates; MP4 MPEG-4 Part 2; no audio"}
     fingerprint = canonical_fingerprint(inputs, settings)
     manifest = {"schema_version": 1, "inputs": inputs, "settings": settings, "fingerprint_sha256": fingerprint, "runner": {"os": platform.platform(), "arch": platform.machine(), "image_os": os.environ.get("ImageOS"), "image_version": os.environ.get("ImageVersion"), "run_id": os.environ.get("GITHUB_RUN_ID")}}
     if validate_manifest(manifest) != fingerprint:
@@ -257,6 +262,7 @@ def primary(out: Path, blender: str):
         "scene": scene_data,
         "frame_count": len(final_frames),
         "selective_recovery": {"regenerated": [5, 12, 19], "retained_21_hashes_unchanged": retained_unchanged},
+        "ppm_conversion": {"status": "lossless_rgb8_to_ppm_p6", "temporary_only": True, "frame_count": len(ppm_records), "frames": ppm_records},
         "fingerprint_sha256": fingerprint,
         "mismatched_fingerprint_rejected": mismatch_rejected,
         "max_frame_render_seconds": max_frame_seconds,
@@ -287,6 +293,9 @@ def reproduce(out: Path, blender: str, reference_dir: Path, reference_manifest_p
         "scene_script_sha256": sha256(SCRIPTS / "prepare_scene.py"),
         "render_script_sha256": sha256(SCRIPTS / "render_frames.py"),
         "compare_script_sha256": sha256(SCRIPTS / "compare_frames.py"),
+        "ffmpeg_build_script_sha256": sha256(SCRIPTS / "build_ffmpeg.sh"),
+        "ffmpeg_license_verifier_sha256": sha256(SCRIPTS / "verify_ffmpeg_license.py"),
+        "png_to_ppm_script_sha256": sha256(SCRIPTS / "png_to_ppm.py"),
         "runner_class": "ubuntu-24.04-x64",
     }
     for key, value in current.items():

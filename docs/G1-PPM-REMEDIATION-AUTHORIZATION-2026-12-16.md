@@ -1,0 +1,53 @@
+# Final G1 PPM/FFmpeg remediation authorization — 2026-12-16
+
+The owner explicitly authorized: "Keep the no-external-library architecture. Implement the PPM intermediary and repair the LGPL verification, then run the remaining G1 pipeline."
+
+## Exact authorization
+
+- Repository: vixttha/Animated-Videos
+- Branch: Production-Pipeline
+- Baseline: 742ae7529621ee0a4c9d8ab8a50866f2d46b4b86 (owner-authored PolyForm Strict licensing commit preserved)
+- Prior failed G1 run: https://github.com/vixttha/Animated-Videos/actions/runs/49907081410
+- Pinned BART consumer snapshot: fae54ebc84eddf921277b92e5afb9b2305bc9f41
+- Pinned BART upstream source: e0e887a5e991a7a6ed7597e4a36dd47a49cd8ccb
+- Pinned Blender: 5.2.5, official archive SHA-256 already recorded in G1 scope
+- Pinned FFmpeg: official 9.1 source release, PGP key fingerprint FCF986EA15E6E293A5644F10B4322F04D67658D8
+- Software license: preserve LICENSE.md, PolyForm Strict 1.0.0, and its scope limitation to original pipeline software.
+
+This authorizes one remediation commit and exactly one final G1 workflow execution (the fourth total). The primary and clean-reproduction jobs are sequential stages of that single execution.
+
+## Root cause
+
+Workflow #49907081410 passed all 67 pinned BART tests and Blender archive verification, and verified/compiled/installed signed FFmpeg 9.1. It failed because:
+1. The LGPL 2.1 notice from FFmpeg -L splits "GNU Lesser General Public" and "License" across lines, while the existing check searches for a single contiguous phrase.
+2. The minimal no-external-library FFmpeg configuration omitted zlib, so FFmpeg correctly disabled its PNG decoder. Enabling zlib would violate the approved dependency boundary.
+
+## Authorized implementation
+
+1. Keep all 24 Blender PNG RGB8 outputs as the authoritative render artifacts.
+2. Use Python 3.12's existing standard-library zlib module to decode PNG DEFLATE streams, verify chunk CRCs and reverse PNG filters 0–4. The existing G1 validator already uses this standard-library module; no third-party Python package is added.
+3. Convert each validated PNG into a canonical binary PPM P6 intermediate. Verify exact RGB byte preservation, dimensions, and PNG/PPM SHA-256 values.
+4. Keep PPM files in a temporary runner directory only. Delete them after successful MP4 encoding. Do not commit or upload PPM intermediates.
+5. Build FFmpeg 9.1 with --disable-zlib, --disable-gpl, --disable-nonfree and no external codec libraries. Enable only the built-in PPM decoder, MPEG-4 decoder/encoder, image2/MOV demuxers, MP4/null muxers, file protocol and required built-in filters.
+6. Normalize whitespace/newlines in the FFmpeg -L output; require an LGPL 2.1-or-later declaration and continue rejecting GPL/nonfree declarations.
+7. Add a build-time PPM decode smoke test and automated tests for PNG filters 0–4, malformed PNG/profile/CRC handling, exact PPM output, multiline LGPL acceptance, and GPL/nonfree rejection.
+8. Use PPM inputs for the existing 24-frame MPEG-4 Part 2 MP4 pipeline. Preserve all existing metadata/full-decode, selective-recovery, fingerprint, visual-tolerance and clean-runner criteria.
+
+## Local preflight completed
+
+- 19 unit tests passed.
+- Python byte-compilation passed.
+- Bash syntax validation passed.
+- A 24-frame 640×360 PPM P6 sequence encoded to a 24-frame, one-second MPEG-4 Part 2 MP4 and passed full decode using system FFmpeg 7.1.5. This is a PPM format smoke test only, not evidence for the pinned FFmpeg 9.1 build.
+- The LGPL verifier accepted a multiline LGPL 2.1 fixture and rejected the locally installed GPL build.
+
+## Execution boundary
+
+- One agent and one continuous lane.
+- One remediation commit on Production-Pipeline, followed by one final G1 workflow execution.
+- Standard public GitHub-hosted Ubuntu 24.04 x64 runners only; CPU only; no secrets, paid infrastructure, external repository writes, new Python packages, or additional FFmpeg codec libraries.
+- Preserve the 120-minute aggregate runner budget, existing BART/Blender/FFmpeg pins, all 18 acceptance criteria, all recovery thresholds and the sequential clean-runner reproduction.
+- Stop at the first failed gate. No automatic retries and no further workflow execution without new explicit owner authorization.
+- No main merge, PR, release, G2, final creative film rendering, publication, or scope expansion.
+
+The PNG frames remain authoritative. A successful workflow is evidence only for the bounded G1 software pipeline and still requires artifact/log review before G1 acceptance.

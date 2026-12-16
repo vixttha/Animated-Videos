@@ -31,3 +31,19 @@ Workflow: https://github.com/vixttha/Animated-Videos/actions/runs/49907081410. R
 - Not reached: BART asset create/inspect/repair/convert, Blender scene/frame rendering, FFmpeg MP4 assembly/decode, selective recovery, artifact upload, and clean-runner reproduction.
 
 Proposed boundary-preserving correction for owner review: use Python standard-library PNG decoding to produce lossless PPM intermediates, enable FFmpeg's built-in PPM decoder, and keep the original validated PNGs as the authoritative outputs. Separately make the LGPL text guard whitespace/newline tolerant. This proposal is not implemented. The newly authorized workflow execution is consumed; no additional code change or workflow execution is authorized without fresh owner approval.
+
+
+## Final owner authorization — PPM intermediary and FFmpeg license repair (2026-12-16)
+
+The owner explicitly authorized: "Keep the no-external-library architecture. Implement the PPM intermediary and repair the LGPL verification, then run the remaining G1 pipeline." This authorizes one remediation commit and one final G1 workflow execution after the three completed attempts. The intervening owner-authored PolyForm Strict license commit 742ae7529621ee0a4c9d8ab8a50866f2d46b4b86 is preserved.
+
+Implementation preserves the no-external-FFmpeg-library boundary:
+- Python's existing standard-library zlib module validates/decodes the authoritative Blender PNG RGB8 outputs and reverses PNG filters 0–4.
+- A strict converter writes lossless PPM P6 intermediates with exact RGB payload preservation, dimensions, and per-frame PNG/PPM SHA-256 receipts.
+- FFmpeg 9.1 explicitly uses --disable-zlib, --disable-gpl, --disable-nonfree, the built-in PPM decoder and native MPEG-4 Part 2 encoder; no external codec libraries or third-party Python packages are added.
+- The LGPL verifier normalizes whitespace/newlines, requires LGPL 2.1-or-later, and rejects GPL/nonfree declarations. The build also smoke-tests PPM decoding.
+- Nineteen local unit tests passed, including all five PNG row filters, CRC/profile rejection, exact PPM payload preservation, and GPL/nonfree license rejection. Python byte-compilation and shell syntax checks passed. A 24-frame 640×360 PPM sequence encoded and fully decoded with system FFmpeg 7.1.5 as a format smoke test only.
+
+The final workflow will rerun pinned BART tests, Blender 5.2.5 verification, signed FFmpeg 9.1 build/license/PPM smoke, the full BART asset and Blender render/recovery pipeline, PPM-to-MP4 assembly/full decode, and the sequential clean-runner reproduction. The PNG outputs remain authoritative; temporary PPM files are deleted after encoding and are not uploaded.
+
+This is the fourth and final currently authorized workflow execution. Stop at the first failure; no retry or further run is authorized without fresh owner approval.

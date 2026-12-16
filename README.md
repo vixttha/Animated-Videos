@@ -6,7 +6,7 @@
 
 - Owner-approved V20 design: 201 approved decisions; AV-LAW-001 intentionally unresolved.
 - G0 applicable prerequisites for the bounded G1 software-pipeline test: closed.
-- G1: remediation run #49907081410 passed all 67 pinned BART tests and Blender 5.2.5 archive verification, but stopped during FFmpeg 9.1 post-build validation. FFmpeg compiled and installed; its license check is incompatible with the upstream multi-line LGPL notice, and the configuration also omitted the zlib-dependent PNG decoder. Actual rendering, encoding, recovery, and clean-runner reproduction were not reached. No further workflow execution is authorized without new owner approval.
+- G1: following run #49907081410, the owner authorized one final bounded remediation and one final G1 execution. This branch adds strict Python-standard-library PNG RGB8 decoding (all five PNG row filters), lossless temporary PPM P6 intermediates, a newline-tolerant LGPL verifier that still rejects GPL/nonfree builds, and a built-in FFmpeg PPM decoder with `--disable-zlib` and no external codec libraries. The original 24 PNG frames remain authoritative; PPM intermediates are deleted after encoding. Local preflight passed 19 unit tests, Python compilation, shell syntax, and a 24-frame 640×360 PPM encode/full-decode smoke test using system FFmpeg 7.1.5. The final pinned FFmpeg 9.1 / Blender / BART G1 workflow is pending; no G1 pass is claimed.
 - The Seedkeeper: first-film concept approved; detailed character and environment specifications remain creative candidates until separately accepted.
 - No finished film, production-ready character rig, or G2 rendering authorization is claimed.
 
@@ -16,6 +16,8 @@
 - `docs/DECISION-REGISTER.json` — all 202 decision identities and traceability mappings.
 - `docs/G0-PREREQUISITE-CLOSURE.md` — closed G1 prerequisites and explicit remaining blockers.
 - `docs/G1-EXECUTION-SCOPE.md` — exact bounded software integration and regression scope.
+- `docs/G1-PPM-REMEDIATION-AUTHORIZATION-2026-12-16.md` — final owner-authorized PPM/FFmpeg remediation and one-run boundary.
+- `LICENSE.md` — PolyForm Strict 1.0.0 applies only to original pipeline software on this branch; creative materials remain separately reserved.
 - `docs/SEEDKEEPER-CREATIVE-SPEC.md` — first-film creative direction.
 - `docs/SEEDKEEPER-ASSET-SPEC.md` — model-ready, proposed asset and rig breakdown.
 - `scripts/g1/` — minimal G1 test scripts.
@@ -23,7 +25,7 @@
 
 ## Tool responsibilities
 
-BART is the primary asset-engineering toolkit within its verified capabilities: primitive creation, inspection, conversion, and bounded mesh repair. Blender handles scene construction, rigging, animation, rendering, and operations outside BART's scope. FFmpeg assembles and validates the small G1 test video. The G1 codec is MPEG-4 Part 2 from a minimal FFmpeg build with GPL and nonfree components disabled; this is not a final-film delivery decision.
+BART is the primary asset-engineering toolkit within its verified capabilities: primitive creation, inspection, conversion, and bounded mesh repair. Blender handles scene construction, rigging, animation, rendering, and operations outside BART's scope. The 24 PNG RGB8 frames remain authoritative. A Python-standard-library converter produces lossless temporary PPM P6 intermediates for FFmpeg's built-in PPM decoder; the intermediates are deleted after encoding. FFmpeg 9.1 is built with `--disable-zlib`, no external codec libraries, and GPL/nonfree components disabled, then assembles and validates the small G1 test video. This is not a final-film delivery decision.
 
 ## Execution and safety
 
