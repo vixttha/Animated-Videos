@@ -26,11 +26,13 @@
   },
   "pinned_references": {
     "main_baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade",
-    "production_pipeline_branch": "887660fb4f31823434a510f187f44db4b3819d15",
+    "production_pipeline_branch": "Production-Pipeline",
     "g1_accepted_candidate": "58a095633ae99b013c0e81da4207cf5c0a35278c",
     "bart_branch": "fae54ebc84eddf921277b92e5afb9b2305bc9f41",
     "blender_tested_version": "5.2.5",
-    "ffmpeg_tested_version": "9.1"
+    "ffmpeg_tested_version": "9.1",
+    "production_pipeline_pinned_commit": "8ba8b3903613c64ba705a058af62c877efa39867",
+    "g1_acceptance_documentation_commit": "887660fb4f31823434a510f187f44db4b3819d15"
   },
   "authority": {
     "single_agent": true,
