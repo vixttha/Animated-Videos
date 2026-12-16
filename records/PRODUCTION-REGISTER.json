@@ -12,7 +12,7 @@
       "role": "Technical production engine and G1 evidence",
       "accepted_candidate": "58a095633ae99b013c0e81da4207cf5c0a35278c",
       "acceptance_documentation_head_at_registration": "887660fb4f31823434a510f187f44db4b3819d15",
-      "current_head": "d9ac17a8a753a88400d9f011158312fa2b08f8f6"
+      "current_head": "8ba8b3903613c64ba705a058af62c877efa39867"
     },
     "Production-HQ": {
       "role": "Film catalog, creative specifications, production plans and history",
@@ -53,5 +53,16 @@
     "AV-LAW-001": "unresolved",
     "agent_count": 1,
     "lifecycle": "Head -> Worker -> Validate -> Internal Auditor -> Head"
+  },
+  "reusable_techniques": {
+    "workspace_branch": "README-HQ",
+    "combinations_path": "workspace/v0.0.1/combinations/",
+    "count": 5,
+    "distinct_techniques_per_combination": 57,
+    "library_repository": "vixttha/README-HQ",
+    "library_branch": "README-Technique-Library",
+    "library_version": "v0.1.11",
+    "library_commit": "792c4647fe7746206acf68627e82adaff1af7013",
+    "status": "proposed_reference_combinations_not_claimed_as_implemented"
   }
 }
