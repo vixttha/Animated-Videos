@@ -1,6 +1,6 @@
 # G1 — Minimum Production Capability
 
-**Status:** One additional rerun was explicitly owner-authorized and completed as workflow run #49904362891. The setup-python defect was corrected: Python 3.12.16 setup and BART 0.0.3 install passed. BART test discovery then failed with 62/63 tests and one import error: the nested BART checkout root was not on the Python import path for `scripts.verify_release_approval`. Blender, FFmpeg, asset-to-video execution, rendering, encoding, recovery, and clean reproduction were not reached. The single authorized rerun is consumed; stop at G1 review. No further execution is authorized without new owner approval.
+**Status:** The prior owner-authorized rerun completed as workflow run #49904362891. Python 3.12.16 and BART 0.0.3 installation passed, but BART test discovery failed with 62/63 tests because the consumer workflow ran discovery from the outer repository root while a BART test imports `scripts.verify_release_approval` from the nested BART root. Both pinned source files exist. The owner has now separately authorized one remediation commit and one additional G1 workflow execution. The consumer workflow now runs the complete BART test suite from `vendor/BART` through `scripts/g1/run_bart_tests.sh`. If all BART tests pass, that same workflow execution continues to Blender 5.2.5, the signed minimal FFmpeg 9.1 build, the 24-frame pipeline, selective recovery, full decode, and sequential clean-runner reproduction. Stop at the first failed gate; no automatic retry or further execution is authorized.
 
 ## Purpose
 
@@ -56,8 +56,8 @@ If any pinned archive, signature, source pin, or required encoder is unavailable
 ## Bounded resource budget
 
 - One workflow concurrency group; two jobs run sequentially; each job timeout 30 minutes.
-- Maximum 120 aggregate runner minutes across the initial workflow and one manually authorized rerun after diagnosis. No automatic retries.
-- One workflow execution plus at most one manually authorized rerun; if a failure requires further attempts, stop and seek owner review.
+- Maximum 120 aggregate runner minutes across the initial workflow, the first owner-authorized rerun, and the one additional remediation execution authorized on 2026-12-16. No automatic retries.
+- Exactly one additional workflow execution is authorized by the owner on 2026-12-16 to validate the BART import-path correction and, only if BART passes, the Blender/FFmpeg pipeline and clean reproduction. This is the third and final currently authorized workflow execution. The primary and clean-reproduction jobs are sequential stages of this one execution, not separate retries. Any further execution requires new explicit owner authorization.
 - One render process at a time; CPU only. Maximum 60 frame outputs per workflow execution (24 initial + 3 recovery + 24 clean reproduction = 51).
 - Preflight at least 5 GiB free disk after setup; peak RSS target ≤4 GiB; measured render time target ≤20 seconds per frame. Stop if projected budget is exceeded.
 - Temporary workflow artifact ≤50 MiB; seven-day retention. Do not commit frame caches or binaries.

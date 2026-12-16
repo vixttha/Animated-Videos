@@ -45,8 +45,8 @@ jobs:
           python -m pip install "setuptools==80.9.0"
           python -m pip install --no-deps --no-build-isolation ./vendor/BART
           python -m blender_agent version
-          python -m compileall -q vendor/BART/src vendor/BART/tests scripts/g1
-          python -m unittest discover -s vendor/BART/tests -p 'test_*.py' -v
+          python -m compileall -q vendor/BART/src vendor/BART/tests vendor/BART/scripts scripts/g1
+          bash scripts/g1/run_bart_tests.sh
           df -h "$RUNNER_TEMP"
           free -h
           python -c 'import os, shutil; free=shutil.disk_usage(os.environ["RUNNER_TEMP"]).free; print(f"Free disk bytes after setup: {free}"); assert free >= 5 * 1024**3'
