@@ -82,3 +82,15 @@ The sixth G1 run passed all 67 BART tests, 25 PPM/LGPL/Blender-version tests, Bl
 Under the owner's standing autonomous-approval direction, the minimal correction is approved: explicitly select the already-enabled native MPEG-4 encoder (`-c:v mpeg4`) for the null-muxer full-decode check. This forces FFmpeg to decode the complete input MP4 and encode the decoded frames into the discard-only null output. Two focused tests lock the exact command and path. No new library, package, codec, dependency, FFmpeg feature, version pin, or architecture change is introduced.
 
 This commit triggers the seventh G1 execution. It must finish PPM cleanup, full primary evidence preservation, fresh-runner 24-frame reproduction and all G1 acceptance checks. Existing runner budget, single-agent workflow, PolyForm Strict license, no-external-library architecture, and no-merge/no-release restrictions remain unchanged.
+
+## Final G1 acceptance — workflow 49920702717 (2026-12-16)
+
+**Result: PASS.** The primary BART→Blender→FFmpeg job and independent fresh-runner reproduction both succeeded on candidate `58a095633ae99b013c0e81da4207cf5c0a35278c`. All G1-AC01–G1-AC18 criteria are accepted on this branch. The detailed evidence matrix and same-agent adversarial review are in `docs/G1-ACCEPTANCE-2026-12-16.md`.
+
+Final evidence: 67 pinned BART tests; 27 focused tests; signed FFmpeg 9.1 with actual LGPL 2.1-or-later receipt and no GPL/nonfree/zlib/external codec libraries; Blender 5.2.5; 24 valid 640×360 RGB8 frames; successful selective recovery; lossless PPM P6 intermediates with all 24 PPM hashes independently reconciled; MPEG-4 MP4 metadata and full decode; temporary PPM cleanup; primary artifact upload; and independent fresh-runner 24-frame comparison within tolerance.
+
+Resource evidence: primary elapsed 67.11 seconds, peak child RSS 323.35 MiB, 91,066,945,536 bytes free after setup; total wall duration across all seven corrective executions was 12.17 minutes against the 120-minute cap.
+
+The PolyForm Strict license and SHA inventory are preserved. Main remained at `9335fdf77d64a466bb684d3ecc84234562f41ade`. No PR, merge, release, G2, final-film rendering, external repository write, paid infrastructure, or scope expansion occurred.
+
+G1 acceptance is branch-level only. Issue #2 remains open for a separate integration/merge review; no merge or release is authorized by this acceptance.

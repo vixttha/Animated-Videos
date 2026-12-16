@@ -71,3 +71,7 @@ The sixth G1 run passed all 67 BART tests, 25 PPM/LGPL/Blender-version tests, Bl
 Under the owner's standing autonomous-approval direction, the minimal correction is approved: explicitly select the already-enabled native MPEG-4 encoder (`-c:v mpeg4`) for the null-muxer full-decode check. This forces FFmpeg to decode the complete input MP4 and encode the decoded frames into the discard-only null output. Two focused tests lock the exact command and path. No new library, package, codec, dependency, FFmpeg feature, version pin, or architecture change is introduced.
 
 This commit triggers the seventh G1 execution. It must finish PPM cleanup, full primary evidence preservation, fresh-runner 24-frame reproduction and all G1 acceptance checks. Existing runner budget, single-agent workflow, PolyForm Strict license, no-external-library architecture, and no-merge/no-release restrictions remain unchanged.
+
+## G1 closure — 2026-12-16
+
+The seventh execution succeeded. The owner-directed autonomous corrections resolved the PPM smoke encoder, Blender LTS version normalization, and final null-muxer full-decode encoder selection without adding any dependency or changing the no-external-library architecture. All 18 G1 acceptance criteria passed; see `docs/G1-ACCEPTANCE-2026-12-16.md`. Acceptance is branch-level only. No merge, release, G2, or final-film rendering is authorized.

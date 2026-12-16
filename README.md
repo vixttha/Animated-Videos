@@ -6,7 +6,7 @@
 
 - Owner-approved V20 design: 201 approved decisions; AV-LAW-001 intentionally unresolved.
 - G0 applicable prerequisites for the bounded G1 software-pipeline test: closed.
-- G1: sixth run [#49919790983](https://github.com/vixttha/Animated-Videos/actions/runs/49919790983) passed 67 BART tests, 25 focused tests, Blender 5.2.5 LTS verification, signed FFmpeg 9.1 LGPL build, PPM smoke, BART operations, all 24 CPU renders, selective recovery, lossless PPM conversion, MP4 assembly and metadata validation. It stopped only at the final full-decode command because the null muxer again auto-selected disabled `wrapped_avframe`. The seventh candidate explicitly selects the existing MPEG-4 encoder for that check. PPM cleanup, artifact upload, fresh-runner reproduction and final G1 acceptance remain pending. No G1 pass is claimed.
+- G1: **PASS** — workflow [#49920702717](https://github.com/vixttha/Animated-Videos/actions/runs/49920702717), candidate `58a095633ae99b013c0e81da4207cf5c0a35278c`. Both primary pipeline and independent fresh-runner reproduction passed. All 18 G1 acceptance criteria are satisfied on `Production-Pipeline`; this is branch-level G1 acceptance only. No main merge, public release, G2, or final-film approval is included.
 - The Seedkeeper: first-film concept approved; detailed character and environment specifications remain creative candidates until separately accepted.
 - No finished film, production-ready character rig, or G2 rendering authorization is claimed.
 
@@ -17,7 +17,8 @@
 - `docs/G0-PREREQUISITE-CLOSURE.md` — closed G1 prerequisites and explicit remaining blockers.
 - `docs/G1-EXECUTION-SCOPE.md` — exact bounded software integration and regression scope.
 - `docs/G1-PPM-REMEDIATION-AUTHORIZATION-2026-12-16.md` — final owner-authorized PPM/FFmpeg remediation and one-run boundary.
-- `docs/G1-PPM-REMEDIATION-RESULT-2026-12-16.md` — run evidence, bounded correction and current G1 status.
+- `docs/G1-PPM-REMEDIATION-RESULT-2026-12-16.md` — remediation history and final G1 execution evidence.
+- `docs/G1-ACCEPTANCE-2026-12-16.md` — final 18-criterion G1 acceptance and internal audit.
 - `LICENSE.md` — PolyForm Strict 1.0.0 applies only to original pipeline software on this branch; creative materials remain separately reserved.
 - `docs/SEEDKEEPER-CREATIVE-SPEC.md` — first-film creative direction.
 - `docs/SEEDKEEPER-ASSET-SPEC.md` — model-ready, proposed asset and rig breakdown.
