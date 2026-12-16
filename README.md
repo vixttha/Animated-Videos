@@ -6,7 +6,7 @@
 
 - Owner-approved V20 design: 201 approved decisions; AV-LAW-001 intentionally unresolved.
 - G0 applicable prerequisites for the bounded G1 software-pipeline test: closed.
-- G1: run [#49917202081](https://github.com/vixttha/Animated-Videos/actions/runs/49917202081) passed the pinned BART, PPM/LGPL, Blender, FFmpeg signature/build/license and decoder-presence gates, then stopped because its PPM smoke command did not explicitly select the already-built MPEG-4 encoder. The owner subsequently delegated autonomous approval of bounded technical decisions; this candidate makes the exact `-c:v mpeg4` correction and triggers the fifth G1 execution. The actual render/recovery/reproduction pipeline remains unverified until that run completes. No G1 pass is claimed.
+- G1: fifth run [#49919128087](https://github.com/vixttha/Animated-Videos/actions/runs/49919128087) passed BART, PPM/LGPL, Blender archive, FFmpeg 9.1 signature/build/license, and the corrected PPM smoke test. BART asset operations and Blender scene preparation also completed. It then exposed an overly strict version-string comparison: Blender reports the verified pinned release as `5.2.5 LTS`, while the guard expected `5.2.5`. The sixth candidate normalizes only this official LTS suffix, adds six focused tests, and keeps the exact Blender pin/checksum. Rendering, video assembly, recovery, and clean-runner reproduction remain unverified. No G1 pass is claimed.
 - The Seedkeeper: first-film concept approved; detailed character and environment specifications remain creative candidates until separately accepted.
 - No finished film, production-ready character rig, or G2 rendering authorization is claimed.
 

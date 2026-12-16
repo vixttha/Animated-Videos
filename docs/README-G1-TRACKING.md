@@ -66,3 +66,11 @@ After the fourth execution, the owner directed: "Stop asking me questions make t
 **Correction:** the FFmpeg PPM smoke command now explicitly selects the already-built native MPEG-4 encoder using `-c:v mpeg4` before the null muxer. No new library, package, codec, FFmpeg feature, or dependency is introduced. The no-external-library architecture, `--disable-zlib`, GPL/nonfree exclusions, LGPL verification, pinned BART/Blender/FFmpeg versions, 18 G1 acceptance criteria, 120-minute aggregate runner budget, single-agent lane, two sequential public GitHub-hosted jobs, and all original recovery/reproduction thresholds remain unchanged.
 
 This commit is the fifth authorized G1 execution trigger. It is not permission to merge, publish, start G2, render the final film, change external repositories, or expand scope. Preserve and inspect the result; no automatic retries.
+
+## Autonomous bounded continuation — Blender LTS version normalization (2026-12-16)
+
+The fifth G1 run passed the corrected FFmpeg 9.1 build and PPM smoke test, completed BART asset operations and generated the Blender scene, then failed because the validator compared `bpy.app.version_string == "5.2.5 LTS"` against the pinned numeric version string `"5.2.5"`. The verified Blender archive checksum and runtime banner both identify Blender 5.2.5 LTS.
+
+Under the owner's standing direction to elaborate and approve bounded technical decisions autonomously, the minimal correction is approved and implemented: accept exactly `5.2.5` or `5.2.5 LTS`, reject all other versions/suffixes, and add six focused unit tests. The Blender version pin, official archive SHA-256, render settings, no-external-library architecture, FFmpeg LGPL configuration, G1 criteria, runner budget, single-agent workflow, and no-merge/no-release restrictions remain unchanged.
+
+This commit triggers the sixth G1 execution. It is a corrective continuation, not a blind retry. The run must continue through the actual 24-frame render, PNG-to-PPM conversion, MP4 assembly and full decode, selective recovery, and clean-runner reproduction. No G1 pass is claimed until every acceptance criterion is evidenced.

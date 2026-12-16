@@ -21,6 +21,12 @@ BLENDER_VERSION = "5.2.5"
 BLENDER_SHA256 = "6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204"
 
 
+def blender_version_matches(actual: str, expected: str) -> bool:
+    """Match Blender's numeric release while permitting its official LTS suffix."""
+    tokens = actual.strip().split()
+    return tokens == [expected] or tokens == [expected, "LTS"]
+
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -138,8 +144,8 @@ def build_assets_and_scene(out: Path, blender: str):
     scene_report = reports / "scene-report.json"
     blender_call(blender, SCRIPTS / "prepare_scene.py", ["--source-blend", str(workspace / "cube.blend"), "--scene-out", str(scene), "--report", str(scene_report)])
     scene_data = json.loads(scene_report.read_text(encoding="utf-8"))
-    if scene_data["blender_version"] != BLENDER_VERSION:
-        raise RuntimeError("Unexpected Blender runtime version")
+    if not blender_version_matches(scene_data["blender_version"], BLENDER_VERSION):
+        raise RuntimeError(f"Unexpected Blender runtime version: {scene_data['blender_version']!r}")
     if not scene_data["linear_interpolation_verified"]:
         raise RuntimeError("Linear animation interpolation not verified")
     return workspace, reports, frames, scene, scene_data, receipts, original_hash

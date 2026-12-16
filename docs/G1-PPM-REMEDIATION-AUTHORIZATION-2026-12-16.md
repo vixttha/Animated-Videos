@@ -55,3 +55,11 @@ The PNG frames remain authoritative. A successful workflow is evidence only for 
 ## Owner autonomous-approval direction — bounded continuation (2026-12-16)
 
 After the fourth execution, the owner directed that routine technical decisions be elaborated and approved autonomously rather than asking repeated confirmation questions. In this immediate context, that direction authorizes the exact minimal FFmpeg smoke-test correction (`-c:v mpeg4`) and one further G1 execution. All existing G1 scope, dependency, licensing, runner, evidence, and no-merge/no-release boundaries remain in force. No new library, package, or codec is introduced.
+
+## Autonomous bounded continuation — Blender LTS version normalization (2026-12-16)
+
+The fifth G1 run passed the corrected FFmpeg 9.1 build and PPM smoke test, completed BART asset operations and generated the Blender scene, then failed because the validator compared `bpy.app.version_string == "5.2.5 LTS"` against the pinned numeric version string `"5.2.5"`. The verified Blender archive checksum and runtime banner both identify Blender 5.2.5 LTS.
+
+Under the owner's standing direction to elaborate and approve bounded technical decisions autonomously, the minimal correction is approved and implemented: accept exactly `5.2.5` or `5.2.5 LTS`, reject all other versions/suffixes, and add six focused unit tests. The Blender version pin, official archive SHA-256, render settings, no-external-library architecture, FFmpeg LGPL configuration, G1 criteria, runner budget, single-agent workflow, and no-merge/no-release restrictions remain unchanged.
+
+This commit triggers the sixth G1 execution. It is a corrective continuation, not a blind retry. The run must continue through the actual 24-frame render, PNG-to-PPM conversion, MP4 assembly and full decode, selective recovery, and clean-runner reproduction. No G1 pass is claimed until every acceptance criterion is evidenced.

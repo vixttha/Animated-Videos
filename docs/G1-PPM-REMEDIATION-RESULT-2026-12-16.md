@@ -58,3 +58,35 @@ No G1 pass is claimed. No merge, release, G2, final creative rendering, or publi
 ## Owner direction and bounded continuation — 2026-12-16
 
 The owner directed autonomous elaboration and approval of bounded technical decisions rather than repeated confirmation requests. For this specific failure, the owner instruction authorizes the exact one-line smoke-test correction and another G1 execution. The command now explicitly selects the already-enabled MPEG-4 encoder with `-c:v mpeg4`; no dependency or architecture change is made. The fifth G1 execution will determine whether the pipeline can proceed to actual BART asset processing, Blender rendering, PPM conversion, MP4 assembly/full decode, selective recovery, and clean-runner reproduction. No G1 pass is claimed before that evidence exists.
+
+## Fifth G1 execution result — workflow 49919128087 (2026-12-16)
+
+**Workflow:** https://github.com/vixttha/Animated-Videos/actions/runs/49919128087  
+**Candidate commit:** 461b7a96e03b5f1d14e5e01dd534a51717e947df  
+**Conclusion:** Failed at the Blender runtime-version comparison after successful BART asset operations and scene preparation.
+
+Passed:
+- 67 pinned BART tests and BART installation.
+- 19 PNG-to-PPM/LGPL unit tests.
+- Blender 5.2.5 official archive checksum.
+- FFmpeg 9.1 official source signature, source compilation and installation.
+- Actual FFmpeg 9.1 LGPL 2.1-or-later verification.
+- No-GPL/nonfree/no-zlib/no-external-library configuration guard.
+- Built-in PPM decoder and native MPEG-4 encoder presence.
+- Corrected PPM smoke test using the explicit native MPEG-4 encoder.
+- BART create, inspect, repair, inspect, original-source preservation, and STL-to-BLEND conversion completed before the failure.
+- Blender prepared and saved the scene; the scene-generation script completed its geometry, animation keyframe, and interpolation validations.
+
+Exact root cause: `prepare_scene.py` records `bpy.app.version_string`, which is the official value `5.2.5 LTS`. The outer validator compared that display string directly to `BLENDER_VERSION = "5.2.5"`, so it rejected the correctly pinned Blender 5.2.5 LTS executable after successful scene preparation. The archive checksum and runtime banner both confirm the intended 5.2.5 build; the version guard is too strict about the documented LTS suffix.
+
+The bounded correction adds a version matcher that accepts exactly the expected numeric version, optionally followed by the official `LTS` suffix. It rejects different numeric versions, beta/other suffixes, malformed values, and empty strings. Six focused tests cover those cases. No Blender pin, checksum, rendering setting, or dependency is changed.
+
+Not reached: 24-frame render, PNG-to-PPM conversion of rendered frames, MP4 assembly/metadata/full decode, selective recovery, and clean-runner reproduction. No G1 pass is claimed.
+
+## Fifth-run failure analysis and sixth execution authorization — 2026-12-16
+
+Workflow #49919128087 passed the pinned BART suite (67 tests), the 19 PPM/LGPL tests, Blender 5.2.5 archive verification, signed FFmpeg 9.1 source build, LGPL verification, no-external-library guard, PPM decoder presence, and the corrected explicit-MPEG-4 PPM smoke test. BART asset creation/inspection/repair/conversion completed and Blender scene preparation finished its geometry and animation checks.
+
+The only failure was the outer version comparison: Blender's `bpy.app.version_string` is `5.2.5 LTS`, but the guard compared it literally with `5.2.5`. The official archive checksum and runtime banner confirm the pinned 5.2.5 LTS release. The correction accepts only the exact numeric pin with optional official `LTS` suffix and rejects other suffixes or version numbers. Six unit tests cover the acceptance/rejection cases.
+
+The owner has directed autonomous approval of bounded technical decisions. This is the sixth G1 corrective execution, with no change to pinned dependencies, acceptance criteria, runner budget, or architecture. It must complete rendering, actual PPM conversion, MP4 validation/full decode, selective recovery, and fresh-runner reproduction. No G1 pass is claimed until all gates pass.
