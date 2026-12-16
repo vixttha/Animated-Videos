@@ -94,3 +94,10 @@ Resource evidence: primary elapsed 67.11 seconds, peak child RSS 323.35 MiB, 91,
 The PolyForm Strict license and SHA inventory are preserved. Main remained at `9335fdf77d64a466bb684d3ecc84234562f41ade`. No PR, merge, release, G2, final-film rendering, external repository write, paid infrastructure, or scope expansion occurred.
 
 G1 acceptance is branch-level only. Issue #2 remains open for a separate integration/merge review; no merge or release is authorized by this acceptance.
+
+
+## G1 freeze — 2026-12-16
+
+G1 is accepted and frozen at candidate `58a095633ae99b013c0e81da4207cf5c0a35278c`. Final workflow #49920702717 passed both the primary pipeline and independent fresh-runner reproduction; all 18 acceptance criteria passed. No routine rerun or expansion is planned. Reopen only for a demonstrated defect or separately authorized change. The full acceptance record remains `docs/G1-ACCEPTANCE-2026-12-16.md`.
+
+The seven-phase roadmap is tracked separately from G1. G1 acceptance does not authorize creative rendering, G2, main integration or release.
