@@ -1,6 +1,6 @@
 # G1 — Minimum Production Capability
 
-**Status:** Owner-authorized 2026-12-16. Initial workflow run #49901584819 stopped at setup-python because `cache: false` is not a supported input. Python 3.12.16 installed, then the action failed; BART tests, Blender, FFmpeg, frame generation, and reproduction did not start. The invalid input is corrected in the branch. No rerun has been authorized.
+**Status:** One additional rerun was explicitly owner-authorized and completed as workflow run #49904362891. The setup-python defect was corrected: Python 3.12.16 setup and BART 0.0.3 install passed. BART test discovery then failed with 62/63 tests and one import error: the nested BART checkout root was not on the Python import path for `scripts.verify_release_approval`. Blender, FFmpeg, asset-to-video execution, rendering, encoding, recovery, and clean reproduction were not reached. The single authorized rerun is consumed; stop at G1 review. No further execution is authorized without new owner approval.
 
 ## Purpose
 

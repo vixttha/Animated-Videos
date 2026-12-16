@@ -6,7 +6,7 @@
 
 - Owner-approved V20 design: 201 approved decisions; AV-LAW-001 intentionally unresolved.
 - G0 applicable prerequisites for the bounded G1 software-pipeline test: closed.
-- G1: owner-authorized; first preflight attempt stopped at Python action configuration before BART tests or rendering. Correction prepared; no rerun authorized yet.
+- G1: one owner-authorized rerun completed as workflow run #49904362891 and stopped at BART test discovery (62/63 tests; one import error). Root cause: nested BART repository root was not on Python's import path. Blender, FFmpeg, frame rendering, encoding, recovery, and clean reproduction were not reached. Stop at G1 review; no further rerun authorized.
 - The Seedkeeper: first-film concept approved; detailed character and environment specifications remain creative candidates until separately accepted.
 - No finished film, production-ready character rig, or G2 rendering authorization is claimed.
 
