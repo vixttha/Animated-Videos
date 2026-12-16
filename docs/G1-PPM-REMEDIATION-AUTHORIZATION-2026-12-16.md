@@ -63,3 +63,11 @@ The fifth G1 run passed the corrected FFmpeg 9.1 build and PPM smoke test, compl
 Under the owner's standing direction to elaborate and approve bounded technical decisions autonomously, the minimal correction is approved and implemented: accept exactly `5.2.5` or `5.2.5 LTS`, reject all other versions/suffixes, and add six focused unit tests. The Blender version pin, official archive SHA-256, render settings, no-external-library architecture, FFmpeg LGPL configuration, G1 criteria, runner budget, single-agent workflow, and no-merge/no-release restrictions remain unchanged.
 
 This commit triggers the sixth G1 execution. It is a corrective continuation, not a blind retry. The run must continue through the actual 24-frame render, PNG-to-PPM conversion, MP4 assembly and full decode, selective recovery, and clean-runner reproduction. No G1 pass is claimed until every acceptance criterion is evidenced.
+
+## Autonomous bounded continuation — final full-decode output selection (2026-12-16)
+
+The sixth G1 run passed all 67 BART tests, 25 PPM/LGPL/Blender-version tests, Blender 5.2.5 verification, signed FFmpeg 9.1 LGPL build, PPM smoke, BART asset operations, all 24 CPU renders, selective recovery of frames 5/12/19, lossless PNG-to-PPM conversion, MP4 assembly, and FFprobe metadata validation. It failed only when the final full-decode command wrote to the null muxer without selecting an output encoder; the minimal FFmpeg build intentionally excludes `wrapped_avframe`.
+
+Under the owner's standing autonomous-approval direction, the minimal correction is approved: explicitly select the already-enabled native MPEG-4 encoder (`-c:v mpeg4`) for the null-muxer full-decode check. This forces FFmpeg to decode the complete input MP4 and encode the decoded frames into the discard-only null output. Two focused tests lock the exact command and path. No new library, package, codec, dependency, FFmpeg feature, version pin, or architecture change is introduced.
+
+This commit triggers the seventh G1 execution. It must finish PPM cleanup, full primary evidence preservation, fresh-runner 24-frame reproduction and all G1 acceptance checks. Existing runner budget, single-agent workflow, PolyForm Strict license, no-external-library architecture, and no-merge/no-release restrictions remain unchanged.

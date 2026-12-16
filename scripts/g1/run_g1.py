@@ -26,6 +26,11 @@ def blender_version_matches(actual: str, expected: str) -> bool:
     tokens = actual.strip().split()
     return tokens == [expected] or tokens == [expected, "LTS"]
 
+def ffmpeg_full_decode_command(ffmpeg: str, video: Path) -> list[str]:
+    """Decode the complete MP4 and use the already-enabled MPEG-4 encoder for null output."""
+    return [ffmpeg, "-v", "error", "-i", str(video), "-c:v", "mpeg4", "-f", "null", "/dev/null"]
+
+
 
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -205,7 +210,7 @@ def primary(out: Path, blender: str):
     duration = float(probe["format"]["duration"])
     if (stream.get("codec_name"), stream.get("width"), stream.get("height"), stream.get("r_frame_rate"), stream.get("nb_frames")) != ("mpeg4", 640, 360, "24/1", "24") or abs(duration - 1.0) > 1 / 24:
         raise RuntimeError(f"MP4 metadata mismatch: {probe}")
-    run([ffmpeg, "-v", "error", "-i", str(video), "-f", "null", "/dev/null"])
+    run(ffmpeg_full_decode_command(ffmpeg, video))
     shutil.rmtree(ppm_dir)
     if ppm_dir.exists():
         raise RuntimeError("Temporary PPM intermediates were not removed after encoding")

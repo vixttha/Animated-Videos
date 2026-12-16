@@ -90,3 +90,28 @@ Workflow #49919128087 passed the pinned BART suite (67 tests), the 19 PPM/LGPL t
 The only failure was the outer version comparison: Blender's `bpy.app.version_string` is `5.2.5 LTS`, but the guard compared it literally with `5.2.5`. The official archive checksum and runtime banner confirm the pinned 5.2.5 LTS release. The correction accepts only the exact numeric pin with optional official `LTS` suffix and rejects other suffixes or version numbers. Six unit tests cover the acceptance/rejection cases.
 
 The owner has directed autonomous approval of bounded technical decisions. This is the sixth G1 corrective execution, with no change to pinned dependencies, acceptance criteria, runner budget, or architecture. It must complete rendering, actual PPM conversion, MP4 validation/full decode, selective recovery, and fresh-runner reproduction. No G1 pass is claimed until all gates pass.
+
+## Sixth G1 execution result — workflow 49919790983 (2026-12-16)
+
+**Workflow:** https://github.com/vixttha/Animated-Videos/actions/runs/49919790983  
+**Candidate commit:** 9a99cb35f1a7741b9c5eacfdfa9dcc9bb8de5515  
+**Conclusion:** Failed at the final full-decode validation command, after all 24 renders, selective recovery, PPM conversion, MP4 assembly, and MP4 metadata checks succeeded.
+
+Passed:
+- 67 pinned BART tests.
+- 25 focused PPM/LGPL/Blender-version tests, including exact acceptance of `5.2.5 LTS` and rejection of other versions/suffixes.
+- Blender 5.2.5 archive SHA-256 and runtime version check.
+- FFmpeg 9.1 signed source verification, build/install, LGPL 2.1-or-later check, and no-GPL/nonfree/no-zlib/no-external-library configuration.
+- Built-in PPM decoder and native MPEG-4 encoder checks; explicit MPEG-4 PPM smoke test.
+- BART asset creation, inspection, repair, original preservation, and conversion.
+- Blender scene geometry and animation validation.
+- All 24 CPU-rendered PNG frames (640×360).
+- Selective recovery of frames 5, 12 and 19.
+- PNG-to-PPM lossless conversion and MP4 assembly.
+- FFprobe metadata validation for MPEG-4, 640×360, 24 FPS, 24 frames and one-second duration.
+
+Failure: the final full-decode check again sent output to the null muxer without selecting an output encoder. The minimal build intentionally omits `wrapped_avframe`, so FFmpeg auto-selection failed. This is the same known null-muxer output-selection issue, now isolated to the final validation command. It does not indicate an input decoder, PPM conversion, MP4 assembly, or metadata failure.
+
+Bounded correction: route the full-decode check through a small command builder that explicitly selects the already-enabled native MPEG-4 encoder (`-c:v mpeg4`) before `-f null`. This still fully decodes every input frame and re-encodes the decoded frames to the discard-only null muxer. It adds no codec, dependency, or library. Two unit tests lock the exact command shape and supplied video path.
+
+Not yet reached: temporary PPM cleanup after successful full decode, primary evidence upload, clean-runner reproduction, and G1 acceptance. No G1 pass is claimed.
