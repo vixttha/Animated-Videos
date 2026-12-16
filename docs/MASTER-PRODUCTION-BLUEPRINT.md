@@ -1,7 +1,7 @@
 # Animated Videos — V20 Master Production Blueprint
 
-**Revision 2 — 2026-12-16**  
-**Status:** Consolidated design approved; applicable G0 prerequisites for G1 closed; G1 execution authorized and bounded.
+**Revision 3 — 2026-12-16**  
+**Status:** G1 accepted and frozen; Production-HQ, Asset-Library and AV-0001 film workspace established; preproduction specification complete; creative rendering blocked under current infrastructure law.
 
 ## 1. Authority and preserved decisions
 
@@ -17,9 +17,10 @@ One agent performs Head → Worker → Validate → Internal Auditor → Head. T
 - `A.R.C.H`: repository branch library and workspace coordination; not a scheduler.
 - `README-HQ`: documentation design and history.
 - `Production-Pipeline`: permanent production-engineering workspace, reusable capabilities, templates, manifests, and pipeline evidence. Created from main baseline `9335fdf77d64a466bb684d3ecc84234562f41ade`.
-- `Production-HQ`: approved future responsibility for film specifications, creative decisions, and production catalog; not created by this authorization.
-- `Asset-Library`: approved future responsibility for accepted reusable assets; not created by this authorization.
-- Individual film branches: created only when separately authorized.
+- `Production-HQ`: established from main baseline `9335fdf77d64a466bb684d3ecc84234562f41ade`; owns film identities, creative specifications, production plans and history. Head at roadmap registration: `e1211f43015915e010af9869a4658e76885e2bdd`.
+- `Asset-Library`: established from the same main baseline; owns reusable asset identities, versions, provenance, validation and promotion. Head: `c27b4790357c13b0ab297e35a760c627b07dd892`; catalog intentionally empty.
+- `film/AV-0001-the-seedkeeper`: established from the same main baseline; owns AV-0001 film-specific specifications and future source assets. Specification commit: `1dd87982222cd088be12aeb55af7058ae7e2b527`.
+- Individual film branches: created only under explicit roadmap or film authorization; AV-0001 is the only film workspace established so far.
 
 No responsibilities are duplicated or wholesale merged. Tool source snapshots are pinned independently; only necessary components are used in each production.
 
@@ -51,9 +52,9 @@ BART performs only its verified operations: primitive creation, read-only inspec
 
 - G0: consolidated design and applicable prerequisites. Applicable G1 prerequisites are closed in `G0-PREREQUISITE-CLOSURE.md`.
 - G1: genuine software development and regression testing of the asset-to-video pipeline, using a one-second rotating-cube fixture. It is not a creative film. Execution is authorized under `G1-EXECUTION-SCOPE.md`.
-- G2: The Seedkeeper creative film. Creative direction is approved at concept level; detailed asset choices remain proposed. G2 final creative rendering is blocked because the current free GitHub-hosted-runner-only rule does not authorize using Actions as a general-purpose creative render farm, and no alternative infrastructure is authorized.
-- G3+: production-driven improvements only after demonstrated needs.
+- G2: The Seedkeeper preproduction specification is complete on `film/AV-0001-the-seedkeeper`. No production model, rig, scene, animatic or film has been built. Creative rendering is blocked: GitHub-hosted Actions is limited to associated software-project activity, and no other cloud, paid, local or self-hosted infrastructure is authorized. See `docs/RENDERING-FEASIBILITY-2026-12-16.md`.
+- G3+: production-driven improvements only after demonstrated needs. Asset-Library governance exists, but no asset is eligible for promotion until a real asset passes all required gates.
 
 ## 10. Approval record
 
-On 2026-12-16 the owner approved A+B+C+D: establish `Production-Pipeline`; close applicable G0 documentation/prerequisites; begin the bounded G1 technical test; and continue The Seedkeeper creative/asset specifications. G1 is tracked in issue #2. This does not authorize main integration, a public film release, paid or alternative infrastructure, G2 final rendering, new permanent branches other than `Production-Pipeline`, or unrelated repository changes.
+On 2026-12-16 the owner first approved A+B+C+D for `Production-Pipeline`, G0, G1 and Seedkeeper specifications. After G1 acceptance, the owner separately authorized execution of the seven-phase roadmap. That later authorization explicitly established only `Production-HQ`, `Asset-Library` and `film/AV-0001-the-seedkeeper`, each from the exact main baseline. It does not authorize additional branches, main integration, public film release, paid or alternative infrastructure, creative rendering on GitHub Actions, or unrelated repository changes. G1 remains tracked in issue #2; roadmap execution is tracked separately.
