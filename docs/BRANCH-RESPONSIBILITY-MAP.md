@@ -23,3 +23,8 @@ All three newly established branches originate from main baseline `9335fdf77d64a
 - Production-Pipeline owns reusable technical capabilities, not the canonical film catalog.
 - BART, Provenistem, A.R.C.H and README-HQ retain independent responsibilities.
 - No branch in this map is merged into main by the roadmap.
+
+
+## Reusable technique reference (external pinned source)
+
+The Animated Videos README-HQ workspace preserves five project-specific combinations (57 distinct technique IDs each) under `workspace/v0.0.1/combinations/`. Their selection manifest pins the separate `vixttha/README-HQ` repository's `README-Technique-Library` branch, version `v0.1.11`, commit `792c4647fe7746206acf68627e82adaff1af7013`. This is a reference library, not a runtime dependency. The combinations are proposals and conditional techniques remain deferred until verified.
