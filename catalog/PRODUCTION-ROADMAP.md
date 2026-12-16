@@ -33,3 +33,16 @@
 - Keep asset catalog empty until real assets pass gates.
 - Preserve evidence and update the rendering feasibility record if an eligible route becomes available.
 - No merge, publication, paid infrastructure, alternate compute or external asset use without the applicable authorization.
+
+
+## Existing reusable technique combinations
+
+The README-HQ project workspace already preserves five ordered, project-specific combinations. Each contains 57 distinct technique IDs, for 285 technique placements across five designs. They are proposals, not proof that every technique is implemented or appropriate.
+
+- Workspace: [README-HQ combinations](https://github.com/vixttha/Animated-Videos/tree/README-HQ/workspace/v0.0.1/combinations).
+- Selection manifest: `workspace/v0.0.1/combinations/SELECTIONS.json`.
+- Pinned upstream library: `vixttha/README-HQ`, branch `README-Technique-Library`, version `v0.1.11`, commit `792c4647fe7746206acf68627e82adaff1af7013`.
+- The five designs are Studio identity & first production; Asset and rig production; Cloud rendering & video delivery; Branch-native studio continuity; Evidence, rights & public trust.
+- The pinned library README reports 1,000 retained technique IDs (997 active, 3 retired), 107 combinations and 31 presets.
+
+Use the combinations selectively. Conditional rendering and production techniques remain deferred until the corresponding capability is authorized and verified. Do not copy the entire technique library into this repository or claim the 285 placements are all implemented.
