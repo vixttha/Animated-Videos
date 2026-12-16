@@ -6,7 +6,7 @@
 
 - Owner-approved V20 design: 201 approved decisions; AV-LAW-001 intentionally unresolved.
 - G0 applicable prerequisites for the bounded G1 software-pipeline test: closed.
-- G1: prior run #49904362891 stopped at BART test discovery (62/63 tests) because the consumer workflow used the outer repository root. The new owner-authorized remediation runs the complete pinned BART suite from `vendor/BART`; one further G1 execution is authorized. Blender, FFmpeg, rendering, encoding, recovery, and clean-runner reproduction proceed only if BART tests pass. No automatic retry or further run is authorized.
+- G1: remediation run #49907081410 passed all 67 pinned BART tests and Blender 5.2.5 archive verification, but stopped during FFmpeg 9.1 post-build validation. FFmpeg compiled and installed; its license check is incompatible with the upstream multi-line LGPL notice, and the configuration also omitted the zlib-dependent PNG decoder. Actual rendering, encoding, recovery, and clean-runner reproduction were not reached. No further workflow execution is authorized without new owner approval.
 - The Seedkeeper: first-film concept approved; detailed character and environment specifications remain creative candidates until separately accepted.
 - No finished film, production-ready character rig, or G2 rendering authorization is claimed.
 

@@ -1,6 +1,6 @@
 # G1 — Minimum Production Capability
 
-**Status:** The prior owner-authorized rerun completed as workflow run #49904362891. Python 3.12.16 and BART 0.0.3 installation passed, but BART test discovery failed with 62/63 tests because the consumer workflow ran discovery from the outer repository root while a BART test imports `scripts.verify_release_approval` from the nested BART root. Both pinned source files exist. The owner has now separately authorized one remediation commit and one additional G1 workflow execution. The consumer workflow now runs the complete BART test suite from `vendor/BART` through `scripts/g1/run_bart_tests.sh`. If all BART tests pass, that same workflow execution continues to Blender 5.2.5, the signed minimal FFmpeg 9.1 build, the 24-frame pipeline, selective recovery, full decode, and sequential clean-runner reproduction. Stop at the first failed gate; no automatic retry or further execution is authorized.
+**Status:** The BART import-path remediation is committed at `162d1e918b29b261c97f7898f4e0e1c867aec3eb`. Workflow [#49907081410](https://github.com/vixttha/Animated-Videos/actions/runs/49907081410) passed all 67 pinned BART tests and Blender 5.2.5 archive SHA-256 verification. FFmpeg 9.1's official source signature verified, and the source compiled and installed, but the post-build license guard failed: FFmpeg's LGPL 2.1 `-L` notice splits `GNU Lesser General Public` and `License` across lines, while the script searches for the contiguous phrase. The configure output also warned that `png_decoder` was disabled because `inflate_wrapper` was unsatisfied; upstream FFmpeg declares `inflate_wrapper_deps="zlib"`. Thus the current no-external-library build cannot decode the PNG frame sequence. The actual BART asset pipeline, Blender scene/frame rendering, FFmpeg MP4 encoding/full decode, selective recovery, and clean-runner reproduction were not reached. The newly authorized workflow execution is consumed; no further execution is authorized without fresh owner approval.
 
 ## Purpose
 
@@ -87,3 +87,12 @@ If any pinned archive, signature, source pin, or required encoder is unavailable
 | G1-AC18 | No unauthorized writes, spending, external changes, scope expansion, merge, or publication |
 
 All criteria begin as NOT TESTED. A workflow success is not a final acceptance until the artifact and logs are inspected. Stop at G1 acceptance review. No G2 film render, main merge, public release, or branch lifecycle change.
+
+
+## FFmpeg 9.1 result and unresolved build boundary (2026-12-16)
+
+Workflow #49907081410 verified the official FFmpeg 9.1 source signature and completed compilation/installation, but failed in the post-build LGPL text guard. FFmpeg 9.1's upstream `show_license()` emits the phrase `GNU Lesser General Public` followed by a newline and then `License`; the current contiguous-string grep therefore fails even for the expected LGPL build. This is a validation-script defect.
+
+A separate configuration warning is substantive: `png_decoder` was disabled because `inflate_wrapper` was unsatisfied. Upstream FFmpeg n9.1 declares `inflate_wrapper_deps="zlib"` and `png_decoder_select="inflate_wrapper"`. Enabling zlib would change the approved no-external-library boundary. A proposed alternative that preserves that boundary is to convert the already validated PNG frames to lossless PPM intermediates using Python's standard library, then enable FFmpeg's built-in PPM decoder for image2 input. This alternative is not implemented or approved. The existing PNG outputs remain the authoritative frame artifacts.
+
+No rendering, encoding, or clean reproduction occurred. Do not mark FFmpeg or G1 passed. Further code changes or workflow execution require fresh owner approval.
