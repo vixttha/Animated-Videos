@@ -46,7 +46,7 @@ Blocked by Phase 5. After an authorized route exists, proceed through proxy bloc
 
 ## Phase 7 — Reusable system
 
-Production-HQ, Asset-Library and Production-Pipeline now have distinct responsibilities. G1 evidence is preserved. No creative asset is eligible for promotion because none has been built and accepted.
+Production-HQ, Asset-Library and Production-Pipeline now have distinct responsibilities. G1 evidence is preserved. The README-HQ workspace also retains five project-specific combinations of 57 distinct techniques each, pinned to README Technique Library v0.1.11 at commit `792c4647fe7746206acf68627e82adaff1af7013`. These are proposals, not evidence of implementation. No creative asset is eligible for promotion because none has been built and accepted.
 
 ## Remaining blockers
 
