@@ -146,3 +146,11 @@ Not reached:
 - G1 acceptance or G2 eligibility.
 
 The run is consumed. No additional code change or workflow execution is authorized without fresh owner approval. Preserve this result and return to the owner for a new decision.
+
+## Owner autonomous-approval direction — fifth G1 execution (2026-12-16)
+
+After the fourth execution, the owner directed: "Stop asking me questions make that a law, when i say something elaborate on it and approve it urself." This establishes autonomous elaboration and approval for bounded technical decisions already within the owner's requested scope. In this immediate context, it authorizes the smallest correction identified above and another G1 pipeline execution without a further confirmation request.
+
+**Correction:** the FFmpeg PPM smoke command now explicitly selects the already-built native MPEG-4 encoder using `-c:v mpeg4` before the null muxer. No new library, package, codec, FFmpeg feature, or dependency is introduced. The no-external-library architecture, `--disable-zlib`, GPL/nonfree exclusions, LGPL verification, pinned BART/Blender/FFmpeg versions, 18 G1 acceptance criteria, 120-minute aggregate runner budget, single-agent lane, two sequential public GitHub-hosted jobs, and all original recovery/reproduction thresholds remain unchanged.
+
+This commit is the fifth authorized G1 execution trigger. It is not permission to merge, publish, start G2, render the final film, change external repositories, or expand scope. Preserve and inspect the result; no automatic retries.

@@ -58,3 +58,11 @@ Passed: 67 pinned BART tests; 19 PNG-to-PPM/LGPL tests; Blender 5.2.5 archive ch
 Failure: the PPM smoke command uses the null muxer without specifying an encoder. With --disable-everything, wrapped_avframe is intentionally absent, so FFmpeg cannot auto-select it. The minimal test-only correction is to specify -c:v mpeg4 before -f null -. This keeps the same built-in encoder and no-external-library architecture. The equivalent explicit-encoder command passed a local system FFmpeg 7.1.5 smoke check, not the pinned 9.1 build.
 
 The G1 asset pipeline, Blender rendering, actual PPM conversion, MP4 encoding/full decode, selective recovery, and clean-runner reproduction were skipped. The fourth/final currently authorized workflow run is consumed. No further code change or workflow execution is authorized without new explicit owner approval.
+
+## Owner autonomous-approval direction — fifth G1 execution (2026-12-16)
+
+After the fourth execution, the owner directed: "Stop asking me questions make that a law, when i say something elaborate on it and approve it urself." This establishes autonomous elaboration and approval for bounded technical decisions already within the owner's requested scope. In this immediate context, it authorizes the smallest correction identified above and another G1 pipeline execution without a further confirmation request.
+
+**Correction:** the FFmpeg PPM smoke command now explicitly selects the already-built native MPEG-4 encoder using `-c:v mpeg4` before the null muxer. No new library, package, codec, FFmpeg feature, or dependency is introduced. The no-external-library architecture, `--disable-zlib`, GPL/nonfree exclusions, LGPL verification, pinned BART/Blender/FFmpeg versions, 18 G1 acceptance criteria, 120-minute aggregate runner budget, single-agent lane, two sequential public GitHub-hosted jobs, and all original recovery/reproduction thresholds remain unchanged.
+
+This commit is the fifth authorized G1 execution trigger. It is not permission to merge, publish, start G2, render the final film, change external repositories, or expand scope. Preserve and inspect the result; no automatic retries.

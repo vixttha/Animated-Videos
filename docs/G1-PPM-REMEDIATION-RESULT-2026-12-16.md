@@ -54,3 +54,7 @@ This requires no new dependency, library, or codec. The equivalent explicit-enco
 The one final workflow execution authorized by the owner is consumed. Do not change code or start another workflow until the owner gives fresh explicit authorization. Preserve all existing acceptance criteria, the owner-authored PolyForm Strict license, no-external-library architecture, pinned BART/Blender/FFmpeg versions, and single-agent workflow.
 
 No G1 pass is claimed. No merge, release, G2, final creative rendering, or publication is authorized.
+
+## Owner direction and bounded continuation — 2026-12-16
+
+The owner directed autonomous elaboration and approval of bounded technical decisions rather than repeated confirmation requests. For this specific failure, the owner instruction authorizes the exact one-line smoke-test correction and another G1 execution. The command now explicitly selects the already-enabled MPEG-4 encoder with `-c:v mpeg4`; no dependency or architecture change is made. The fifth G1 execution will determine whether the pipeline can proceed to actual BART asset processing, Blender rendering, PPM conversion, MP4 assembly/full decode, selective recovery, and clean-runner reproduction. No G1 pass is claimed before that evidence exists.

@@ -51,3 +51,7 @@ Workflow #49907081410 passed all 67 pinned BART tests and Blender archive verifi
 - No main merge, PR, release, G2, final creative film rendering, publication, or scope expansion.
 
 The PNG frames remain authoritative. A successful workflow is evidence only for the bounded G1 software pipeline and still requires artifact/log review before G1 acceptance.
+
+## Owner autonomous-approval direction — bounded continuation (2026-12-16)
+
+After the fourth execution, the owner directed that routine technical decisions be elaborated and approved autonomously rather than asking repeated confirmation questions. In this immediate context, that direction authorizes the exact minimal FFmpeg smoke-test correction (`-c:v mpeg4`) and one further G1 execution. All existing G1 scope, dependency, licensing, runner, evidence, and no-merge/no-release boundaries remain in force. No new library, package, or codec is introduced.

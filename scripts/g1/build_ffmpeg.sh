@@ -70,7 +70,7 @@ from pathlib import Path
 import sys
 Path(sys.argv[1]).write_bytes(b"P6\n2 2\n255\n" + bytes((255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 255)))
 PYSMOKE
-"$PREFIX/bin/ffmpeg" -v error -f image2 -i "$WORK/ppm-smoke.ppm" -frames:v 1 -f null -
+"$PREFIX/bin/ffmpeg" -v error -f image2 -i "$WORK/ppm-smoke.ppm" -frames:v 1 -c:v mpeg4 -f null -
 echo "FFMPEG_SOURCE_SHA256=$FFMPEG_SOURCE_SHA256" >> "$GITHUB_ENV"
 echo "FFMPEG_BIN=$PREFIX/bin/ffmpeg" >> "$GITHUB_ENV"
 echo "FFPROBE_BIN=$PREFIX/bin/ffprobe" >> "$GITHUB_ENV"
