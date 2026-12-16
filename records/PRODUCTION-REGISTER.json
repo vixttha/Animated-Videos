@@ -15,18 +15,21 @@
     },
     "Production-HQ": {
       "role": "Film catalog, creative specifications, production plans and history",
-      "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade"
+      "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade",
+      "initial_commit": "0469a99060f10aa64188b6cd677d04f06e04b2dd"
     },
     "Asset-Library": {
       "role": "Reusable asset catalog, provenance, validation and promotion",
       "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade",
       "initial_commit": "e913829a45c4eb4f8a4203e9d35f0b705aa7d43a",
-      "asset_count": 0
+      "asset_count": 0,
+      "current_head": "c27b4790357c13b0ab297e35a760c627b07dd892"
     },
     "film/AV-0001-the-seedkeeper": {
       "role": "Independent first-film workspace",
       "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade",
-      "initial_commit": "1dd87982222cd088be12aeb55af7058ae7e2b527"
+      "initial_commit": "1dd87982222cd088be12aeb55af7058ae7e2b527",
+      "current_head": "1dd87982222cd088be12aeb55af7058ae7e2b527"
     }
   },
   "tools": {
