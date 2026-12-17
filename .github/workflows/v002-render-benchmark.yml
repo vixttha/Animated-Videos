@@ -87,6 +87,73 @@ jobs:
           retention-days: 7
           compression-level: 6
 
+  preview-finalizer-smoke:
+    name: Full AV-0001 preview render, corruption recovery and encrypted MP4
+    needs: benchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Checkout exact AV-0001 source snapshot
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: vixttha/Animolume-Studio
+          ref: 5589a6a6e19e3818b6782d1f1538c43ff6eacaa7
+          path: film-source
+          persist-credentials: false
+      - name: Set up pinned Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: 3.12.16
+      - name: Verify canonical AV-0001 source pins
+        run: python scripts/rendering/verify_sources.py --source-root film-source --job production/jobs/AV-0001-render-v002.json
+      - name: Download benchmark receipt
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: av0001-cpu-benchmark-report
+          path: ${{ runner.temp }}/reference
+      - name: Install and verify age 1.4.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 5 --retry-all-errors --retry-delay 3 --retry-max-time 180 --fail --location --silent --show-error https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz -o "$RUNNER_TEMP/age.tar.gz"
+          echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  $RUNNER_TEMP/age.tar.gz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/age"
+          tar -xzf "$RUNNER_TEMP/age.tar.gz" -C "$RUNNER_TEMP/age"
+          echo "$(dirname "$(find "$RUNNER_TEMP/age" -type f -name age | head -n 1)")" >> "$GITHUB_PATH"
+      - name: Download and verify Blender 5.2.5
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz"
+          curl --retry 5 --retry-all-errors --retry-delay 3 --retry-max-time 180 --fail --location --silent --show-error "$URL" -o "$RUNNER_TEMP/blender.tar.xz"
+          echo "6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204  $RUNNER_TEMP/blender.tar.xz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP/blender" --strip-components=1
+          echo "BLENDER_BIN=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+      - name: Build pinned LGPL-only FFmpeg 9.1
+        shell: bash
+        run: bash scripts/g1/build_ffmpeg.sh
+      - name: Render all 144 preview frames and exercise encrypted finalizer recovery
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/preview-finalizer"
+          python scripts/rendering/preview_finalizer_smoke.py \
+            --blender "$BLENDER_BIN" --ffmpeg "$FFMPEG_BIN" --ffprobe "$FFPROBE_BIN" \
+            --benchmark-report "$RUNNER_TEMP/reference/benchmark-report.json" \
+            --output-root "$RUNNER_TEMP/preview-finalizer"
+      - name: Upload sanitized finalizer receipt only
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: av0001-preview-finalizer-report
+          path: ${{ runner.temp }}/preview-finalizer/preview-finalizer-report.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 6
+
   clean-reproduction:
     name: Fresh-runner AV-0001 frame reproduction
     needs: benchmark
