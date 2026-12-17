@@ -391,11 +391,12 @@ jobs:
             --scene-encrypted "$RUNNER_TEMP/scene-artifact/scene.blend.age" \
             --scene-manifest-encrypted "$RUNNER_TEMP/scene-artifact/scene-manifest.json.age" \
             --chunks-dir "$RUNNER_TEMP/chunks" \
+            --render-plan "$RUNNER_TEMP/scene-artifact/render-plan.json" \
             --identity "$RUNNER_TEMP/age-identity.txt" \
             --output-dir "$RUNNER_TEMP/final-upload" \
             --profile "$PROFILE" --engine "$ENGINE" --samples "$SAMPLES" \
             --blender "$BLENDER_BIN" --ffmpeg "$FFMPEG_BIN" --ffprobe "$FFPROBE_BIN" \
-            --max-recovery-frames 36
+            --max-recovery-frames 144 --max-recovery-seconds 18000
       - name: Upload encrypted final video and sanitized report only
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

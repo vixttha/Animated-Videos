@@ -56,11 +56,24 @@ def _load_worker_receipts(chunks_dir: Path) -> dict[str, dict]:
     return receipts
 
 
+def estimate_recovery_seconds(frame_count: int, benchmark_total_seconds: float, worker_max_frame_seconds: list[float], safety_factor: float = 1.5) -> float:
+    if type(frame_count) is not int or frame_count < 0 or frame_count > 144:
+        raise ValueError("recovery frame count is outside the authorized range")
+    if not isinstance(benchmark_total_seconds, (int, float)) or benchmark_total_seconds <= 0:
+        raise ValueError("a positive benchmark estimate is required for bounded recovery")
+    if not isinstance(safety_factor, (int, float)) or safety_factor < 1.0 or safety_factor > 3.0:
+        raise ValueError("recovery safety factor must be between 1.0 and 3.0")
+    measured_max = max(worker_max_frame_seconds, default=0.0)
+    estimated_per_frame = max(float(benchmark_total_seconds) / 144.0, float(measured_max))
+    return round(frame_count * estimated_per_frame * safety_factor, 3)
+
+
 def finalize_production(
     *,
     scene_encrypted: Path,
     scene_manifest_encrypted: Path,
     chunks_dir: Path,
+    render_plan_path: Path,
     identity_file: Path,
     output_dir: Path,
     profile: str,
@@ -70,7 +83,8 @@ def finalize_production(
     ffmpeg_bin: str,
     ffprobe_bin: str,
     job_path: Path = DEFAULT_JOB,
-    max_recovery_frames: int = 36,
+    max_recovery_frames: int = 144,
+    max_recovery_seconds: int = 18000,
 ) -> dict:
     if profile not in {"preview", "final"}:
         raise ValueError("profile must be preview or final")
@@ -80,6 +94,8 @@ def finalize_production(
         raise ValueError("samples must be between 1 and 256")
     if max_recovery_frames < 0 or max_recovery_frames > 144:
         raise ValueError("invalid bounded recovery frame ceiling")
+    if max_recovery_seconds < 1 or max_recovery_seconds > 19800:
+        raise ValueError("recovery budget must remain within the 5.5-hour project limit")
 
     identity = Path(identity_file)
     recipient = validate_identity(identity)
@@ -87,8 +103,11 @@ def finalize_production(
     if raw_output_dir.is_symlink():
         raise ValueError("final upload directory must not be a symlink")
     raw_chunks_dir = Path(chunks_dir)
+    raw_render_plan = Path(render_plan_path)
     if raw_chunks_dir.is_symlink() or not raw_chunks_dir.is_dir():
         raise ValueError("encrypted chunk directory must be a real directory")
+    if raw_render_plan.is_symlink() or not raw_render_plan.is_file():
+        raise ValueError("sanitized render plan must be a regular file")
     raw_scene_encrypted = Path(scene_encrypted)
     raw_manifest_encrypted = Path(scene_manifest_encrypted)
     if raw_scene_encrypted.is_symlink() or raw_manifest_encrypted.is_symlink():
@@ -109,6 +128,12 @@ def finalize_production(
         decrypt_file(scene_encrypted, scene_path, identity)
         decrypt_file(scene_manifest_encrypted, manifest_path, identity)
         scene_manifest = _read_json(manifest_path)
+        render_plan = _read_json(raw_render_plan)
+        if render_plan.get("profile") != profile or render_plan.get("selected_engine") != engine:
+            raise ValueError("render plan profile/engine mismatch")
+        if render_plan.get("scene_spec_fingerprint_sha256") != scene_manifest.get("scene_spec_fingerprint_sha256"):
+            raise ValueError("render plan scene fingerprint mismatch")
+        benchmark_total_seconds = render_plan.get("adaptive_estimate_seconds")
         if scene_manifest.get("film_id") != "AV-0001":
             raise ValueError("encrypted scene manifest is not AV-0001")
         if scene_manifest.get("profile", {}).get("name") != profile:
@@ -210,9 +235,16 @@ def finalize_production(
         )
         retry_frames = resume["retry_frames"]
         if len(retry_frames) > max_recovery_frames:
+            raise ValueError(f"bounded local recovery would require {len(retry_frames)} frames; limit is {max_recovery_frames}")
+        recovery_estimate = estimate_recovery_seconds(
+            len(retry_frames),
+            benchmark_total_seconds,
+            [float(receipt.get("max_frame_seconds", 0.0)) for receipt in receipts.values()],
+        )
+        if recovery_estimate > max_recovery_seconds:
             raise ValueError(
-                f"bounded local recovery would require {len(retry_frames)} frames; "
-                f"limit is {max_recovery_frames}. Rerun the failed matrix chunks instead."
+                f"bounded local recovery estimate {recovery_estimate:.1f}s exceeds "
+                f"the {max_recovery_seconds}s recovery budget; rerun failed matrix chunks."
             )
         recovery_timing = work / "recovery-timing.json"
         if retry_frames:
@@ -249,7 +281,13 @@ def finalize_production(
             "frame_count": 144,
             "frame_sha256": [{"frame": item["frame"], "sha256": item["sha256"]} for item in final_inventory["frames"]],
             "worker_receipts": archive_receipts,
-            "recovery": {"frames_rerendered": retry_frames, "max_retries": 1, "max_local_recovery_frames": max_recovery_frames},
+            "recovery": {
+                "frames_rerendered": retry_frames, "max_retries": 1,
+                "max_local_recovery_frames": max_recovery_frames,
+                "estimated_seconds": recovery_estimate,
+                "budget_seconds": max_recovery_seconds,
+                "safety_factor": 1.5,
+            },
             "video": video_receipt,
             "encrypted_output": encrypted_receipt,
             "plaintext_creative_uploads": 0,
@@ -283,12 +321,14 @@ def main() -> int:
     parser.add_argument("--ffmpeg", required=True)
     parser.add_argument("--ffprobe", required=True)
     parser.add_argument("--job", type=Path, default=DEFAULT_JOB)
-    parser.add_argument("--max-recovery-frames", type=int, default=36)
+    parser.add_argument("--max-recovery-frames", type=int, default=144)
+    parser.add_argument("--max-recovery-seconds", type=int, default=18000)
     args = parser.parse_args()
     report = finalize_production(
         scene_encrypted=args.scene_encrypted,
         scene_manifest_encrypted=args.scene_manifest_encrypted,
         chunks_dir=args.chunks_dir,
+        render_plan_path=args.render_plan,
         identity_file=args.identity,
         output_dir=args.output_dir,
         profile=args.profile,
@@ -299,6 +339,7 @@ def main() -> int:
         ffprobe_bin=args.ffprobe,
         job_path=args.job,
         max_recovery_frames=args.max_recovery_frames,
+        max_recovery_seconds=args.max_recovery_seconds,
     )
     print(json.dumps({
         "status": report["status"],
