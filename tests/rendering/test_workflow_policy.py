@@ -24,7 +24,9 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertIn("scene.blend.age", workflow)
         self.assertIn("scene-manifest.json.age", workflow)
         self.assertIn("chunk-{worker}.tar.age", workflow)
-        self.assertIn("final.mp4.age", (ROOT / "scripts/rendering/finalize.py").read_text(encoding="utf-8"))
+        finalizer = (ROOT / "scripts/rendering/finalize.py").read_text(encoding="utf-8")
+        self.assertIn('video_name = "preview.mp4" if profile == "preview" else "final.mp4"', finalizer)
+        self.assertIn("full 1080p film production is blocked on GitHub-hosted Actions", finalizer)
         self.assertNotRegex(workflow, r"(?m)^\s*path:.*\.blend$")
         self.assertNotRegex(workflow, r"(?m)^\s*path:.*\.png$")
         self.assertGreaterEqual(workflow.count("retention-days: 1"), 3)
@@ -61,17 +63,18 @@ class WorkflowPolicyTests(unittest.TestCase):
 
     def test_final_video_upload_precedes_intermediate_artifact_deletion(self):
         workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
-        upload = workflow.index("Upload encrypted final video and sanitized report only")
+        upload = workflow.index("Upload encrypted preview and sanitized report only")
         deletion = workflow.index("Delete encrypted scene and frame artifacts after verified finalization")
         self.assertLess(upload, deletion)
         self.assertRegex(workflow, r"assemble:[\s\S]*?permissions:\n      contents: read\n      actions: write")
 
-    def test_production_dispatch_requires_owner_authorization_and_final_rights_gate(self):
+    def test_github_actions_dispatch_is_preview_only_and_requires_owner_authorization(self):
         workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
-        for name in ("owner_run_authorized", "final_render_authorized", "rights_clearance_confirmed"):
-            self.assertIn(name + ":\n        description:", workflow)
-            self.assertIn("$" + "{{ inputs." + name + " }}", workflow)
-        self.assertIn("The 1080p final profile remains blocked until AV-LAW-001 rights clearance is resolved.", workflow)
+        self.assertIn("options: [preview]", workflow)
+        self.assertIn("owner_run_authorized:", workflow)
+        self.assertIn("$" + "{{ inputs.owner_run_authorized }}", workflow)
+        self.assertIn('if [[ "${PROFILE}" != "preview" ]]', workflow)
+        self.assertIn("full 1080p film production is blocked", workflow)
 
     def test_production_dispatch_requires_owner_shared_storage_confirmation(self):
         workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")

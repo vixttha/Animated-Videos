@@ -89,6 +89,21 @@ class FinalizerCliContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "finite positive"):
             finalize.estimate_recovery_seconds(1, 100.0, [float("nan")])
 
+    def test_github_actions_cannot_finalize_a_full_1080p_film(self):
+        from unittest.mock import patch
+        with patch.dict("os.environ", {"GITHUB_ACTIONS": "true"}):
+            with self.assertRaisesRegex(ValueError, "full 1080p film production is blocked"):
+                finalize.finalize_production(
+                    scene_encrypted=Path("missing-scene.age"),
+                    scene_manifest_encrypted=Path("missing-manifest.age"),
+                    chunks_dir=Path("missing-chunks"),
+                    render_plan_path=Path("missing-plan.json"),
+                    identity_file=Path("missing-identity.txt"),
+                    output_dir=Path("missing-output"),
+                    profile="final", engine="CYCLES", samples=16,
+                    blender_bin="blender", ffmpeg_bin="ffmpeg", ffprobe_bin="ffprobe",
+                )
+
     def test_finalizer_requires_a_real_benchmark_and_matching_samples(self):
         source = (ROOT / "scripts/rendering/finalize.py").read_text(encoding="utf-8")
         self.assertIn('render_plan.get("benchmark_status") != "benchmark_completed"', source)
