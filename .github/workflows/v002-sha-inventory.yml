@@ -1,0 +1,39 @@
+name: V20 v0.0.0.2 — SHA-256 Inventory Refresh
+
+"on":
+  workflow_dispatch:
+    inputs:
+      owner_authorized:
+        description: "Explicitly authorize a read-only checksum inventory refresh."
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    if: inputs.owner_authorized == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact development candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Generate exact SHA-256 inventory from tracked files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files -z | sort -z | grep -zv '^SHA256SUMS.txt$' | xargs -0 sha256sum > "$RUNNER_TEMP/SHA256SUMS.generated.txt"
+          test -s "$RUNNER_TEMP/SHA256SUMS.generated.txt"
+          printf 'Tracked files hashed: '
+          wc -l < "$RUNNER_TEMP/SHA256SUMS.generated.txt"
+      - name: Upload generated inventory for controlled review
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: v002-sha256-inventory-${{ github.run_id }}
+          path: ${{ runner.temp }}/SHA256SUMS.generated.txt
+          if-no-files-found: error
+          retention-days: 1
