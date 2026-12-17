@@ -61,6 +61,11 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertIn('if [[ "${SHARED_STORAGE_HEADROOM_CONFIRMED}" != "true" ]]', workflow)
         self.assertIn("Owner must confirm account-wide", workflow)
 
+    def test_new_benchmark_candidate_cancels_stale_benchmark_run(self):
+        workflow = (ROOT / ".github/workflows/v002-render-benchmark.yml").read_text(encoding="utf-8")
+        self.assertIn("group: v20-v002-av0001-benchmark", workflow)
+        self.assertIn("cancel-in-progress: true", workflow)
+
     def test_synthetic_integration_injects_one_bounded_worker_failure(self):
         workflow = (ROOT / ".github/workflows/v002-render-integration.yml").read_text(encoding="utf-8")
         self.assertIn("simulate_failure", workflow)
