@@ -99,6 +99,8 @@ def validate_scene_manifest(spec: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("lamp light ramp must match storyboard frames 73–96")
     if len(spec.get("source_documents", [])) != 9:
         raise ValueError("all nine canonical film source documents must be pinned")
+    if spec.get("render_defaults", {}).get("png_compression") != 100:
+        raise ValueError("PNG output must use the approved maximum lossless compression setting")
     return {"valid": True, "asset_count": len(assets), "frame_count": 144}
 
 
