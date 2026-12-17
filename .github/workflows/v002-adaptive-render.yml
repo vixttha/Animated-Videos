@@ -183,7 +183,7 @@ jobs:
               "selected_samples": 16,
               "adaptive_estimate_seconds": estimate,
               "estimated_artifact_bytes": estimated_bytes,
-          }, indent=2, sort_keys=True) + "\\n")
+          }, indent=2, sort_keys=True) + "\n")
           from scripts.rendering.secure_output import assert_ciphertext_only
           assert_ciphertext_only(pathlib.Path(sys.argv[2]).parent)
           PY
