@@ -1,0 +1,58 @@
+from __future__ import annotations
+
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from scripts.rendering.adaptive_planner import build_plan
+
+
+class AdaptivePlannerTests(unittest.TestCase):
+    def test_every_frame_is_assigned_exactly_once(self):
+        plan = build_plan(list(range(1, 145)), {frame: 2.0 for frame in range(1, 145)})
+        assigned = [frame for chunk in plan["chunks"] for frame in chunk["frames"]]
+        self.assertEqual(sorted(assigned), list(range(1, 145)))
+        self.assertEqual(len(assigned), len(set(assigned)))
+
+    def test_plan_is_deterministic(self):
+        timings = {frame: float((frame % 7) + 1) for frame in range(1, 145)}
+        self.assertEqual(build_plan(list(range(1, 145)), timings), build_plan(list(range(1, 145)), timings))
+
+    def test_matrix_is_bounded_by_project_and_github_limits(self):
+        plan = build_plan(list(range(1, 145)), {frame: 90.0 for frame in range(1, 145)}, max_runners=50)
+        self.assertLessEqual(plan["worker_count"], 8)
+        self.assertLessEqual(plan["worker_count"], 20)
+        self.assertLessEqual(plan["max_parallel"], 8)
+
+    def test_skewed_frames_are_balanced_by_measured_cost(self):
+        timings = {frame: 1.0 for frame in range(1, 145)}
+        timings[1] = 1000.0
+        timings[2] = 900.0
+        plan = build_plan(list(range(1, 145)), timings, max_runners=4, target_job_seconds=1800)
+        estimates = [chunk["estimated_seconds"] for chunk in plan["chunks"]]
+        self.assertLessEqual(max(estimates) - min(estimates), 1000.0)
+
+    def test_missing_timings_use_stable_even_distribution(self):
+        plan = build_plan(list(range(1, 145)), {}, max_runners=4)
+        counts = [len(chunk["frames"]) for chunk in plan["chunks"]]
+        self.assertLessEqual(max(counts) - min(counts), 1)
+
+    def test_empty_frames_and_invalid_timings_are_rejected(self):
+        with self.assertRaises(ValueError):
+            build_plan([], {})
+        with self.assertRaises(ValueError):
+            build_plan([1, 2], {1: -1.0, 2: 1.0})
+        with self.assertRaises(ValueError):
+            build_plan([1, 1], {1: 1.0})
+
+    def test_worker_timeout_is_below_github_six_hour_limit(self):
+        plan = build_plan(list(range(1, 145)), {frame: 1.0 for frame in range(1, 145)})
+        self.assertLess(plan["job_timeout_seconds"], 21600)
+        self.assertLessEqual(plan["job_timeout_seconds"], 19800)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,61 @@
+name: V20 v0.0.0.2 — Adaptive Rendering Software Tests
+
+"on":
+  push:
+    branches: [development/v0.0.0.2]
+    paths:
+      - 'scripts/rendering/**'
+      - 'tests/rendering/**'
+      - 'schemas/rendering/**'
+      - 'production/jobs/AV-0001-render-v002.json'
+      - '.github/workflows/v002-render-software.yml'
+  pull_request:
+    branches: [Production-Pipeline]
+    paths:
+      - 'scripts/rendering/**'
+      - 'tests/rendering/**'
+      - 'schemas/rendering/**'
+      - 'production/jobs/AV-0001-render-v002.json'
+      - '.github/workflows/v002-render-software.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v20-v002-render-software-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  software-tests:
+    name: Rendering contract and regression tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up pinned Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: 3.12.16
+      - name: Install and verify pinned age 1.4.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz -o "$RUNNER_TEMP/age.tar.gz"
+          echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  $RUNNER_TEMP/age.tar.gz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/age"
+          tar -xzf "$RUNNER_TEMP/age.tar.gz" -C "$RUNNER_TEMP/age"
+          find "$RUNNER_TEMP/age" -type f -name age -o -name age-keygen
+          AGE_BIN="$(find "$RUNNER_TEMP/age" -type f -name age | head -n 1)"
+          AGE_KEYGEN_BIN="$(find "$RUNNER_TEMP/age" -type f -name age-keygen | head -n 1)"
+          test -x "$AGE_BIN" && test -x "$AGE_KEYGEN_BIN"
+          echo "$(dirname "$AGE_BIN")" >> "$GITHUB_PATH"
+          "$AGE_BIN" --version
+      - name: Run new rendering regression suite
+        run: python -m unittest discover -s tests/rendering -p 'test_*.py' -v
+      - name: Run preserved v0.0.0.1 production contract suite
+        run: python -m unittest discover -s tests/production -p 'test_*.py' -v
+      - name: Compile rendering and production Python
+        run: python -m compileall -q scripts/rendering tests/rendering scripts/production tests/production
