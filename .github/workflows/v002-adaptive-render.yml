@@ -58,7 +58,7 @@ jobs:
           AGE_BIN="$(find "$RUNNER_TEMP/age" -type f -name age | head -n 1)"
           AGE_KEYGEN_BIN="$(find "$RUNNER_TEMP/age" -type f -name age-keygen | head -n 1)"
           test -x "$AGE_BIN" && test -x "$AGE_KEYGEN_BIN"
-          echo "$(dirname "$AGE_BIN")" >> "$GITHUB_PATH"
+          printf '%s\n' "$(dirname "$AGE_BIN")" >> "$GITHUB_PATH"
           "$AGE_BIN" --version
       - name: Install and verify Blender 5.2.5
         shell: bash
@@ -234,7 +234,7 @@ jobs:
           echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  $RUNNER_TEMP/age.tar.gz" | sha256sum --check -
           mkdir -p "$RUNNER_TEMP/age"
           tar -xzf "$RUNNER_TEMP/age.tar.gz" -C "$RUNNER_TEMP/age"
-          echo "$(dirname "$(find "$RUNNER_TEMP/age" -type f -name age | head -n 1)")" >> "$GITHUB_PATH"
+          printf '%s\n' "$(dirname "$(find "$RUNNER_TEMP/age" -type f -name age -print -quit)")" >> "$GITHUB_PATH"
       - name: Install and verify Blender 5.2.5
         shell: bash
         run: |
@@ -366,7 +366,7 @@ jobs:
           echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  $RUNNER_TEMP/age.tar.gz" | sha256sum --check -
           mkdir -p "$RUNNER_TEMP/age"
           tar -xzf "$RUNNER_TEMP/age.tar.gz" -C "$RUNNER_TEMP/age"
-          echo "$(dirname "$(find "$RUNNER_TEMP/age" -type f -name age | head -n 1)")" >> "$GITHUB_PATH"
+          printf '%s\n' "$(dirname "$(find "$RUNNER_TEMP/age" -type f -name age -print -quit)")" >> "$GITHUB_PATH"
       - name: Install and verify Blender 5.2.5
         shell: bash
         run: |

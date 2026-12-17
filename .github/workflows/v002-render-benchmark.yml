@@ -123,7 +123,7 @@ jobs:
           echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  $RUNNER_TEMP/age.tar.gz" | sha256sum --check -
           mkdir -p "$RUNNER_TEMP/age"
           tar -xzf "$RUNNER_TEMP/age.tar.gz" -C "$RUNNER_TEMP/age"
-          echo "$(dirname "$(find "$RUNNER_TEMP/age" -type f -name age | head -n 1)")" >> "$GITHUB_PATH"
+          printf '%s\n' "$(dirname "$(find "$RUNNER_TEMP/age" -type f -name age -print -quit)")" >> "$GITHUB_PATH"
       - name: Download and verify Blender 5.2.5
         shell: bash
         run: |
