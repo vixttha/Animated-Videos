@@ -115,7 +115,14 @@ jobs:
           if estimated_artifact_bytes > 460 * 1024 * 1024:
               raise SystemExit(f"Estimated PNG frame archive exceeds the 460 MiB project frame budget: {estimated_artifact_bytes}")
           timing = {int(frame): float(seconds) for frame, seconds in timing.items()}
-          plan = build_plan(list(range(1, 145)), timing, max_runners=8, github_concurrency_limit=20, target_job_seconds=2400, job_timeout_seconds=19800)
+          frame_size_samples = {int(frame): int(size) for frame, size in frame_sizes.items()}
+          plan = build_plan(
+              list(range(1, 145)), timing,
+              max_runners=8, github_concurrency_limit=20,
+              target_job_seconds=2400, job_timeout_seconds=19800,
+              frame_size_samples=frame_size_samples,
+              max_chunk_bytes=240 * 1024 * 1024,
+          )
           matrix = {"include": [
               {"worker_id": chunk["worker_id"], "frames": ",".join(str(frame) for frame in chunk["frames"])}
               for chunk in plan["chunks"]
@@ -306,9 +313,11 @@ jobs:
           worker = os.environ["WORKER_ID"]
           encrypted = upload / f"chunk-{worker}.tar.age"
           archive_info = archive_frames(paths, archive)
-          if archive_info["archive_size_bytes"] > 155 * 1024 * 1024:
-              raise SystemExit("Encrypted chunk exceeds the 155 MiB per-worker artifact budget")
-          encrypt_file(archive, encrypted, os.environ["RECIPIENT"])
+          if archive_info["archive_size_bytes"] > 240 * 1024 * 1024:
+              raise SystemExit("Frame chunk exceeds the 240 MiB per-worker artifact budget")
+          encrypted_info = encrypt_file(archive, encrypted, os.environ["RECIPIENT"])
+          if encrypted_info["size_bytes"] > 240 * 1024 * 1024:
+              raise SystemExit("Encrypted frame chunk exceeds the 240 MiB per-worker artifact budget")
           timing = json.loads((root / "chunk-timing.json").read_text())
           receipt = {
               "worker_id": worker,

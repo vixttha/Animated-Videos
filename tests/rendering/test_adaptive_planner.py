@@ -48,6 +48,29 @@ class AdaptivePlannerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_plan([1, 1], {1: 1.0})
 
+    def test_artifact_budget_increases_worker_count_when_timing_does_not(self):
+        frames = list(range(1, 145))
+        plan = build_plan(
+            frames,
+            {frame: 1.0 for frame in frames},
+            max_runners=8,
+            target_job_seconds=2400,
+            frame_size_samples={1: 10, 72: 10, 144: 10},
+            max_chunk_bytes=500,
+        )
+        self.assertEqual(plan["worker_count"], 3)
+        self.assertLessEqual(plan["estimated_max_chunk_bytes"], 500)
+        assigned = [frame for chunk in plan["chunks"] for frame in chunk["frames"]]
+        self.assertEqual(sorted(assigned), frames)
+
+    def test_artifact_budget_rejects_missing_or_invalid_size_evidence(self):
+        with self.assertRaises(ValueError):
+            build_plan([1, 2], {1: 1.0, 2: 1.0}, max_chunk_bytes=100)
+        with self.assertRaises(ValueError):
+            build_plan([1, 2], {1: 1.0, 2: 1.0}, frame_size_samples={1: 0}, max_chunk_bytes=100)
+        with self.assertRaises(ValueError):
+            build_plan([1, 2], {1: 1.0, 2: 1.0}, frame_size_samples={1: 100, 2: 100}, max_chunk_bytes=50, max_runners=1)
+
     def test_worker_timeout_is_below_github_six_hour_limit(self):
         plan = build_plan(list(range(1, 145)), {frame: 1.0 for frame in range(1, 145)})
         self.assertLess(plan["job_timeout_seconds"], 21600)
