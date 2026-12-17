@@ -1,43 +1,45 @@
-# AV-0001 Rendering Feasibility — 2026-12-16
+# AV-0001 Rendering Feasibility — revised for V20 v0.0.0.2
 
 ## Result
 
-**Research complete; implementation blocked.** No route currently satisfies all explicit infrastructure constraints.
+**Technically feasible on free public GitHub-hosted standard runners, subject to the narrow software-project association and Actions service terms.** The previous conclusion that no compliant compute route existed was too restrictive because it treated all rendering as categorically disallowed.
 
-## Governing constraints
+## Verified route
 
-Cloud-only; free standard public GitHub-hosted runners only; no paid infrastructure; no alternative cloud provider; no local or self-hosted compute; GitHub Actions limited to software-project development/testing; one agent and no unnecessary infrastructure.
+Standard public GitHub-hosted `ubuntu-24.04`:
+- 4 vCPU, 16 GB RAM, 14 GB SSD.
+- Free and unlimited standard-runner use on public repositories under normal use.
+- No GPU; Blender Cycles CPU rendering is supported.
+- GitHub Free supports up to 20 concurrent standard runner jobs; this project caps its matrix at 8.
+- Each hosted job has a six-hour execution limit; this project caps jobs at 5.5 hours.
+- Public Actions artifacts are accessible to repository readers and have a maximum 90-day retention; the project uploads creative content only as age-encrypted ciphertext.
 
-## Verified official sources
+## Terms boundary
 
-1. GitHub Additional Product Terms — Actions: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features  
-   GitHub-hosted runner activity must relate to production, testing, deployment or publication of the associated software project. The terms warn that misuse may result in terminated jobs, runner restrictions, repository disabling or account action.
+GitHub's Additional Product Terms do not state a blanket ban on rendering. They require hosted-runner activity to relate to production, testing, deployment or publication of the associated software project and separately state that Actions may only be used to develop and test applications. The project scope is therefore restricted to building, testing, benchmarking and exercising Animolume Studio's own first-party rendering software and its AV-0001 demonstration output. No third-party/customer workload, generic render-as-a-service, unrelated work or disproportionate usage is permitted. This is a conservative engineering interpretation, not a legal guarantee; GitHub's terms and any direction from GitHub control.
 
-2. GitHub Actions billing and usage: https://docs.github.com/en/actions/concepts/billing-and-usage  
-   Hosted-runner use remains subject to plan limits and GitHub's terms. Free public runners are not unrestricted general compute.
+## Technical feasibility
 
-3. Blender 5.2 LTS command-line arguments: https://docs.blender.org/manual/en/5.2/advanced/command_line/arguments.html  
-   Blender supports background mode (`-b`), individual-frame rendering (`-f`) and animation rendering (`-a`). This proves a technical interface, not permission to use a compute provider.
+- Blender 5.2.5 supports background CPU rendering.
+- G1 already passed a 24-frame Cycles CPU render on a free public runner, with selective recovery and clean-runner reproduction.
+- AV-0001 is 144 frames, 24 FPS, six seconds; preview 640×360 and final target 1920×1080.
+- The final workload is substantially larger than G1. It must be benchmarked on actual AV-0001 representative frames; no runtime promise is made before that evidence.
+- Adaptive distribution uses measured per-frame times and a deterministic planner. It uses one runner when sufficient and a bounded matrix (maximum 8) when the measured workload justifies it.
+- FFmpeg 9.1 remains pinned to the existing signed LGPL-only/no-external-library build. PNGs are converted losslessly to PPM P6 for the existing PPM decoder; native MPEG-4 Part 2 is used. No H.264/GPL codec library is introduced.
 
-4. Blender 5.2 LTS command-line rendering: https://docs.blender.org/manual/en/5.2/advanced/command_line/render.html  
-   Blender documents headless and remote-shell rendering. The renderer can run without a graphical display when the execution environment supports it.
+## Security feasibility
 
-## Route assessment
+Public artifacts cannot be treated as private. Creative source and outputs are encrypted with age before artifact upload. The production workflow fails closed without the owner-controlled `ANIMO_OUTPUT_AGE_IDENTITY` Actions secret. Only sanitized metrics, hashes and ciphertext may be uploaded. CI uses disposable test identities only.
 
-| Route | Technical possibility | Current authority | Result |
-|---|---|---|---|
-| Free GitHub-hosted runner | Headless Blender is technically possible | Software-project development/testing only; not general creative rendering | NOT AUTHORIZED for film frames |
-| Paid cloud VM or render farm | Technically possible | Paid infrastructure prohibited | NOT AUTHORIZED |
-| Other free cloud/GPU provider | Provider-dependent | Alternative provider prohibited | NOT AUTHORIZED |
-| Local workstation | Blender can render locally | Cloud-only rule prohibits local execution | NOT AUTHORIZED |
-| Self-hosted GitHub runner | Technically possible | Self-hosted/local compute prohibited | NOT AUTHORIZED |
+## Remaining constraints
 
-## Conclusion
+- No GPU acceleration.
+- The 1080p full-film time depends on the measured scene, engine, samples and frame costs.
+- GitHub may restrict excessive public-runner use.
+- Encrypted Actions artifacts are temporary and are not a permanent creative archive.
+- The final artistic acceptance still requires review of actual preview playback; automated technical checks do not replace visual judgment.
+- AV-LAW-001 remains unresolved.
 
-There is no compliant route under the current combination of constraints. Do not repurpose G1, create repeated Actions render jobs, use another provider, or use local hardware without an explicit change to the applicable owner constraint.
+## Decision
 
-Phase 5 is **blocked after feasibility research**, not passed. Phase 6 is blocked. Specification maintenance and source preparation can continue without creative rendering.
-
-## Reopening criteria
-
-Reopen Phase 5 only when an authorized route exists and provider terms, cost, Blender compatibility, storage, rights, resource budgets, representative-frame benchmarks, recovery and clean reproduction can all be verified. No provider is selected by this record.
+Use Option C — Adaptive Rendering on standard free public runners. Keep G1 and v0.0.0.1 frozen. Implement v0.0.0.2 as a separate subsystem. Do not merge, release or upload plaintext creative assets.

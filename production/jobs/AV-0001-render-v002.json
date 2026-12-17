@@ -1,0 +1,148 @@
+{
+  "schema_version": "2.0.0",
+  "job_id": "AV-0001-v0.0.0.2",
+  "film": {
+    "film_id": "AV-0001",
+    "title": "The Seedkeeper",
+    "source_branch": "film/AV-0001-the-seedkeeper",
+    "source_commit": "5589a6a6e19e3818b6782d1f1538c43ff6eacaa7",
+    "source_documents": [
+      {
+        "path": "README.md",
+        "blob_sha": "bf439952242c7401311078c0d5e217cbc43fd2ea"
+      },
+      {
+        "path": "docs/CREATIVE-SPEC.md",
+        "blob_sha": "92ef96b83a7b04a26cb38c8de6366366f040c3a7"
+      },
+      {
+        "path": "docs/ASSET-SPECIFICATIONS.md",
+        "blob_sha": "2f2c2a532916f04e63b6cfebd2d8ec175030aec4"
+      },
+      {
+        "path": "docs/STORYBOARD.md",
+        "blob_sha": "3b3e75463ea7d487141386785ea463a6c37c0dc7"
+      },
+      {
+        "path": "docs/ANIMATION-BREAKDOWN.md",
+        "blob_sha": "5fcb966ad85dc5b87bb7e5db777563d1e5ff2127"
+      },
+      {
+        "path": "docs/SCENE-AND-CAMERA-SPEC.md",
+        "blob_sha": "263c0552f907d868b63b0d7f9df9d24297cb51f6"
+      },
+      {
+        "path": "docs/PRODUCTION-AND-ACCEPTANCE.md",
+        "blob_sha": "b7b3fd13941e12b2955019b39bbf6b9b444e51a8"
+      },
+      {
+        "path": "docs/RIGHTS-REGISTER.md",
+        "blob_sha": "e6b6c6764c9ee155dbde08583ccb6d096e4d8e5a"
+      },
+      {
+        "path": "records/film.json",
+        "blob_sha": "4abacd25daf6757c5811b01b14ad93b6fb3e4620"
+      }
+    ]
+  },
+  "timeline": {
+    "frame_start": 1,
+    "frame_end": 144,
+    "frame_count": 144,
+    "frame_rate": 24,
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "shot_count": 1,
+    "audio_required": false
+  },
+  "profiles": {
+    "preview": {
+      "id": "preview-640x360-24fps",
+      "resolution": [
+        640,
+        360
+      ],
+      "frame_rate": 24,
+      "frame_start": 1,
+      "frame_end": 144,
+      "image_format": "PNG",
+      "color_mode": "RGB",
+      "bit_depth": 8
+    },
+    "final": {
+      "id": "final-1920x1080-24fps",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "frame_rate": 24,
+      "frame_start": 1,
+      "frame_end": 144,
+      "image_format": "PNG",
+      "color_mode": "RGB",
+      "bit_depth": 8
+    }
+  },
+  "dependencies": {
+    "production_pipeline_baseline": "631e2fb598fdab289948871a27a2e00594ac9256",
+    "g1_accepted_candidate": "58a095633ae99b013c0e81da4207cf5c0a35278c",
+    "bart_commit": "fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+    "blender": {
+      "version": "5.2.5",
+      "archive_sha256": "6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204"
+    },
+    "ffmpeg": {
+      "version": "9.1",
+      "license": "LGPL-2.1-or-later",
+      "external_libraries_enabled": false
+    },
+    "age": {
+      "version": "1.4.0",
+      "archive_sha256": "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd",
+      "license": "BSD-3-Clause"
+    }
+  },
+  "runner_policy": {
+    "provider": "github_actions",
+    "runner": "ubuntu-24.04",
+    "public_repository_required": true,
+    "cost_usd": 0,
+    "gpu_required": false,
+    "max_matrix_workers": 8,
+    "github_free_concurrency_ceiling": 20,
+    "job_timeout_seconds": 19800,
+    "max_job_timeout_seconds": 21600
+  },
+  "authority": {
+    "workload_scope": "first_party_animolume_studio_project",
+    "software_project_associated": true,
+    "third_party_customer_workloads": false,
+    "general_purpose_render_service": false,
+    "disproportionate_use_controls": true,
+    "github_terms_reviewed": true
+  },
+  "security": {
+    "creative_outputs_public": false,
+    "plaintext_creative_artifacts_allowed": false,
+    "encrypted_artifacts_required": true,
+    "encryption_tool": "age",
+    "required_identity_secret": "ANIMO_OUTPUT_AGE_IDENTITY",
+    "fail_closed_without_identity": true,
+    "sanitized_reports_allowed": true
+  },
+  "rights": {
+    "original_assets_only": true,
+    "external_creative_assets": "prohibited_without_verified_rights_and_recorded_approval",
+    "creative_materials_license": "reserved_all_rights_no_license_granted",
+    "av_law_001": "unresolved",
+    "audio_required": false
+  },
+  "execution": {
+    "mode": "workflow_dispatch_only",
+    "production_dispatch": true,
+    "automatic_push_render": false,
+    "dispatch_requires_owner_identity": true,
+    "main_merge_allowed": false,
+    "public_release_allowed": false
+  }
+}
