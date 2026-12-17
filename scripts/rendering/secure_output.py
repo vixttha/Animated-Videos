@@ -128,3 +128,91 @@ def assert_ciphertext_only(upload_root: Path) -> dict[str, int]:
         else:
             raise SecureOutputError(f"plaintext or unsupported artifact is prohibited: {path.name}")
     return {"encrypted_files": encrypted, "sanitized_reports": reports}
+
+def archive_frames(frame_paths: list[Path], destination: Path) -> dict[str, Any]:
+    import tarfile
+    import re
+
+    destination = Path(destination)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    seen = set()
+    files = []
+    for raw in frame_paths:
+        path = Path(raw)
+        if path.is_symlink() or not path.is_file() or not re.fullmatch(r"frame_[0-9]{4}\\.png", path.name):
+            raise SecureOutputError("frame archive accepts only regular numbered PNG files")
+        if path.name in seen:
+            raise SecureOutputError("duplicate frame in archive input")
+        seen.add(path.name)
+        files.append(path)
+    if not files:
+        raise SecureOutputError("cannot create an empty frame archive")
+    with tarfile.open(destination, mode="w:gz") as archive:
+        for path in sorted(files, key=lambda item: item.name):
+            info = tarfile.TarInfo(name="frames/" + path.name)
+            info.size = path.stat().st_size
+            info.mode = 0o600
+            info.mtime = 0
+            with path.open("rb") as stream:
+                archive.addfile(info, stream)
+    return {"frame_count": len(files), "archive_size_bytes": destination.stat().st_size, "sha256": _sha256(destination)}
+
+
+def safe_extract_frame_archive(archive_path: Path, destination: Path, *, allowed_frames: set[int] | None = None, max_frame_bytes: int = 128 * 1024 * 1024) -> list[dict[str, Any]]:
+    import re
+    import shutil
+    import tarfile
+    import tempfile
+
+    archive_path = Path(archive_path)
+    destination = Path(destination)
+    if archive_path.is_symlink() or not archive_path.is_file():
+        raise SecureOutputError("frame archive must be a regular non-symlink file")
+    destination.mkdir(parents=True, exist_ok=True)
+    if destination.is_symlink():
+        raise SecureOutputError("frame extraction directory must not be a symlink")
+    staging = Path(tempfile.mkdtemp(prefix="animolume-extract-", dir=destination.parent))
+    receipts = []
+    seen = set()
+    try:
+        with tarfile.open(archive_path, mode="r:gz") as archive:
+            members = archive.getmembers()
+            if not members:
+                raise SecureOutputError("frame archive is empty")
+            for member in members:
+                if member.isdir() and member.name == "frames":
+                    continue
+                if not member.isfile() or member.issym() or member.islnk():
+                    raise SecureOutputError("frame archive contains a non-regular member")
+                if member.name.startswith("/") or "\\\\" in member.name or ".." in Path(member.name).parts:
+                    raise SecureOutputError("frame archive contains a path traversal")
+                match = re.fullmatch(r"frames/frame_([0-9]{4})\\.png", member.name)
+                if not match:
+                    raise SecureOutputError("frame archive contains an unexpected path")
+                frame = int(match.group(1))
+                if allowed_frames is not None and frame not in allowed_frames:
+                    raise SecureOutputError("frame archive contains a frame outside its assigned chunk")
+                if frame in seen:
+                    raise SecureOutputError("frame archive contains a duplicate frame")
+                if member.size < 1 or member.size > max_frame_bytes:
+                    raise SecureOutputError("frame archive member size is outside the permitted range")
+                seen.add(frame)
+                source = archive.extractfile(member)
+                if source is None:
+                    raise SecureOutputError("frame archive member cannot be read")
+                target = staging / f"frame_{frame:04d}.png"
+                with source, target.open("xb") as output:
+                    shutil.copyfileobj(source, output)
+                if target.stat().st_size != member.size:
+                    raise SecureOutputError("extracted frame size does not match archive metadata")
+                receipts.append({"frame": frame, "size_bytes": member.size, "sha256": _sha256(target)})
+        for receipt in receipts:
+            source = staging / f"frame_{receipt['frame']:04d}.png"
+            target = destination / source.name
+            if target.exists() or target.is_symlink():
+                raise SecureOutputError("frame archive would overwrite an existing frame")
+            os.replace(source, target)
+        return sorted(receipts, key=lambda item: item["frame"])
+    finally:
+        import shutil
+        shutil.rmtree(staging, ignore_errors=True)

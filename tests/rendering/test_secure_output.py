@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.rendering.secure_output import (
     validate_identity, encrypt_file, decrypt_file, assert_ciphertext_only,
+    archive_frames, safe_extract_frame_archive,
 )
 
 
@@ -70,6 +71,43 @@ class SecureOutputTests(unittest.TestCase):
         result = assert_ciphertext_only(upload)
         self.assertEqual(result["encrypted_files"], 1)
         self.assertEqual(result["sanitized_reports"], 1)
+
+    def test_frame_archive_round_trip_preserves_numbered_frames(self):
+        frames = self.root / "frames"
+        frames.mkdir()
+        (frames / "frame_0001.png").write_bytes(b"frame-one")
+        (frames / "frame_0002.png").write_bytes(b"frame-two")
+        archive = self.root / "frames.tar.gz"
+        result = archive_frames([frames / "frame_0001.png", frames / "frame_0002.png"], archive)
+        self.assertEqual(result["frame_count"], 2)
+        extracted = self.root / "extracted"
+        receipts = safe_extract_frame_archive(archive, extracted, allowed_frames={1, 2})
+        self.assertEqual([item["frame"] for item in receipts], [1, 2])
+        self.assertEqual((extracted / "frame_0001.png").read_bytes(), b"frame-one")
+        self.assertEqual((extracted / "frame_0002.png").read_bytes(), b"frame-two")
+
+    def test_frame_archive_rejects_path_traversal(self):
+        import tarfile
+        archive = self.root / "bad.tar.gz"
+        with tarfile.open(archive, "w:gz") as tar:
+            info = tarfile.TarInfo("../escaped.png")
+            data = b"bad"
+            info.size = len(data)
+            import io
+            tar.addfile(info, io.BytesIO(data))
+        with self.assertRaisesRegex(ValueError, "path traversal"):
+            safe_extract_frame_archive(archive, self.root / "extract")
+
+    def test_frame_archive_rejects_symlinks_and_duplicate_destinations(self):
+        import tarfile, io
+        archive = self.root / "symlink.tar.gz"
+        with tarfile.open(archive, "w:gz") as tar:
+            info = tarfile.TarInfo("frames/frame_0001.png")
+            info.type = tarfile.SYMTYPE
+            info.linkname = "../../secret"
+            tar.addfile(info)
+        with self.assertRaisesRegex(ValueError, "non-regular"):
+            safe_extract_frame_archive(archive, self.root / "extract")
 
     def test_missing_identity_is_a_hard_failure(self):
         with self.assertRaises(ValueError):
