@@ -32,7 +32,7 @@ Eevee Next was attempted but was unavailable in this headless runner (headless_r
 
 ## Artifact-size evidence
 
-The largest measured 1080p PNG sample was 3,125,759 bytes. A conservative maximum-frame-size extrapolation for 144 frames is 450,109,296 bytes (429.26 MiB), before small archive/encryption overhead. The current adaptive planner therefore considers both measured render time and estimated frame bytes, and enforces a 240 MiB maximum per-worker encrypted frame archive. The total public Actions artifact preflight retains a 30 MiB reserve and refuses work that would exceed the 500 MiB GitHub Free storage allowance.
+The largest measured 1080p PNG sample was 3,125,759 bytes. A conservative maximum-frame-size extrapolation for 144 frames is 450,109,296 bytes (429.26 MiB), before small archive/encryption overhead. The current adaptive planner therefore considers both measured render time and estimated frame bytes, and enforces a 240 MiB maximum per-worker encrypted frame archive. The current-repository Actions artifact preflight retains a 30 MiB reserve and refuses work that would exceed the 500 MiB plan allowance based on that repository's artifacts. It cannot see account-wide artifacts in other repositories or private GitHub Packages usage; owner-side confirmation of shared storage headroom remains required before production dispatch.
 
 ## Clean-runner reproduction
 

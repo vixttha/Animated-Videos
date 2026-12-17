@@ -135,7 +135,7 @@ jobs:
               stream.write("estimated_artifact_bytes=" + str(estimated_artifact_bytes) + "\n")
           print(json.dumps({"engine": engine, "worker_count": plan["worker_count"], "max_parallel": plan["max_parallel"], "estimated_seconds": plan["estimated_total_seconds"]}, sort_keys=True))
           PY
-      - name: Check free public Actions artifact storage headroom
+      - name: Check current-repository Actions artifact storage headroom
         env:
           GH_TOKEN: ${{ github.token }}
           ESTIMATED_FRAME_BYTES: ${{ steps.plan.outputs.estimated_artifact_bytes }}
@@ -150,7 +150,8 @@ jobs:
             echo "::error::Actions artifact storage preflight failed: existing=${existing_bytes}, required=${required_bytes}, quota=${quota_bytes}. No render workers will start."
             exit 1
           fi
-          echo "Artifact storage preflight passed: existing=${existing_bytes}, estimated_frames=${ESTIMATED_FRAME_BYTES}, reserve=${reserve_bytes}, quota=${quota_bytes}."
+          echo "Current-repository artifact preflight passed: existing=${existing_bytes}, estimated_frames=${ESTIMATED_FRAME_BYTES}, reserve=${reserve_bytes}, plan_allowance=${quota_bytes}."
+          echo "::notice::This repository-scoped check cannot see account-wide artifacts in other repositories or private GitHub Packages. Owner must verify shared storage headroom before production dispatch."
       - name: Author the exact AV-0001 scene
         env:
           ENGINE: ${{ steps.plan.outputs.engine }}
