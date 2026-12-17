@@ -2,7 +2,7 @@
 
 A zero-cost, first-party animation software and production workspace. The project is being built to author original Blender scenes, schedule and validate frames, recover interrupted work, assemble video, and preserve provenance without paid infrastructure.
 
-**Current state (2026-12-17):** the production foundation is established; V20 v0.0.0.2 has passed its software regression suite and 1080p sample/storage benchmark. The complete 144-frame preview acceptance run is still being verified. No completed film is claimed.
+**Current state (2026-12-17):** the production foundation is established; V20 v0.0.0.2 has passed its software regression suite and 1080p sample/storage benchmark. The complete 144-frame preview acceptance smoke passed on the previous candidate; the corrected preview-output name is being rerun on the current candidate. No completed film is claimed.
 
 ## Project rules
 

@@ -1,7 +1,7 @@
 # Animolume Studio — V20 Master Production Blueprint
 
 **Revision 4 — 2026-12-17**  
-**Status:** G1 accepted and frozen; V20 v0.0.0.1 integrated into Production-Pipeline; Production-HQ, Asset-Library and AV-0001 preproduction established; V20 v0.0.0.2 rendering software implemented with 1080p sample feasibility passed. Full preview acceptance and a policy-compliant final-film execution route remain outstanding.
+**Status:** G1 accepted and frozen; V20 v0.0.0.1 integrated into Production-Pipeline; Production-HQ, Asset-Library and AV-0001 preproduction established; V20 v0.0.0.2 rendering software implemented with 1080p sample feasibility passed. Full preview acceptance passed on the previous candidate; corrected output-name rerun and a policy-compliant final-film execution route remain outstanding.
 
 ## 1. Authority and preserved decisions
 
@@ -53,7 +53,7 @@ BART performs only its verified operations: primitive creation, read-only inspec
 - G0: consolidated design and applicable prerequisites. Applicable G1 prerequisites are closed in G0-PREREQUISITE-CLOSURE.md.
 - G1: accepted and frozen software development/regression foundation using the one-second rotating-cube fixture. It is not a creative film.
 - G2: The Seedkeeper's nine canonical preproduction documents remain authoritative on film/AV-0001-the-seedkeeper. V20 v0.0.0.2 adds an original Blender authoring worker and independent scene inspector; the generated scene is an ephemeral acceptance-test input, not an accepted or promoted Asset-Library item.
-- V20 v0.0.0.2: the 1080p Cycles CPU benchmark passes with 16 samples and denoising; conservative frame-set storage is within the project budget. The full 144-frame 640×360 preview acceptance test is tracked separately. No full 144-frame 1080p film has been rendered.
+- V20 v0.0.0.2: the 1080p Cycles CPU benchmark passes with 16 samples and denoising; conservative frame-set storage is within the project budget. The full 144-frame 640×360 preview acceptance smoke passed on run 49985443206; the corrected preview.mp4.age output name is being rerun on the current candidate. No full 144-frame 1080p film has been rendered.
 - GitHub Actions is restricted to software CI, bounded 1080p benchmark samples and the complete encrypted preview acceptance workload. The manual workflow is preview-only. Full 1080p film production is not enabled on GitHub-hosted Actions. See docs/OWNER-AUTHORIZATION-ADDENDUM-2026-12-17.md and the rendering decision.
 - AV-LAW-001 remains unresolved. No final film release, external creative assets or public creative artifacts are authorized.
 

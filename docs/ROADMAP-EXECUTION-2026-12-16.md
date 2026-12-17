@@ -6,7 +6,7 @@
 
 ## Executive disposition
 
-The studio foundation, Production-HQ, Asset-Library framework and Seedkeeper preproduction specification are complete. V20 v0.0.0.2 now has a working Blender scene author, independent inspector, adaptive CPU planner, encryption, recovery and media-validation implementation. The 1080p benchmark passes within the storage budget. The full encrypted preview acceptance run is still being verified. The complete final film remains blocked: GitHub Actions is limited to software development/testing and is not enabled as a full-film render service, while no other zero-cost execution route has been authorized.
+The studio foundation, Production-HQ, Asset-Library framework and Seedkeeper preproduction specification are complete. V20 v0.0.0.2 now has a working Blender scene author, independent inspector, adaptive CPU planner, encryption, recovery and media-validation implementation. The 1080p benchmark passes within the storage budget. The full encrypted preview acceptance smoke passed on the previous candidate; the corrected preview-output name is being rerun on the current candidate. The complete final film remains blocked: GitHub Actions is limited to software development/testing and is not enabled as a full-film render service, while no other zero-cost execution route has been authorized.
 
 | Phase | Scope | Result |
 |---|---|---|
@@ -40,7 +40,7 @@ The concept and high-level style are owner-approved. Detailed implementation cho
 
 V20 v0.0.0.2 is implemented on the existing development branch from the exact Production-Pipeline baseline. The scene author and independent inspector pass on the benchmark runner. Cycles CPU is verified; Eevee Next is unavailable in the headless runner. The denoised 1080p benchmark uses 16 samples, three representative frames and a conservative 157.07 MiB estimate for all 144 frames. The adaptive plan selects three workers, each with 48 frames.
 
-The full preview acceptance workflow exercises all 144 frames, deliberate corruption, selective recovery, encrypted artifacts, FFmpeg assembly, full decode and fresh-runner reproduction. It remains pending until the exact current candidate completes this run. The preview workflow is manual, owner-authorized and fail-closed.
+The full preview acceptance workflow exercises all 144 frames, deliberate corruption, selective recovery, encrypted artifacts, FFmpeg assembly, full decode and fresh-runner reproduction. It passed on run 49985443206; the corrected preview.mp4.age output name must pass on the current candidate. The preview workflow is manual, owner-authorized and fail-closed.
 
 GitHub Actions is limited to development/testing of Animolume Studio's own software: a bounded 1080p benchmark and a full 640×360 preview acceptance test. It is not enabled for full 1080p film production. No paid, alternative-cloud, local or self-hosted compute is authorized. AV-LAW-001 remains unresolved.
 
