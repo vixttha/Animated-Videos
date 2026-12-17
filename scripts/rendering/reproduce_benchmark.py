@@ -123,12 +123,12 @@ def reproduce_benchmark(blender: str, reference_report: Path, output_root: Path)
         }
         (output_root / "reproduction-report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
         if report["status"] != "clean_runner_reproduction_passed":
-            raise RuntimeError("AV-0001 clean-runner frame reproduction differed from the benchmark runner")
+            raise RuntimeError("AV-0001 clean-runner perceptual fingerprints differed from the benchmark runner")
         return report
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Re-render AV-0001 sample frames on a fresh public runner and compare exact hashes.")
+    parser = argparse.ArgumentParser(description="Re-render AV-0001 sample frames on a fresh public runner and compare perceptual fingerprints.")
     parser.add_argument("--blender", required=True)
     parser.add_argument("--reference", required=True, type=Path)
     parser.add_argument("--output-root", required=True, type=Path)

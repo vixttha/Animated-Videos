@@ -66,6 +66,13 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertIn("group: v20-v002-av0001-benchmark", workflow)
         self.assertIn("cancel-in-progress: true", workflow)
 
+    def test_clean_runner_reproduction_is_labeled_perceptual_not_byte_exact(self):
+        script = (ROOT / "scripts/rendering/reproduce_benchmark.py").read_text(encoding="utf-8")
+        workflow = (ROOT / ".github/workflows/v002-render-benchmark.yml").read_text(encoding="utf-8")
+        self.assertIn("compare perceptual fingerprints", script)
+        self.assertIn("sample-frame perceptual fingerprints", workflow)
+        self.assertIn("exact PNG hashes are retained as provenance", script)
+
     def test_synthetic_integration_injects_one_bounded_worker_failure(self):
         workflow = (ROOT / ".github/workflows/v002-render-integration.yml").read_text(encoding="utf-8")
         self.assertIn("simulate_failure", workflow)

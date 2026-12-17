@@ -167,7 +167,7 @@ jobs:
           path: ${{ runner.temp }}/reference
       - name: Download and verify Blender 5.2.5
         run: bash scripts/rendering/install_blender.sh "$RUNNER_TEMP/blender.tar.xz" "$RUNNER_TEMP/blender"
-      - name: Re-render and compare exact AV-0001 sample frame hashes
+      - name: Re-render and compare AV-0001 sample-frame perceptual fingerprints
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/reproduction"
