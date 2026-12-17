@@ -1,6 +1,6 @@
 # Animated Videos — pipeline software license
 
-The unmodified PolyForm Strict License 1.0.0 below applies only to original software the Animated Videos rights holder owns in scripts/g1/, scripts/production/, tests/production/, schemas/production/, .github/workflows/g1-pipeline-smoke.yml, and .github/workflows/v001-production-contract.yml on the Production-Pipeline branch and its authorized development branches. This includes the v0.0.0.1 validator/planner, its tests, the production-job schemas, and the software-only CI workflow.
+The unmodified PolyForm Strict License 1.0.0 below applies only to original software the Animated Videos rights holder owns and offers in `scripts/g1/` (shell and Python source), `scripts/production/` (Python source), `tests/production/` (Python tests), `schemas/production/` (production schemas), `.github/workflows/g1-pipeline-smoke.yml`, and `.github/workflows/v001-production-contract.yml` on the `Production-Pipeline` branch and its authorized development branches.
 
 It does not apply to creative material or grant rights in film job records, planning documents, authorization records or other nonsoftware materials. All rights are reserved in original films, scripts for films, characters, concept art, Blender scenes, models, textures, audio, and other creative assets the project owns, unless separately labeled otherwise.
 
