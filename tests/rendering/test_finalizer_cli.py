@@ -65,6 +65,19 @@ class FinalizerCliContractTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "overlapping frame assignments"):
                 finalize._load_worker_receipts(root)
 
+    def test_chunk_directory_rejects_unexpected_and_orphan_archive_files(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "untracked.txt").write_text("unexpected")
+            with self.assertRaisesRegex(ValueError, "unexpected file"):
+                finalize._load_worker_receipts(root)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "chunk-worker-01.tar.age").write_bytes(b"ciphertext")
+            with self.assertRaisesRegex(ValueError, "no matching worker receipt"):
+                finalize._load_worker_receipts(root)
+
     def test_recovery_estimate_rejects_non_finite_timings(self):
         with self.assertRaisesRegex(ValueError, "finite positive"):
             finalize.estimate_recovery_seconds(1, float("nan"), [])

@@ -29,6 +29,11 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertNotRegex(workflow, r"(?m)^\s*path:.*\.png$")
         self.assertGreaterEqual(workflow.count("retention-days: 1"), 3)
 
+    def test_benchmark_full_preview_workload_is_manual_only(self):
+        workflow = (ROOT / ".github/workflows/v002-render-benchmark.yml").read_text(encoding="utf-8")
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertNotRegex(workflow, r"(?m)^\s*push:")
+
     def test_benchmark_has_a_separate_clean_runner_reproduction(self):
         workflow = (ROOT / ".github/workflows/v002-render-benchmark.yml").read_text(encoding="utf-8")
         self.assertIn("clean-reproduction:", workflow)
@@ -52,6 +57,13 @@ class WorkflowPolicyTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
         self.assertIn("frame_size_samples = {frame: max_frame_bytes for frame in range(1, 145)}", workflow)
         self.assertIn("max_chunk_bytes=240 * 1024 * 1024", workflow)
+
+    def test_final_video_upload_precedes_intermediate_artifact_deletion(self):
+        workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
+        upload = workflow.index("Upload encrypted final video and sanitized report only")
+        deletion = workflow.index("Delete encrypted scene and frame artifacts after verified finalization")
+        self.assertLess(upload, deletion)
+        self.assertRegex(workflow, r"assemble:[\s\S]*?permissions:\n      contents: read\n      actions: write")
 
     def test_production_dispatch_requires_owner_shared_storage_confirmation(self):
         workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
