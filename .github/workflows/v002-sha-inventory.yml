@@ -9,7 +9,7 @@ name: V20 v0.0.0.2 — SHA-256 Inventory Refresh
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   generate:
@@ -19,7 +19,7 @@ jobs:
       - name: Checkout exact development candidate
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          persist-credentials: false
+          persist-credentials: true
       - name: Generate exact SHA-256 inventory from tracked files
         shell: bash
         run: |
@@ -28,10 +28,31 @@ jobs:
           test -s "$RUNNER_TEMP/SHA256SUMS.generated.txt"
           printf 'Tracked files hashed: '
           wc -l < "$RUNNER_TEMP/SHA256SUMS.generated.txt"
-      - name: Upload generated inventory for controlled review
+      - name: Replace and verify repository inventory
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "$RUNNER_TEMP/SHA256SUMS.generated.txt" SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+      - name: Upload generated inventory evidence
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: v002-sha256-inventory-${{ github.run_id }}
-          path: ${{ runner.temp }}/SHA256SUMS.generated.txt
+          path: SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 1
+      - name: Commit exact inventory to the development branch
+        shell: bash
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add SHA256SUMS.txt
+          if git diff --cached --quiet; then
+            echo "SHA-256 inventory is already current."
+          else
+            git commit -m "Refresh exact SHA-256 inventory [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
