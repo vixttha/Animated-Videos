@@ -63,8 +63,16 @@ def build_plan(
     worker_count = min(len(frames), max_runners, github_concurrency_limit, 8, desired)
 
     bins = [{"worker_id": f"worker-{index + 1:02d}", "frames": [], "estimated_seconds": 0.0, "estimated_bytes": 0} for index in range(worker_count)]
-    for frame in sorted(frames, key=lambda item: (-estimates[item], -size_estimates[item], item)):
-        target = min(bins, key=lambda item: (item["estimated_seconds"], item["estimated_bytes"], item["worker_id"]))
+    def normalized_frame_cost(frame: int) -> tuple[float, float, int]:
+        time_cost = estimates[frame] / target_job_seconds
+        byte_cost = size_estimates[frame] / max_chunk_bytes if max_chunk_bytes is not None else 0.0
+        return (max(time_cost, byte_cost), time_cost, size_estimates[frame])
+    for frame in sorted(frames, key=lambda item: (-normalized_frame_cost(item)[0], -estimates[item], -size_estimates[item], item)):
+        def bin_load(item: dict) -> tuple[float, float, float, str]:
+            time_load = item["estimated_seconds"] / target_job_seconds
+            byte_load = item["estimated_bytes"] / max_chunk_bytes if max_chunk_bytes is not None else 0.0
+            return (max(time_load, byte_load), time_load, byte_load, item["worker_id"])
+        target = min(bins, key=bin_load)
         target["frames"].append(frame)
         target["estimated_seconds"] += estimates[frame]
         target["estimated_bytes"] += size_estimates[frame]

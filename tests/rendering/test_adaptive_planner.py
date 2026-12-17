@@ -63,6 +63,17 @@ class AdaptivePlannerTests(unittest.TestCase):
         assigned = [frame for chunk in plan["chunks"] for frame in chunk["frames"]]
         self.assertEqual(sorted(assigned), frames)
 
+    def test_joint_time_and_artifact_balancing_avoids_a_false_budget_failure(self):
+        timings = {1: 100.0, 2: 90.0, 3: 80.0, 4: 1.0}
+        sizes = {1: 500, 2: 10, 3: 10, 4: 500}
+        plan = build_plan(
+            [1, 2, 3, 4], timings,
+            max_runners=2, target_job_seconds=1000,
+            frame_size_samples=sizes, max_chunk_bytes=600,
+        )
+        self.assertEqual(plan["worker_count"], 2)
+        self.assertLessEqual(plan["estimated_max_chunk_bytes"], 600)
+
     def test_artifact_budget_rejects_missing_or_invalid_size_evidence(self):
         with self.assertRaises(ValueError):
             build_plan([1, 2], {1: 1.0, 2: 1.0}, max_chunk_bytes=100)
