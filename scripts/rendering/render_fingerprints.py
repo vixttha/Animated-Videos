@@ -34,6 +34,7 @@ def build_settings_fingerprint(
     engine: str,
     samples: int,
     blender_version: str,
+    denoising: bool | None = None,
 ) -> str:
     if profile not in {"preview", "final"} or engine not in {"CYCLES", "BLENDER_EEVEE_NEXT"}:
         raise ValueError("invalid render profile or engine")
@@ -41,6 +42,9 @@ def build_settings_fingerprint(
         raise ValueError("invalid sample count")
     if not isinstance(blender_version, str) or not blender_version.startswith("5.2.5"):
         raise ValueError("Blender version does not match the pinned runtime")
+    if denoising is not None and type(denoising) is not bool:
+        raise ValueError("invalid denoising setting")
+    selected_denoising = (profile == "final") if denoising is None else denoising
     resolution = [640, 360] if profile == "preview" else [1920, 1080]
     return fingerprint({
         "profile": profile,
@@ -49,7 +53,7 @@ def build_settings_fingerprint(
         "samples": samples if engine == "CYCLES" else None,
         "device": "CPU" if engine == "CYCLES" else "SOFTWARE_OR_DRIVER",
         "cycles_seed": 41 if engine == "CYCLES" else None,
-        "denoising": False if engine == "CYCLES" else None,
+        "denoising": selected_denoising if engine == "CYCLES" else None,
         "adaptive_sampling": False if engine == "CYCLES" else None,
         "threads_mode": "AUTO",
         "film_transparent": False,

@@ -23,6 +23,13 @@ class RenderFingerprintTests(unittest.TestCase):
         self.assertNotEqual(preview, final)
         self.assertNotEqual(preview, eevee)
 
+    def test_final_profile_denoising_is_part_of_settings_fingerprint(self):
+        denoised = build_settings_fingerprint("final", "CYCLES", 16, "5.2.5 LTS", denoising=True)
+        raw = build_settings_fingerprint("final", "CYCLES", 16, "5.2.5 LTS", denoising=False)
+        preview = build_settings_fingerprint("preview", "CYCLES", 16, "5.2.5 LTS")
+        self.assertNotEqual(denoised, raw)
+        self.assertNotEqual(preview, denoised)
+
     def test_rejects_unpinned_blender_version(self):
         with self.assertRaises(ValueError):
             build_settings_fingerprint("preview", "CYCLES", 16, "5.3.0")

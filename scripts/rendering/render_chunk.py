@@ -38,6 +38,7 @@ def render_frames(
     *,
     engine: str = "CYCLES",
     samples: int = 16,
+    denoising: bool | None = None,
     timing_report: Path | None = None,
     replace_existing: bool = False,
 ) -> dict:
@@ -47,6 +48,15 @@ def render_frames(
         raise ValueError("profile must be preview or final")
     if engine not in {"CYCLES", "BLENDER_EEVEE_NEXT"}:
         raise ValueError("unsupported render engine")
+    if type(samples) is not int or not 1 <= samples <= 256:
+        raise ValueError("samples must be an integer between 1 and 256")
+    if denoising is not None and type(denoising) is not bool:
+        raise ValueError("denoising must be true, false or omitted")
+    if not frames or any(type(frame) is not int or not 1 <= frame <= 144 for frame in frames):
+        raise ValueError("render frame list must contain valid frames")
+    if len(frames) != len(set(frames)):
+        raise ValueError("render frame list must not contain duplicates")
+    selected_denoising = profile == "final" if denoising is None else denoising
     expected_size = (640, 360) if profile == "preview" else (1920, 1080)
     raw_scene_path = Path(scene_path)
     raw_output_dir = Path(output_dir)
@@ -66,7 +76,7 @@ def render_frames(
         scene.cycles.device = "CPU"
         scene.cycles.samples = samples
         scene.cycles.seed = 41
-        scene.cycles.use_denoising = False
+        scene.cycles.use_denoising = selected_denoising
         scene.cycles.use_adaptive_sampling = False
     scene.render.threads_mode = "AUTO"
     scene.render.resolution_x, scene.render.resolution_y = expected_size
@@ -102,6 +112,7 @@ def render_frames(
         "profile": profile,
         "engine": engine,
         "samples": samples if engine == "CYCLES" else None,
+        "denoising": selected_denoising if engine == "CYCLES" else None,
         "frames": receipts,
         "frame_count": len(receipts),
         "max_frame_seconds": max(item["seconds"] for item in receipts),
@@ -121,10 +132,11 @@ def main() -> int:
     parser.add_argument("--profile", choices=("preview", "final"), required=True)
     parser.add_argument("--engine", choices=("CYCLES", "BLENDER_EEVEE_NEXT"), default="CYCLES")
     parser.add_argument("--samples", type=int, default=16)
+    parser.add_argument("--denoising", action=argparse.BooleanOptionalAction, default=None)
     parser.add_argument("--timing-report", type=Path)
     parser.add_argument("--replace-existing", action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
-    report = render_frames(args.scene, args.output_dir, parse_frames(args.frames), args.profile, engine=args.engine, samples=args.samples, timing_report=args.timing_report, replace_existing=args.replace_existing)
+    report = render_frames(args.scene, args.output_dir, parse_frames(args.frames), args.profile, engine=args.engine, samples=args.samples, denoising=args.denoising, timing_report=args.timing_report, replace_existing=args.replace_existing)
     print(json.dumps({"status": report["status"], "frame_count": report["frame_count"], "max_frame_seconds": report["max_frame_seconds"], "mean_frame_seconds": report["mean_frame_seconds"]}, sort_keys=True))
     return 0
 
