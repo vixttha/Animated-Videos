@@ -6,8 +6,15 @@ import os
 import platform
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.rendering.render_fingerprints import compare_perceptual_hash_maps, perceptual_hash_png
 
 
 def compare_hash_maps(expected: dict[str, str], actual: dict[str, str]) -> dict:
@@ -40,8 +47,10 @@ def reproduce_benchmark(blender: str, reference_report: Path, output_root: Path)
         raise ValueError("reference report has no successful Cycles preview sample")
     preview_expected = cycles_preview.get("frame_hashes", {})
     final_expected = reference["final_resolution_cpu_cycles_sample"].get("frame_hashes", {})
-    if not preview_expected or not final_expected:
-        raise ValueError("reference report lacks frame hashes for clean reproduction")
+    preview_perceptual = cycles_preview.get("perceptual_hashes", {})
+    final_perceptual = reference["final_resolution_cpu_cycles_sample"].get("perceptual_hashes", {})
+    if not preview_expected or not final_expected or not preview_perceptual or not final_perceptual:
+        raise ValueError("reference report lacks exact/perceptual frame hashes for clean reproduction")
 
     output_root = Path(output_root).resolve()
     output_root.mkdir(parents=True, exist_ok=True)
@@ -72,6 +81,10 @@ def reproduce_benchmark(blender: str, reference_report: Path, output_root: Path)
         ])
         preview_report = json.loads(preview_timing.read_text(encoding="utf-8"))
         preview_actual = {str(item["frame"]): item["sha256"] for item in preview_report["frames"]}
+        preview_actual_perceptual = {
+            str(frame): perceptual_hash_png(preview_dir / f"frame_{int(frame):04d}.png")
+            for frame in preview_expected
+        }
 
         final_dir = work / "final"
         final_timing = work / "final-timing.json"
@@ -86,9 +99,15 @@ def reproduce_benchmark(blender: str, reference_report: Path, output_root: Path)
         ])
         final_report = json.loads(final_timing.read_text(encoding="utf-8"))
         final_actual = {str(item["frame"]): item["sha256"] for item in final_report["frames"]}
+        final_actual_perceptual = {
+            str(frame): perceptual_hash_png(final_dir / f"frame_{int(frame):04d}.png")
+            for frame in final_expected
+        }
 
-        preview_comparison = compare_hash_maps(preview_expected, preview_actual)
-        final_comparison = compare_hash_maps(final_expected, final_actual)
+        preview_exact = compare_hash_maps(preview_expected, preview_actual)
+        final_exact = compare_hash_maps(final_expected, final_actual)
+        preview_comparison = compare_perceptual_hash_maps(preview_perceptual, preview_actual_perceptual)
+        final_comparison = compare_perceptual_hash_maps(final_perceptual, final_actual_perceptual)
         report = {
             "schema_version": "1.0.0",
             "status": "clean_runner_reproduction_passed" if preview_comparison["passed"] and final_comparison["passed"] else "clean_runner_reproduction_failed",
@@ -97,6 +116,8 @@ def reproduce_benchmark(blender: str, reference_report: Path, output_root: Path)
             "blender_version": scene_manifest["blender_version"],
             "preview_comparison": preview_comparison,
             "final_comparison": final_comparison,
+            "exact_hashes_identical": preview_exact["passed"] and final_exact["passed"],
+            "comparison_method": "64-bit DCT perceptual hash; exact PNG hashes are retained as provenance but may vary across different runner hosts",
             "runner": {"os": platform.platform(), "architecture": platform.machine(), "cpu_count": os.cpu_count()},
             "creative_files_uploaded": False,
         }

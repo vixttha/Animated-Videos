@@ -60,3 +60,83 @@ def build_settings_fingerprint(
         "render_script_sha256": file_sha256(ROOT / "scripts" / "rendering" / "render_chunk.py"),
         "png_decoder_script_sha256": file_sha256(ROOT / "scripts" / "g1" / "png_to_ppm.py"),
     })
+
+def perceptual_hash_png(path: Path) -> str:
+    import math
+    import statistics
+    from scripts.g1.png_to_ppm import decode_png_rgb8
+
+    width, height, rgb = decode_png_rgb8(Path(path).read_bytes())
+    side = 32
+    sums = [0] * (side * side)
+    counts = [0] * (side * side)
+    for y in range(height):
+        gy = min(side - 1, y * side // height)
+        row_offset = y * width * 3
+        for x in range(width):
+            gx = min(side - 1, x * side // width)
+            offset = row_offset + x * 3
+            luminance = 299 * rgb[offset] + 587 * rgb[offset + 1] + 114 * rgb[offset + 2]
+            index = gy * side + gx
+            sums[index] += luminance
+            counts[index] += 1
+    small = [
+        [sums[y * side + x] / max(1, counts[y * side + x]) for x in range(side)]
+        for y in range(side)
+    ]
+    cosine = [
+        [math.cos(((2 * position + 1) * frequency * math.pi) / (2 * side)) for position in range(side)]
+        for frequency in range(8)
+    ]
+    coefficients = []
+    for vertical in range(8):
+        for horizontal in range(8):
+            value = 0.0
+            for y in range(side):
+                cy = cosine[vertical][y]
+                row = small[y]
+                for x in range(side):
+                    value += row[x] * cosine[horizontal][x] * cy
+            coefficients.append(value)
+    median = statistics.median(coefficients[1:])
+    bits = 0
+    for index, coefficient in enumerate(coefficients[1:]):
+        if coefficient >= median:
+            bits |= 1 << index
+    return f"{bits:016x}"
+
+
+def compare_perceptual_hash_maps(
+    expected: dict[str, str],
+    actual: dict[str, str],
+    *,
+    max_hamming_distance: int = 8,
+) -> dict:
+    if type(max_hamming_distance) is not int or not 0 <= max_hamming_distance <= 63:
+        raise ValueError("perceptual hash tolerance must be between 0 and 63")
+    expected_keys = set(expected)
+    actual_keys = set(actual)
+    missing = sorted(expected_keys - actual_keys, key=int)
+    unexpected = sorted(actual_keys - expected_keys, key=int)
+    distances = {}
+    for key in expected_keys & actual_keys:
+        left, right = expected[key], actual[key]
+        if not isinstance(left, str) or not isinstance(right, str) or len(left) != 16 or len(right) != 16:
+            raise ValueError("perceptual frame hashes must be 64-bit hexadecimal strings")
+        try:
+            distance = (int(left, 16) ^ int(right, 16)).bit_count()
+        except ValueError as exc:
+            raise ValueError("perceptual frame hash is not hexadecimal") from exc
+        distances[key] = distance
+    mismatched = sorted((key for key, distance in distances.items() if distance > max_hamming_distance), key=int)
+    return {
+        "passed": not missing and not unexpected and not mismatched,
+        "expected_frame_count": len(expected),
+        "actual_frame_count": len(actual),
+        "missing_frames": missing,
+        "unexpected_frames": unexpected,
+        "mismatched_frames": mismatched,
+        "max_hamming_distance": max(distances.values(), default=0),
+        "allowed_hamming_distance": max_hamming_distance,
+        "frame_distances": {key: distances[key] for key in sorted(distances, key=int)},
+    }

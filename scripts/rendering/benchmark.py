@@ -17,6 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.rendering.adaptive_planner import build_plan
+from scripts.rendering.render_fingerprints import perceptual_hash_png
 
 
 def _run(command: list[str]) -> str:
@@ -74,6 +75,7 @@ def run_benchmark(blender: str, output_root: Path, *, preview_frames: str = "1,3
                     "frame_timings": frame_seconds,
                     "frame_hashes": {str(item["frame"]): item["sha256"] for item in measured["frames"]},
                     "frame_sizes_bytes": {str(item["frame"]): item["size_bytes"] for item in measured["frames"]},
+                    "perceptual_hashes": {str(frame): perceptual_hash_png(engine_dir / f"frame_{frame:04d}.png") for frame in preview_frames},
                     "estimated_full_preview_seconds": round(statistics.mean(frame_seconds.values()) * 144, 3),
                     "adaptive_preview_plan": plan,
                     "engine_wall_seconds": round(time.monotonic() - engine_started, 3),
@@ -123,6 +125,7 @@ def run_benchmark(blender: str, output_root: Path, *, preview_frames: str = "1,3
                 "frame_timings": final_seconds,
                 "frame_hashes": {str(item["frame"]): item["sha256"] for item in final_measured["frames"]},
                 "frame_sizes_bytes": {str(item["frame"]): item["size_bytes"] for item in final_measured["frames"]},
+                "perceptual_hashes": {str(frame): perceptual_hash_png(final_dir / f"frame_{frame:04d}.png") for frame in final_frames},
                 "estimated_full_final_seconds": round(statistics.mean(final_seconds.values()) * 144, 3),
                 "adaptive_plan": final_plan,
                 "wall_seconds": round(time.monotonic() - final_started, 3),
