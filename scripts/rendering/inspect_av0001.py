@@ -40,12 +40,24 @@ def inspect_scene(scene_path: Path, manifest_path: Path, profile: str) -> dict:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     scene = bpy.context.scene
     errors = []
+    from scripts.rendering.render_job_contract import EXPECTED_SOURCE_DOCUMENTS
+    expected_sources = [{"path": path, "blob_sha": sha} for path, sha in EXPECTED_SOURCE_DOCUMENTS.items()]
+    if manifest.get("source_documents") != expected_sources:
+        errors.append("manifest does not contain the exact nine canonical source pins")
+    if manifest.get("profile", {}).get("name") != profile:
+        errors.append("manifest profile does not match the selected render profile")
+    if manifest.get("object_names") != sorted(obj.name for obj in scene.objects):
+        errors.append("manifest object inventory does not match the saved Blender scene")
+    if scene.get("animolume_source_commit") != "5589a6a6e19e3818b6782d1f1538c43ff6eacaa7":
+        errors.append("scene is not bound to the pinned AV-0001 source commit")
     if profile not in {"preview", "final"}:
         errors.append("unsupported profile")
     if manifest.get("film_id") != "AV-0001" or scene.get("animolume_film_id") != "AV-0001":
         errors.append("film identity mismatch")
     if manifest.get("scene_sha256") != _sha256(scene_path):
         errors.append("saved Blender scene hash does not match its manifest")
+    if manifest.get("render", {}).get("engine") != scene.render.engine:
+        errors.append("manifest render engine does not match the saved scene")
     if manifest.get("authoring_script_sha256") != _sha256(ROOT / "scripts/rendering/author_av0001.py"):
         errors.append("authoring script fingerprint mismatch")
     if scene.get("animolume_scene_spec_sha256") != manifest.get("scene_spec_fingerprint_sha256"):
@@ -201,6 +213,12 @@ def inspect_scene(scene_path: Path, manifest_path: Path, profile: str) -> dict:
             errors.append(f"{name} must not have growth or transform animation")
     if scene.sequence_editor and any(strip.type == "SOUND" for strip in scene.sequence_editor.strips_all):
         errors.append("silent AV-0001 scene must not contain audio strips")
+    external_images = [
+        image.filepath for image in bpy.data.images
+        if image.source == "FILE" and image.filepath and not image.packed_file
+    ]
+    if external_images:
+        errors.append("scene contains unpinned external image textures")
 
     for material_name in ("AV1_Sage_Enamel", "AV1_Chipped_Terracotta", "AV1_Matte_Leaf_Green"):
         material = bpy.data.materials.get(material_name)

@@ -24,7 +24,7 @@ class AV0001AuthoringContractTests(unittest.TestCase):
         self.assertIn('scene.render.image_settings.compression = spec["render_defaults"]["png_compression"]', source)
 
     def test_rendering_cli_scripts_import_when_executed_by_file_path(self):
-        for script in ("benchmark.py", "render_chunk.py", "author_av0001.py", "verify_sources.py", "finalize.py", "synthetic_fixture.py", "integration_assemble.py", "preview_finalizer_smoke.py"):
+        for script in ("benchmark.py", "render_chunk.py", "author_av0001.py", "inspect_av0001.py", "verify_sources.py", "finalize.py", "synthetic_fixture.py", "integration_assemble.py", "preview_finalizer_smoke.py"):
             result = subprocess.run(
                 [sys.executable, str(ROOT / "scripts" / "rendering" / script), "--help"],
                 capture_output=True, text=True,
@@ -52,6 +52,24 @@ class AV0001AuthoringContractTests(unittest.TestCase):
             "frame_rate": 24, "duration_seconds": 6, "shot_count": 1,
             "audio_required": False,
         })
+
+    def test_scene_spec_has_the_complete_rig_and_low_camera_contract(self):
+        spec = build_scene_spec("preview")
+        self.assertEqual(spec["rig"]["hierarchy"], [
+            "ROOT", "TORSO", "HEAD_YAW", "HEAD_PITCH",
+            "LAMP_SHOULDER", "LAMP_ELBOW", "LAMP_PITCH", "LAMP_HOUSING",
+        ])
+        self.assertEqual(spec["camera"]["height_m"], 0.36)
+        self.assertEqual(spec["camera"]["lens_mm"], 45)
+
+    def test_authoring_runs_an_independent_saved_scene_inspection(self):
+        source = (ROOT / "scripts/rendering/author_av0001.py").read_text(encoding="utf-8")
+        inspector = (ROOT / "scripts/rendering/inspect_av0001.py").read_text(encoding="utf-8")
+        self.assertIn("from scripts.rendering.inspect_av0001 import inspect_scene", source)
+        self.assertIn("bpy.ops.wm.open_mainfile", source)
+        self.assertIn("root and feet", inspector)
+        self.assertIn("lamp spotlight", inspector)
+        self.assertIn("world_to_camera_view", inspector)
 
     def test_robot_envelope_and_plant_dimensions_match_specification(self):
         spec = build_scene_spec("preview")
