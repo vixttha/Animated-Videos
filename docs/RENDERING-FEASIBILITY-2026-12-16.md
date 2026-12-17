@@ -29,33 +29,33 @@ The actual AV-0001 scene is now built by a dependency-free Python authoring entr
 
 The builder writes a native `.blend` and a machine-readable manifest, then reopens the exact saved scene for independent inspection. The inspector validates the nine pinned source documents, script/scene/manifest fingerprints, asset/object inventory, rig hierarchy, fixed transforms, head discovery/return, lamp aim and frames 73–96 light ramp, camera framing, materials, external texture absence and silence.
 
-## Actual CPU benchmark — run 49985443206
+## Actual CPU benchmark — run 49988445181
 
-Benchmark job 154076430874 passed on a standard public runner. Fresh-runner sample reproduction job 154077777231 passed.
+Benchmark job 154086010270 passed on a standard public runner. Fresh-runner sample reproduction job 154087388891 passed.
 
 | Profile | Resolution | Samples | Denoising | Frames sampled | Mean frame time | Estimated full 144-frame time |
 |---|---:|---:|---|---:|---:|---:|
-| Preview | 640×360 | 16 | Off | 6 | 3.3548 s | 483.091 s (8.05 min) |
-| Final benchmark | 1920×1080 | 16 | OpenImageDenoise on | 3 | 39.4224 s | 5,676.83 s (94.61 min) |
+| Preview | 640×360 | 16 | Off | 6 | 2.9386 s | 423.156 s (7.05 min) |
+| Final benchmark | 1920×1080 | 16 | OpenImageDenoise on | 3 | 41.8498 s | 6,026.371 s (100.44 min) |
 
 Eevee Next was attempted but unavailable in headless execution; Cycles CPU is the verified engine.
 
 ### 1080p storage feasibility
 
-Measured PNG sizes for frames 72, 84 and 96 were 1,139,443, 1,138,540 and 1,143,954 bytes. Using the maximum sample size for every expected frame gives:
+Measured PNG sizes for frames 72, 84 and 96 were 1,129,728, 1,129,584 and 1,135,145 bytes. Using the maximum sample size for every expected frame gives:
 
-- Estimated 144-frame frame set: 164,729,376 bytes (157.07 MiB).
+- Estimated 144-frame frame set: 163,460,880 bytes (155.89 MiB).
 - Project artifact budget: 460 MiB.
 - Storage estimate: **PASS**.
 - Adaptive plan: 3 workers × 48 frames.
-- Conservative estimated chunk size: 54,909,792 bytes per worker.
-- Estimated slowest worker duration: 1,892.203 seconds (31.54 minutes).
+- Conservative estimated chunk size: 54,486,960 bytes per worker.
+- Estimated slowest worker duration: 2,014.406 seconds (33.57 minutes).
 
 The earlier non-denoised sample exceeded the project storage budget. Final-profile denoising reduced the conservative frame-set estimate by approximately 70%. Denoising is included in scene manifests, worker receipts and settings fingerprints.
 
 ### Preview feasibility
 
-The six measured preview frames produced an estimated 483.091-second total for all 144 frames. The maximum sample PNG was 437,434 bytes; the conservative maximum-frame-size extrapolation is 62,990,496 bytes (about 60.07 MiB), within the project budget. The preview's full encrypted finalizer run is tracked separately from this benchmark.
+The six measured preview frames produced an estimated 423.156-second total for all 144 frames. The maximum sample PNG was 441,869 bytes; the conservative maximum-frame-size extrapolation is 63,629,136 bytes (about 60.68 MiB), within the project budget. The size-aware preview plan assigns one worker.
 
 ## Recovery and security
 
@@ -73,7 +73,7 @@ The six measured preview frames produced an estimated 483.091-second total for a
 - Software regression suite: passed on the current development candidate.
 - Synthetic distributed failure/recovery and clean-runner reproduction: passed.
 - Actual AV-0001 scene authoring and independent inspection: passed in the benchmark job.
-- Full 144-frame preview finalizer smoke: passed in run 49985443206. It recovered only injected corrupt frames 5, 72 and 144, fully decoded the six-second video and passed encrypted-output round-trip with zero plaintext creative uploads. The corrected candidate's preview.mp4.age naming is being rerun.
+- Full 144-frame preview finalizer smoke: passed on the previous candidate in run 49985443206. The corrected preview.mp4.age output is being verified in run 49988445181, job 154087388859.
 - Full 144-frame 1080p film: not rendered and not authorized on GitHub Actions.
 - AV-LAW-001: unresolved.
 - Public Actions artifacts are temporary; no permanent private creative archive is established.
