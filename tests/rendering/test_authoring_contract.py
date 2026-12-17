@@ -67,8 +67,8 @@ class AV0001AuthoringContractTests(unittest.TestCase):
         inspector = (ROOT / "scripts/rendering/inspect_av0001.py").read_text(encoding="utf-8")
         self.assertIn("from scripts.rendering.inspect_av0001 import inspect_scene", source)
         self.assertIn("bpy.ops.wm.open_mainfile", source)
-        self.assertIn("root and feet", inspector)
-        self.assertIn("lamp spotlight", inspector)
+        self.assertIn("both feet must be fixed", inspector)
+        self.assertIn("maintenance spotlight", inspector)
         self.assertIn("world_to_camera_view", inspector)
 
     def test_robot_envelope_and_plant_dimensions_match_specification(self):
