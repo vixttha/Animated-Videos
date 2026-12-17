@@ -9,6 +9,11 @@ name: V20 v0.0.0.2 — AV-0001 Adaptive Production
         type: choice
         options: [preview, final]
         default: preview
+      shared_storage_headroom_confirmed:
+        description: "Confirm that account-wide GitHub Actions artifact and private Packages storage leaves enough shared quota for this run."
+        required: true
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -34,7 +39,16 @@ jobs:
     env:
       ANIMO_OUTPUT_AGE_IDENTITY: ${{ secrets.ANIMO_OUTPUT_AGE_IDENTITY }}
       PROFILE: ${{ inputs.profile }}
+      SHARED_STORAGE_HEADROOM_CONFIRMED: ${{ inputs.shared_storage_headroom_confirmed }}
     steps:
+      - name: Require owner confirmation of account-wide shared storage headroom
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${SHARED_STORAGE_HEADROOM_CONFIRMED}" != "true" ]]; then
+            echo "::error::Owner must confirm account-wide Actions artifact and private Packages storage headroom before any production compute starts."
+            exit 78
+          fi
       - name: Checkout rendering software candidate
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:

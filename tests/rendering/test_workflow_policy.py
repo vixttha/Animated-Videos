@@ -53,6 +53,14 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertIn("frame_size_samples = {frame: max_frame_bytes for frame in range(1, 145)}", workflow)
         self.assertIn("max_chunk_bytes=240 * 1024 * 1024", workflow)
 
+    def test_production_dispatch_requires_owner_shared_storage_confirmation(self):
+        workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
+        self.assertIn("shared_storage_headroom_confirmed:", workflow)
+        self.assertIn("type: boolean", workflow)
+        self.assertIn("default: false", workflow)
+        self.assertIn('if [[ "${SHARED_STORAGE_HEADROOM_CONFIRMED}" != "true" ]]', workflow)
+        self.assertIn("Owner must confirm account-wide", workflow)
+
     def test_synthetic_integration_injects_one_bounded_worker_failure(self):
         workflow = (ROOT / ".github/workflows/v002-render-integration.yml").read_text(encoding="utf-8")
         self.assertIn("simulate_failure", workflow)
