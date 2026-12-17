@@ -23,7 +23,9 @@ GitHub's Additional Product Terms do not state a blanket ban on rendering. They 
 - Blender 5.2.5 supports background CPU rendering.
 - G1 already passed a 24-frame Cycles CPU render on a free public runner, with selective recovery and clean-runner reproduction.
 - AV-0001 is 144 frames, 24 FPS, six seconds; preview 640×360 and final target 1920×1080.
-- The final workload is substantially larger than G1. It must be benchmarked on actual AV-0001 representative frames; no runtime promise is made before that evidence.
+- AV-0001 has now been benchmarked on an actual standard public runner. Cycles CPU at 640×360 averaged 3.0383 seconds across six sample frames; the measured estimate for all 144 preview frames is 437.508 seconds (about 7.3 minutes). At 1920×1080, Cycles CPU at 16 samples averaged 24.9302 seconds across three representative frames; the extrapolated full-film estimate is 3,589.944 seconds (about 59.8 minutes). The final-resolution estimate is sample-based, not a measured full render or runtime guarantee.
+- The measured final-resolution plan estimates two balanced workers at about 1,793.6 seconds (29.9 minutes) each. The adaptive planner now accounts for both frame time and estimated artifact bytes, with a 240 MiB per-worker archive ceiling.
+- Eevee Next was attempted but was unavailable in the headless runner (headless_runner_engine_error); Cycles CPU is the verified engine for this workload.
 - Adaptive distribution uses measured per-frame times and a deterministic planner. It uses one runner when sufficient and a bounded matrix (maximum 8) when the measured workload justifies it.
 - FFmpeg 9.1 remains pinned to the existing signed LGPL-only/no-external-library build. PNGs are converted losslessly to PPM P6 for the existing PPM decoder; native MPEG-4 Part 2 is used. No H.264/GPL codec library is introduced.
 
@@ -34,11 +36,17 @@ Public artifacts cannot be treated as private. Creative source and outputs are e
 ## Remaining constraints
 
 - No GPU acceleration.
-- The 1080p full-film time depends on the measured scene, engine, samples and frame costs.
+- The 1080p full-film estimate is extrapolated from only three representative frames; the complete 144-frame final render remains unverified.
 - GitHub may restrict excessive public-runner use.
 - Encrypted Actions artifacts are temporary and are not a permanent creative archive.
 - The final artistic acceptance still requires review of actual preview playback; automated technical checks do not replace visual judgment.
 - AV-LAW-001 remains unresolved.
+
+## Actual benchmark evidence
+
+The sanitized AV-0001 benchmark and fresh-runner reproduction are recorded in AV-0001-CPU-BENCHMARK-2026-12-17.md. The benchmark job and clean-runner comparison passed on run 49960181343; the overall workflow was marked failed because a later preview-finalizer job encountered an HTTP 403 while downloading Blender. That download issue is being addressed with an official Blender mirror fallback and a pinned SHA-256 check.
+
+The clean-runner comparison passed all nine sample-frame perceptual comparisons with Hamming distance zero. The PNG file SHA-256 hashes were not byte-identical across runner hosts, so this is a perceptual reproduction result, not a claim of byte-for-byte deterministic output.
 
 ## Decision
 

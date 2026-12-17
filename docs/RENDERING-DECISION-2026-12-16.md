@@ -69,9 +69,9 @@ The renderer measures actual frame costs, then chooses the smallest worker count
 
 ## 5. Rendering engine and benchmark
 
-Benchmark Eevee Next and Cycles CPU where the headless runner supports them. Cycles CPU is the reliable fallback because G1 already demonstrated it on the standard public runner. The final engine, samples, denoising and color settings are selected only from measured results; the benchmark does not hard-code a final quality claim.
+Benchmark Eevee Next and Cycles CPU where the headless runner supports them. The AV-0001 benchmark confirmed Cycles CPU at 16 samples on the standard public runner; Eevee Next was unavailable in headless execution. The current verified profile uses Cycles CPU, 16 samples, denoising disabled and Standard color management. These are technical settings, not an artistic quality acceptance.
 
-Benchmark evidence contains runner facts, exact Blender version/archive SHA, engine availability, sample settings, frame timings, peak memory, resolution, frame hashes and measured full-film estimates. It does not upload the scene, frame images or contact sheets.
+Benchmark evidence contains runner facts, exact Blender version/archive SHA, engine availability, sample settings, frame timings, total runner memory, sample frame sizes and hashes, and sample-based full-film estimates. It does not claim process peak memory and does not upload the scene, frame images or contact sheets. Actual results and the clean-runner comparison are preserved in AV-0001-CPU-BENCHMARK-2026-12-17.md.
 
 ## 6. Secure output handling
 
@@ -105,7 +105,7 @@ FFmpeg receives temporary lossless PPM P6 intermediates generated from validated
 
 ## 9. Current disposition
 
-V20 v0.0.0.2 is the authorized implementation milestone. The software tests and real public-runner benchmark must pass before the production workflow is considered usable. The production workflow remains manual-dispatch-only and fail-closed until the owner encryption identity is configured. No film, preview or final render is claimed until actual files and full validation evidence exist.
+V20 v0.0.0.2 is the authorized implementation milestone. Software regression, distributed synthetic failure recovery, the real AV-0001 CPU benchmark and fresh-runner perceptual reproduction have passed. The full 144-frame AV-0001 preview finalizer smoke is still pending successful execution; the complete 144-frame 1080p final render is not yet verified. The production workflow remains manual-dispatch-only and fail-closed until the owner encryption identity is configured. No completed AV-0001 film is claimed until actual files and full validation evidence exist.
 
 ## 10. Official references
 
