@@ -67,5 +67,7 @@ jobs:
         run: |
           set -euo pipefail
           go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 .github/workflows/v002-*.yml
+      - name: Validate Blender installer shell syntax
+        run: bash -n scripts/rendering/install_blender.sh
       - name: Compile rendering and production Python
         run: python -m compileall -q scripts/rendering tests/rendering scripts/production tests/production

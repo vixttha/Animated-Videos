@@ -35,6 +35,19 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertIn("reproduce_benchmark.py", workflow)
         self.assertIn("verify_sources.py", workflow)
 
+    def test_blender_installer_uses_two_official_hosts_and_a_pinned_digest(self):
+        installer = (ROOT / "scripts/rendering/install_blender.sh").read_text(encoding="utf-8")
+        self.assertIn("https://mirror.blender.org/release/Blender5.2/", installer)
+        self.assertIn("https://download.blender.org/release/Blender5.2/", installer)
+        self.assertIn("6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204", installer)
+        self.assertIn("Blender 5.2.5 LTS", installer)
+
+    def test_all_render_workflows_use_the_verified_blender_installer(self):
+        for name in ("v002-render-benchmark.yml", "v002-adaptive-render.yml"):
+            workflow = (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
+            self.assertEqual(workflow.count("scripts/rendering/install_blender.sh"), 3)
+            self.assertNotIn("curl --retry 5", workflow)
+
     def test_synthetic_integration_injects_one_bounded_worker_failure(self):
         workflow = (ROOT / ".github/workflows/v002-render-integration.yml").read_text(encoding="utf-8")
         self.assertIn("simulate_failure", workflow)
