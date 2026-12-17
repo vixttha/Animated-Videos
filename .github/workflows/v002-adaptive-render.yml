@@ -136,6 +136,8 @@ jobs:
       - name: Encrypt scene and manifest; verify upload contains no plaintext
         env:
           RECIPIENT: ${{ steps.secure.outputs.recipient }}
+          PROFILE: ${{ inputs.profile }}
+          ENGINE: ${{ steps.plan.outputs.engine }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/scene-upload"
@@ -174,6 +176,11 @@ jobs:
           if-no-files-found: error
           retention-days: 1
           compression-level: 0
+      - name: Remove temporary plaintext scene and identity
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/age-identity.txt"
+          rm -rf "$RUNNER_TEMP/scene" "$RUNNER_TEMP/benchmark"
 
   render:
     name: Render assigned frame chunk
@@ -277,6 +284,10 @@ jobs:
               "frame_sha256": {str(item["frame"]): item["sha256"] for item in timing["frames"]},
               "frame_count": len(timing["frames"]),
               "engine": os.environ["ENGINE"],
+              "profile": os.environ["PROFILE"],
+              "job_fingerprint": __import__("scripts.rendering.render_job_contract", fromlist=["load_job", "validate_job"]).validate_job(__import__("scripts.rendering.render_job_contract", fromlist=["load_job"]).load_job())["job_fingerprint"],
+              "scene_fingerprint_sha256": __import__("scripts.rendering.render_fingerprints", fromlist=["build_scene_fingerprint"]).build_scene_fingerprint(json.loads((root / "scene-manifest.json").read_text())),
+              "settings_fingerprint_sha256": __import__("scripts.rendering.render_fingerprints", fromlist=["build_settings_fingerprint"]).build_settings_fingerprint(os.environ["PROFILE"], os.environ["ENGINE"], 16, json.loads((root / "scene-manifest.json").read_text())["blender_version"]),
               "mean_frame_seconds": timing["mean_frame_seconds"],
               "max_frame_seconds": timing["max_frame_seconds"],
           }
@@ -296,6 +307,11 @@ jobs:
           if-no-files-found: error
           retention-days: 1
           compression-level: 0
+      - name: Remove temporary plaintext and identity
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/age-identity.txt" "$RUNNER_TEMP/scene.blend" "$RUNNER_TEMP/scene-manifest.json" "$RUNNER_TEMP/chunk.tar.gz"
+          rm -rf "$RUNNER_TEMP/frames"
 
   assemble:
     name: Verify, recover, encode and encrypt final output
