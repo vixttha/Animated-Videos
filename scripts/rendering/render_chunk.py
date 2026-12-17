@@ -60,10 +60,15 @@ def render_frames(
     bpy.ops.wm.open_mainfile(filepath=str(scene_path), load_ui=False, use_scripts=False)
     scene = bpy.context.scene
     scene.render.engine = engine
+    if scene.camera is None:
+        raise ValueError("scene must contain an active camera")
     if engine == "CYCLES":
         scene.cycles.device = "CPU"
         scene.cycles.samples = samples
+        scene.cycles.seed = 123
         scene.cycles.use_denoising = False
+        scene.cycles.use_adaptive_sampling = False
+    scene.render.threads_mode = "AUTO"
     scene.render.resolution_x, scene.render.resolution_y = expected_size
     scene.render.resolution_percentage = 100
     scene.render.fps = 24
@@ -72,6 +77,9 @@ def render_frames(
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
     scene.render.image_settings.color_depth = "8"
+    scene.render.image_settings.compression = 100
+    scene.render.film_transparent = False
+    scene.view_settings.view_transform = "Standard"
     receipts = []
     for frame in frames:
         output = output_dir / f"frame_{frame:04d}.png"

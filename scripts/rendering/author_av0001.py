@@ -68,8 +68,9 @@ def build_scene_spec(profile: str) -> dict[str, Any]:
         },
         "render_defaults": {
             "engine": "CYCLES", "device": "CPU", "samples": 16,
-            "denoising": False, "transparent": False, "color_management": "Standard",
-            "png_compression": 100,
+            "denoising": False, "adaptive_sampling": False, "cycles_seed": 123,
+            "transparent": False, "color_management": "Standard",
+            "png_compression": 100, "threads_mode": "AUTO",
         },
         "source_documents": [{"path": path, "blob_sha": sha} for path, sha in SOURCE_DOCUMENTS.items()],
         "rights": {"original_assets_only": True, "audio_required": False, "av_law_001": "unresolved"},
@@ -374,7 +375,8 @@ def build_scene(profile: str, output: Path, manifest_path: Path, engine: str = "
         scene.cycles.samples = samples
         scene.cycles.seed = 41
         scene.cycles.use_denoising = False
-        scene.cycles.use_adaptive_sampling = False
+        scene.cycles.use_adaptive_sampling = spec["render_defaults"]["adaptive_sampling"]
+    scene.render.threads_mode = spec["render_defaults"]["threads_mode"]
     scene.render.resolution_x, scene.render.resolution_y = spec["profile"]["resolution"]
     scene.render.resolution_percentage = 100
     scene.render.fps = 24
