@@ -62,6 +62,20 @@ class RenderJobContractTests(unittest.TestCase):
         with self.assertRaisesRegex(contract.ContractError, "fail closed"):
             contract.validate_job(changed)
 
+    def test_execution_is_preview_acceptance_only(self):
+        result = contract.validate_job(self.job)
+        execution = result["execution"] if "execution" in result else self.job["execution"]
+        self.assertTrue(execution["preview_acceptance_dispatch"])
+        self.assertFalse(execution["production_dispatch"])
+        self.assertTrue(execution["final_profile_benchmark_samples_only"])
+        self.assertFalse(execution["full_1080p_film_production_on_github_actions"])
+
+    def test_rejects_full_production_dispatch(self):
+        changed = copy.deepcopy(self.job)
+        changed["execution"]["production_dispatch"] = True
+        with self.assertRaisesRegex(contract.ContractError, "not authorized"):
+            contract.validate_job(changed)
+
     def test_rejects_nonzero_cost(self):
         changed = copy.deepcopy(self.job)
         changed["runner_policy"]["cost_usd"] = 0.01

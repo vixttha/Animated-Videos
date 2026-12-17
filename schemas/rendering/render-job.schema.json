@@ -360,9 +360,13 @@
       "additionalProperties": false,
       "required": [
         "mode",
+        "preview_acceptance_dispatch",
         "production_dispatch",
         "automatic_push_render",
+        "dispatch_requires_owner_authorization",
         "dispatch_requires_owner_identity",
+        "final_profile_benchmark_samples_only",
+        "full_1080p_film_production_on_github_actions",
         "main_merge_allowed",
         "public_release_allowed"
       ],
@@ -370,14 +374,26 @@
         "mode": {
           "const": "workflow_dispatch_only"
         },
-        "production_dispatch": {
+        "preview_acceptance_dispatch": {
           "const": true
+        },
+        "production_dispatch": {
+          "const": false
         },
         "automatic_push_render": {
           "const": false
         },
+        "dispatch_requires_owner_authorization": {
+          "const": true
+        },
         "dispatch_requires_owner_identity": {
           "const": true
+        },
+        "final_profile_benchmark_samples_only": {
+          "const": true
+        },
+        "full_1080p_film_production_on_github_actions": {
+          "const": false
         },
         "main_merge_allowed": {
           "const": false

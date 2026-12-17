@@ -166,10 +166,21 @@ def validate_job(job: dict[str, Any]) -> dict[str, Any]:
     _require(rights["audio_required"] is False, "audio is not required")
 
     execution = job["execution"]
-    _keys(execution, {"mode", "production_dispatch", "automatic_push_render", "dispatch_requires_owner_identity", "main_merge_allowed", "public_release_allowed"}, "execution")
-    _require(execution["mode"] == "workflow_dispatch_only", "creative production must be explicitly dispatched")
-    _require(execution["production_dispatch"] is True and execution["automatic_push_render"] is False, "production must not start on arbitrary pushes")
-    _require(execution["dispatch_requires_owner_identity"] is True, "production dispatch must require owner encryption identity")
+    _keys(execution, {
+        "mode", "preview_acceptance_dispatch", "production_dispatch",
+        "automatic_push_render", "dispatch_requires_owner_authorization",
+        "dispatch_requires_owner_identity", "final_profile_benchmark_samples_only",
+        "full_1080p_film_production_on_github_actions", "main_merge_allowed",
+        "public_release_allowed",
+    }, "execution")
+    _require(execution["mode"] == "workflow_dispatch_only", "preview acceptance must be explicitly dispatched")
+    _require(execution["preview_acceptance_dispatch"] is True, "only the owner-authorized preview acceptance workflow may dispatch")
+    _require(execution["production_dispatch"] is False, "full film production dispatch is not authorized")
+    _require(execution["automatic_push_render"] is False, "rendering must not start on arbitrary pushes")
+    _require(execution["dispatch_requires_owner_authorization"] is True, "preview dispatch must require explicit owner authorization")
+    _require(execution["dispatch_requires_owner_identity"] is True, "encrypted preview dispatch must require the owner identity")
+    _require(execution["final_profile_benchmark_samples_only"] is True, "the final profile may be used only for bounded software benchmark samples")
+    _require(execution["full_1080p_film_production_on_github_actions"] is False, "full 1080p film production is blocked on GitHub-hosted Actions")
     _require(execution["main_merge_allowed"] is False and execution["public_release_allowed"] is False, "merge/release are outside scope")
 
     return {

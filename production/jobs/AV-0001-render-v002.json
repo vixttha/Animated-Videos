@@ -139,9 +139,13 @@
   },
   "execution": {
     "mode": "workflow_dispatch_only",
-    "production_dispatch": true,
+    "preview_acceptance_dispatch": true,
+    "production_dispatch": false,
     "automatic_push_render": false,
+    "dispatch_requires_owner_authorization": true,
     "dispatch_requires_owner_identity": true,
+    "final_profile_benchmark_samples_only": true,
+    "full_1080p_film_production_on_github_actions": false,
     "main_merge_allowed": false,
     "public_release_allowed": false
   }
