@@ -20,6 +20,9 @@ concurrency:
 jobs:
   prepare:
     name: Verify sources, benchmark, author and plan
+    permissions:
+      contents: read
+      actions: read
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     outputs:
@@ -116,9 +119,9 @@ jobs:
           else:
               frame_sizes = next(item for item in report["preview_engine_results"] if item["engine"] == engine)["frame_sizes_bytes"]
           max_frame_bytes = max(int(size) for size in frame_sizes.values())
-          estimated_artifact_bytes = int(max_frame_bytes * 144 * 1.25)
-          if estimated_artifact_bytes > 350 * 1024 * 1024:
-              raise SystemExit(f"Estimated PNG frame archive exceeds the 350 MiB project artifact budget: {estimated_artifact_bytes}")
+          estimated_artifact_bytes = int(max_frame_bytes * 144)
+          if estimated_artifact_bytes > 460 * 1024 * 1024:
+              raise SystemExit(f"Estimated PNG frame archive exceeds the 460 MiB project frame budget: {estimated_artifact_bytes}")
           timing = {int(frame): float(seconds) for frame, seconds in timing.items()}
           plan = build_plan(list(range(1, 145)), timing, max_runners=8, github_concurrency_limit=20, target_job_seconds=2400, job_timeout_seconds=19800)
           matrix = {"include": [
@@ -130,8 +133,25 @@ jobs:
               stream.write("engine=" + engine + "\n")
               stream.write("samples=16\n")
               stream.write("worker_count=" + str(plan["worker_count"]) + "\n")
+              stream.write("estimated_artifact_bytes=" + str(estimated_artifact_bytes) + "\n")
           print(json.dumps({"engine": engine, "worker_count": plan["worker_count"], "max_parallel": plan["max_parallel"], "estimated_seconds": plan["estimated_total_seconds"]}, sort_keys=True))
           PY
+      - name: Check free public Actions artifact storage headroom
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESTIMATED_FRAME_BYTES: ${{ steps.plan.outputs.estimated_artifact_bytes }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          existing_bytes="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/artifacts?per_page=100" --jq '.artifacts[].size_in_bytes' | awk '{ total += $1 } END { printf "%.0f", total }')"
+          reserve_bytes=$((30 * 1024 * 1024))
+          required_bytes=$((ESTIMATED_FRAME_BYTES + reserve_bytes))
+          quota_bytes=$((500 * 1024 * 1024))
+          if (( existing_bytes + required_bytes > quota_bytes )); then
+            echo "::error::Actions artifact storage preflight failed: existing=${existing_bytes}, required=${required_bytes}, quota=${quota_bytes}. No render workers will start."
+            exit 1
+          fi
+          echo "Artifact storage preflight passed: existing=${existing_bytes}, estimated_frames=${ESTIMATED_FRAME_BYTES}, reserve=${reserve_bytes}, quota=${quota_bytes}."
       - name: Author the exact AV-0001 scene
         env:
           ENGINE: ${{ steps.plan.outputs.engine }}
@@ -171,9 +191,9 @@ jobs:
           else:
               estimate = selected["estimated_full_preview_seconds"]
               selected_sizes = selected["frame_sizes_bytes"]
-          estimated_bytes = int(max(int(value) for value in selected_sizes.values()) * 144 * 1.25)
-          if estimate <= 0 or estimated_bytes > 350 * 1024 * 1024:
-              raise SystemExit("Render plan exceeds the benchmark or 350 MiB artifact budget")
+          estimated_bytes = int(max(int(value) for value in selected_sizes.values()) * 144)
+          if estimate <= 0 or estimated_bytes > 460 * 1024 * 1024:
+              raise SystemExit("Render plan exceeds the benchmark or 460 MiB project frame budget")
           pathlib.Path(sys.argv[2]).write_text(json.dumps({
               "schema_version": "1.0.0",
               "profile": profile,
@@ -301,8 +321,8 @@ jobs:
           worker = os.environ["WORKER_ID"]
           encrypted = upload / f"chunk-{worker}.tar.age"
           archive_info = archive_frames(paths, archive)
-          if archive_info["archive_size_bytes"] > 180 * 1024 * 1024:
-              raise SystemExit("Encrypted chunk exceeds the 180 MiB per-worker artifact budget")
+          if archive_info["archive_size_bytes"] > 155 * 1024 * 1024:
+              raise SystemExit("Encrypted chunk exceeds the 155 MiB per-worker artifact budget")
           encrypt_file(archive, encrypted, os.environ["RECIPIENT"])
           timing = json.loads((root / "chunk-timing.json").read_text())
           receipt = {
@@ -343,6 +363,9 @@ jobs:
 
   assemble:
     name: Verify, recover, encode and encrypt final output
+    permissions:
+      contents: read
+      actions: write
     needs: [prepare, render]
     if: ${{ always() && needs.prepare.result == 'success' }}
     runs-on: ubuntu-24.04
@@ -417,6 +440,20 @@ jobs:
             --profile "$PROFILE" --engine "$ENGINE" --samples "$SAMPLES" \
             --blender "$BLENDER_BIN" --ffmpeg "$FFMPEG_BIN" --ffprobe "$FFPROBE_BIN" \
             --max-recovery-frames 144 --max-recovery-seconds 18000
+      - name: Delete encrypted scene and frame artifacts after verified finalization
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.name == "av0001-scene-encrypted" or (.name | startswith("av0001-chunk-"))) | .id' |
+          while IFS= read -r artifact_id; do
+            [[ -n "$artifact_id" ]] || continue
+            gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}"
+            echo "Deleted intermediate artifact ${artifact_id}"
+          done
       - name: Upload encrypted final video and sanitized report only
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

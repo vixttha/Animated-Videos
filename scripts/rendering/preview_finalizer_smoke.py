@@ -45,8 +45,8 @@ def run_preview_finalizer_smoke(
         raise ValueError("Cycles CPU preview benchmark is unavailable")
     estimate = float(cycles["estimated_full_preview_seconds"])
     frame_sizes = cycles["frame_sizes_bytes"]
-    estimated_artifact_bytes = int(max(int(value) for value in frame_sizes.values()) * 144 * 1.25)
-    if estimate <= 0 or estimated_artifact_bytes > 350 * 1024 * 1024:
+    estimated_artifact_bytes = int(max(int(value) for value in frame_sizes.values()) * 144)
+    if estimate <= 0 or estimated_artifact_bytes > 460 * 1024 * 1024:
         raise ValueError("preview benchmark exceeds the bounded free artifact budget")
 
     output_root = Path(output_root).resolve()
