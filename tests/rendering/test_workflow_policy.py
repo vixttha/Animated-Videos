@@ -48,6 +48,11 @@ class WorkflowPolicyTests(unittest.TestCase):
             self.assertEqual(workflow.count("scripts/rendering/install_blender.sh"), 3)
             self.assertNotIn("download.blender.org/release/Blender5.2/", workflow)
 
+    def test_adaptive_worker_byte_plan_uses_conservative_max_sample_size(self):
+        workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
+        self.assertIn("frame_size_samples = {frame: max_frame_bytes for frame in range(1, 145)}", workflow)
+        self.assertIn("max_chunk_bytes=240 * 1024 * 1024", workflow)
+
     def test_synthetic_integration_injects_one_bounded_worker_failure(self):
         workflow = (ROOT / ".github/workflows/v002-render-integration.yml").read_text(encoding="utf-8")
         self.assertIn("simulate_failure", workflow)
