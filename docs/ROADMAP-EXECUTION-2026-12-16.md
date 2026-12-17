@@ -38,7 +38,7 @@ The concept and high-level style are owner-approved. Detailed implementation cho
 
 ## Phase 5 — Resolve rendering
 
-V20 v0.0.0.2 is implemented on the existing development branch from the exact Production-Pipeline baseline. The scene author and independent inspector pass on the benchmark runner. Cycles CPU is verified; Eevee Next is unavailable in the headless runner. The denoised 1080p benchmark uses 16 samples, three representative frames and a conservative 157.07 MiB estimate for all 144 frames. The adaptive plan selects three workers, each with 48 frames.
+V20 v0.0.0.2 is implemented on the existing development branch from the exact Production-Pipeline baseline. The scene author and independent inspector pass on the benchmark runner. Cycles CPU is verified; Eevee Next is unavailable in the headless runner. The denoised 1080p benchmark uses 16 samples, three representative frames and a conservative 155.89 MiB estimate for all 144 frames. The adaptive plan selects three workers, each with 48 frames.
 
 The full preview acceptance workflow exercises all 144 frames, deliberate corruption, selective recovery, encrypted artifacts, FFmpeg assembly, full decode and fresh-runner reproduction. It passed on run 49985443206; the corrected preview.mp4.age output name must pass on the current candidate. The preview workflow is manual, owner-authorized and fail-closed.
 
