@@ -3,6 +3,7 @@ import sys
 
 import argparse
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -34,6 +35,7 @@ def _read_json(path: Path) -> dict:
 
 def _load_worker_receipts(chunks_dir: Path) -> dict[str, dict]:
     receipts = {}
+    assigned_frames: set[int] = set()
     for path in sorted(Path(chunks_dir).glob("receipt-*.json")):
         if path.is_symlink() or not path.is_file():
             raise ValueError("worker receipt must be a regular file")
@@ -51,8 +53,16 @@ def _load_worker_receipts(chunks_dir: Path) -> dict[str, dict]:
             raise ValueError("worker receipt frame hash inventory is incomplete")
         if any(not isinstance(digest, str) or len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest) for digest in hashes.values()):
             raise ValueError("worker receipt contains an invalid frame hash")
-        if value.get("frame_count") != len(frames):
+        if type(value.get("frame_count")) is not int or value["frame_count"] != len(frames):
             raise ValueError("worker receipt frame count mismatch")
+        overlap = assigned_frames.intersection(frames)
+        if overlap:
+            raise ValueError(f"worker receipts contain overlapping frame assignments: {sorted(overlap)}")
+        for timing_key in ("mean_frame_seconds", "max_frame_seconds"):
+            timing_value = value.get(timing_key)
+            if not isinstance(timing_value, (int, float)) or not math.isfinite(timing_value) or timing_value <= 0:
+                raise ValueError(f"worker receipt {timing_key} must be finite positive seconds")
+        assigned_frames.update(frames)
         receipts[worker_id] = value
     return receipts
 
@@ -60,10 +70,12 @@ def _load_worker_receipts(chunks_dir: Path) -> dict[str, dict]:
 def estimate_recovery_seconds(frame_count: int, benchmark_total_seconds: float, worker_max_frame_seconds: list[float], safety_factor: float = 1.5) -> float:
     if type(frame_count) is not int or frame_count < 0 or frame_count > 144:
         raise ValueError("recovery frame count is outside the authorized range")
-    if not isinstance(benchmark_total_seconds, (int, float)) or benchmark_total_seconds <= 0:
-        raise ValueError("a positive benchmark estimate is required for bounded recovery")
-    if not isinstance(safety_factor, (int, float)) or safety_factor < 1.0 or safety_factor > 3.0:
+    if not isinstance(benchmark_total_seconds, (int, float)) or not math.isfinite(benchmark_total_seconds) or benchmark_total_seconds <= 0:
+        raise ValueError("a finite positive benchmark estimate is required for bounded recovery")
+    if not isinstance(safety_factor, (int, float)) or not math.isfinite(safety_factor) or safety_factor < 1.0 or safety_factor > 3.0:
         raise ValueError("recovery safety factor must be between 1.0 and 3.0")
+    if any(not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0 for value in worker_max_frame_seconds):
+        raise ValueError("worker frame timings must be finite positive seconds")
     measured_max = max(worker_max_frame_seconds, default=0.0)
     estimated_per_frame = max(float(benchmark_total_seconds) / 144.0, float(measured_max))
     return round(frame_count * estimated_per_frame * safety_factor, 3)

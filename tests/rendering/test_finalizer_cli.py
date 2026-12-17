@@ -49,6 +49,28 @@ class FinalizerCliContractTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "identity"):
                 finalize._load_worker_receipts(root)
 
+    def test_worker_receipts_reject_overlapping_frame_assignments(self):
+        import json
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for worker in ("worker-01", "worker-02"):
+                (root / f"receipt-{worker}.json").write_text(json.dumps({
+                    "worker_id": worker,
+                    "frames": [1],
+                    "frame_sha256": {"1": "a" * 64},
+                    "frame_count": 1,
+                    "mean_frame_seconds": 1.0,
+                    "max_frame_seconds": 1.0,
+                }))
+            with self.assertRaisesRegex(ValueError, "overlapping frame assignments"):
+                finalize._load_worker_receipts(root)
+
+    def test_recovery_estimate_rejects_non_finite_timings(self):
+        with self.assertRaisesRegex(ValueError, "finite positive"):
+            finalize.estimate_recovery_seconds(1, float("nan"), [])
+        with self.assertRaisesRegex(ValueError, "finite positive"):
+            finalize.estimate_recovery_seconds(1, 100.0, [float("nan")])
+
     def test_finalizer_requires_a_real_benchmark_and_matching_samples(self):
         source = (ROOT / "scripts/rendering/finalize.py").read_text(encoding="utf-8")
         self.assertIn('render_plan.get("benchmark_status") != "benchmark_completed"', source)
