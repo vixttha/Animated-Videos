@@ -1,22 +1,30 @@
 {
-  "record_version": "1.0.0",
+  "record_version": "1.1.0",
   "studio": "Animated Videos",
-  "roadmap_revision": "1.0.0",
-  "last_reconciled": "2026-12-16",
-  "pin_semantics": "Cross-branch commit pins are immutable snapshots captured at last_reconciled; query live GitHub branch refs for current heads.",
+  "roadmap_revision": "1.1.0",
+  "last_reconciled": "2026-12-17",
+  "pin_semantics": "Cross-branch commit pins are immutable snapshots captured at last_reconciled; current verified heads and the closure scope are recorded in records/PHASE-2-CLOSURE.md. Query live GitHub refs for later current heads.",
   "branches": {
     "main": {
       "role": "Curated public studio homepage",
-      "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade"
+      "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade",
+      "last_reconciled_head": "9335fdf77d64a466bb684d3ecc84234562f41ade"
     },
     "Production-Pipeline": {
       "role": "Technical production engine and G1 evidence",
       "accepted_candidate": "58a095633ae99b013c0e81da4207cf5c0a35278c",
       "acceptance_documentation_head_at_registration": "887660fb4f31823434a510f187f44db4b3819d15",
-      "last_reconciled_head": "45d490f954f80f19f7754913acecb2aa6077a937"
+      "last_reconciled_head": "631e2fb598fdab289948871a27a2e00594ac9256",
+      "latest_integrated_adapter": {
+        "version": "v0.0.0.1",
+        "candidate": "92decf4d3b9030befe711212b1eec2ef3139f862",
+        "merge_commit": "631e2fb598fdab289948871a27a2e00594ac9256",
+        "status": "integrated",
+        "execution_gate": "fail_closed_no_creative_render_or_dispatch"
+      }
     },
     "Production-HQ": {
-      "role": "Film catalog, creative specifications, production plans and history",
+      "role": "Film catalog, approved specification indexes, production plans, approvals and history",
       "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade",
       "initial_commit": "0469a99060f10aa64188b6cd677d04f06e04b2dd"
     },
@@ -28,7 +36,7 @@
       "last_reconciled_head": "32d77598ba2a392b9294b55000104fee2a3aad27"
     },
     "film/AV-0001-the-seedkeeper": {
-      "role": "Independent first-film workspace",
+      "role": "Independent AV-0001 production workspace and detailed source specifications",
       "baseline": "9335fdf77d64a466bb684d3ecc84234562f41ade",
       "initial_commit": "1dd87982222cd088be12aeb55af7058ae7e2b527",
       "last_reconciled_head": "5589a6a6e19e3818b6782d1f1538c43ff6eacaa7"
@@ -44,6 +52,9 @@
       "film_id": "AV-0001",
       "title": "The Seedkeeper",
       "branch": "film/AV-0001-the-seedkeeper",
+      "workspace_snapshot": "5589a6a6e19e3818b6782d1f1538c43ff6eacaa7",
+      "hq_specification_index": "films/AV-0001/SPECIFICATION-INDEX.md",
+      "history_record": "history/AV-0001.md",
       "status": "preproduction_specification_complete",
       "asset_status": "not_built",
       "render_status": "blocked_no_compliant_route",

@@ -9,10 +9,13 @@ The film register assigns permanent identities and records the actual state of e
 ## AV-0001 — The Seedkeeper
 
 - **Workspace:** [film/AV-0001-the-seedkeeper](https://github.com/vixttha/Animated-Videos/tree/film/AV-0001-the-seedkeeper)
-- **Workspace commit at registration:** `1dd87982222cd088be12aeb55af7058ae7e2b527`.
+- **Initial specification-completion commit:** `1dd87982222cd088be12aeb55af7058ae7e2b527`.
+- **Latest verified workspace snapshot:** `5589a6a6e19e3818b6782d1f1538c43ff6eacaa7` (the exact snapshot indexed by Production-HQ on 2026-12-17).
+- **HQ specification index:** [films/AV-0001/SPECIFICATION-INDEX.md](../films/AV-0001/SPECIFICATION-INDEX.md).
+- **Production history:** [history/AV-0001.md](../history/AV-0001.md).
 - **Concept:** A mechanical greenhouse caretaker notices a struggling seedling and illuminates it with its maintenance lamp.
 - **Approved high-level style:** Detailed stylized 3D, deliberate proportions, expressive design and atmospheric lighting.
-- **Specification:** Creative, asset, storyboard, animation, scene/camera, production/acceptance and rights records are present in the film workspace.
+- **Specification:** Creative, asset, storyboard, animation, scene/camera, production/acceptance and rights records are present in the pinned film-workspace snapshot.
 - **Assets:** No production model, rig, plant, pot, environment, materials or scene has been built or accepted.
 - **Animatic:** Not created.
 - **Rendering:** Blocked; no compliant general creative rendering route is available under current infrastructure constraints.
