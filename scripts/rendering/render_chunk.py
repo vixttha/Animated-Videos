@@ -1,0 +1,114 @@
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+from scripts.rendering.frame_inventory import inspect_frame
+
+
+def parse_frames(value: str) -> list[int]:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("frame list must not be empty")
+    tokens = value.split(",")
+    if any(not token.strip() for token in tokens):
+        raise ValueError("frame list contains an empty token")
+    try:
+        frames = [int(token.strip()) for token in tokens]
+    except ValueError as exc:
+        raise ValueError("frame list must contain integers") from exc
+    if len(frames) != len(set(frames)):
+        raise ValueError("frame list must not contain duplicates")
+    if any(frame < 1 or frame > 144 for frame in frames):
+        raise ValueError("frame numbers must be between 1 and 144")
+    return sorted(frames)
+
+
+def render_frames(
+    scene_path: Path,
+    output_dir: Path,
+    frames: list[int],
+    profile: str,
+    *,
+    engine: str = "CYCLES",
+    samples: int = 16,
+    timing_report: Path | None = None,
+    replace_existing: bool = False,
+) -> dict:
+    import bpy
+
+    if profile not in {"preview", "final"}:
+        raise ValueError("profile must be preview or final")
+    if engine not in {"CYCLES", "BLENDER_EEVEE_NEXT"}:
+        raise ValueError("unsupported render engine")
+    expected_size = (640, 360) if profile == "preview" else (1920, 1080)
+    scene_path = Path(scene_path).resolve()
+    output_dir = Path(output_dir).resolve()
+    if scene_path.is_symlink() or not scene_path.is_file():
+        raise ValueError("scene file must be a regular non-symlink file")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    bpy.ops.wm.open_mainfile(filepath=str(scene_path), load_ui=False, use_scripts=False)
+    scene = bpy.context.scene
+    scene.render.engine = engine
+    if engine == "CYCLES":
+        scene.cycles.device = "CPU"
+        scene.cycles.samples = samples
+        scene.cycles.use_denoising = False
+    scene.render.resolution_x, scene.render.resolution_y = expected_size
+    scene.render.resolution_percentage = 100
+    scene.render.fps = 24
+    scene.frame_start = 1
+    scene.frame_end = 144
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGB"
+    scene.render.image_settings.color_depth = "8"
+    receipts = []
+    for frame in frames:
+        output = output_dir / f"frame_{frame:04d}.png"
+        if output.exists() and not replace_existing:
+            raise ValueError(f"refusing to overwrite existing frame {frame}")
+        scene.frame_set(frame)
+        scene.render.filepath = str(output.with_suffix(""))
+        started = time.monotonic()
+        bpy.ops.render.render(write_still=True)
+        elapsed = time.monotonic() - started
+        receipt = inspect_frame(output, frame, expected_size)
+        receipt["seconds"] = round(elapsed, 4)
+        receipts.append(receipt)
+    report = {
+        "status": "rendered",
+        "film_id": "AV-0001",
+        "profile": profile,
+        "engine": engine,
+        "samples": samples if engine == "CYCLES" else None,
+        "frames": receipts,
+        "frame_count": len(receipts),
+        "max_frame_seconds": max(item["seconds"] for item in receipts),
+        "mean_frame_seconds": round(sum(item["seconds"] for item in receipts) / len(receipts), 4),
+    }
+    if timing_report:
+        Path(timing_report).parent.mkdir(parents=True, exist_ok=True)
+        Path(timing_report).write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Render a bounded AV-0001 frame chunk.")
+    parser.add_argument("--scene", required=True, type=Path)
+    parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--frames", required=True)
+    parser.add_argument("--profile", choices=("preview", "final"), required=True)
+    parser.add_argument("--engine", choices=("CYCLES", "BLENDER_EEVEE_NEXT"), default="CYCLES")
+    parser.add_argument("--samples", type=int, default=16)
+    parser.add_argument("--timing-report", type=Path)
+    parser.add_argument("--replace-existing", action="store_true")
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    report = render_frames(args.scene, args.output_dir, parse_frames(args.frames), args.profile, engine=args.engine, samples=args.samples, timing_report=args.timing_report, replace_existing=args.replace_existing)
+    print(json.dumps({"status": report["status"], "frame_count": report["frame_count"], "max_frame_seconds": report["max_frame_seconds"], "mean_frame_seconds": report["mean_frame_seconds"]}, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
