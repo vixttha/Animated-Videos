@@ -411,6 +411,8 @@ jobs:
         with:
           name: av0001-scene-encrypted
           path: ${{ runner.temp }}/scene-artifact
+      - name: Prepare empty chunk directory for total-worker-failure recovery
+        run: mkdir -p "$RUNNER_TEMP/chunks"
       - name: Download any successful encrypted frame chunks
         uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
         continue-on-error: true

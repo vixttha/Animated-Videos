@@ -133,7 +133,10 @@ def finalize_production(
         raise ValueError("final upload directory must not be a symlink")
     raw_chunks_dir = Path(chunks_dir)
     raw_render_plan = Path(render_plan_path)
-    if raw_chunks_dir.is_symlink() or not raw_chunks_dir.is_dir():
+    if raw_chunks_dir.is_symlink():
+        raise ValueError("encrypted chunk directory must not be a symlink")
+    raw_chunks_dir.mkdir(parents=True, exist_ok=True)
+    if not raw_chunks_dir.is_dir():
         raise ValueError("encrypted chunk directory must be a real directory")
     if raw_render_plan.is_symlink() or not raw_render_plan.is_file():
         raise ValueError("sanitized render plan must be a regular file")

@@ -65,6 +65,11 @@ class FinalizerCliContractTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "overlapping frame assignments"):
                 finalize._load_worker_receipts(root)
 
+    def test_empty_chunk_directory_is_a_valid_full_recovery_input(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.assertEqual(finalize._load_worker_receipts(root), {})
+
     def test_chunk_directory_rejects_unexpected_and_orphan_archive_files(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
