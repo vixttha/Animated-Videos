@@ -244,9 +244,12 @@ jobs:
           estimated_bytes = int(max(int(value) for value in selected_sizes.values()) * 144)
           if estimate <= 0 or estimated_bytes > 460 * 1024 * 1024:
               raise SystemExit("Render plan exceeds the benchmark or 460 MiB project frame budget")
+          scene_manifest = json.loads((pathlib.Path(sys.argv[2]).parent.parent / "scene" / "scene-manifest.json").read_text())
+          denoising = scene_manifest["render"]["denoising"]
           pathlib.Path(sys.argv[2]).write_text(json.dumps({
               "schema_version": "1.0.0",
               "profile": profile,
+              "denoising": denoising,
               "scene_spec_fingerprint_sha256": report["scene_spec_fingerprint_sha256"],
               "benchmark_status": report["status"],
               "selected_engine": engine,
@@ -339,7 +342,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/frames"
-          "$BLENDER_BIN" -b "$RUNNER_TEMP/scene.blend" --python-exit-code 17 --python scripts/rendering/render_chunk.py -- --scene "$RUNNER_TEMP/scene.blend" --output-dir "$RUNNER_TEMP/frames" --frames "$FRAMES" --profile "$PROFILE" --engine "$ENGINE" --samples "$SAMPLES" --timing-report "$RUNNER_TEMP/chunk-timing.json"
+          DENOISING_FLAG="--no-denoising"
+          if [[ "$PROFILE" == "final" && "$ENGINE" == "CYCLES" ]]; then DENOISING_FLAG="--denoising"; fi
+          "$BLENDER_BIN" -b "$RUNNER_TEMP/scene.blend" --python-exit-code 17 --python scripts/rendering/render_chunk.py -- --scene "$RUNNER_TEMP/scene.blend" --output-dir "$RUNNER_TEMP/frames" --frames "$FRAMES" --profile "$PROFILE" --engine "$ENGINE" --samples "$SAMPLES" "$DENOISING_FLAG" --timing-report "$RUNNER_TEMP/chunk-timing.json"
       - name: Encrypt frame chunk and remove plaintext
         env:
           RECIPIENT: ${{ needs.prepare.outputs.recipient }}
@@ -373,6 +378,8 @@ jobs:
           if encrypted_info["size_bytes"] > 240 * 1024 * 1024:
               raise SystemExit("Encrypted frame chunk exceeds the 240 MiB per-worker artifact budget")
           timing = json.loads((root / "chunk-timing.json").read_text())
+          scene_manifest = json.loads((root / "scene-manifest.json").read_text())
+          denoising = scene_manifest["render"]["denoising"]
           receipt = {
               "worker_id": worker,
               "frames": sorted(frames),
@@ -381,9 +388,10 @@ jobs:
               "engine": os.environ["ENGINE"],
               "profile": os.environ["PROFILE"],
               "samples": 16 if os.environ["ENGINE"] == "CYCLES" else None,
+              "denoising": denoising,
               "job_fingerprint": validate_job(load_job())["job_fingerprint"],
               "scene_fingerprint_sha256": build_scene_fingerprint(json.loads((root / "scene-manifest.json").read_text())),
-              "settings_fingerprint_sha256": build_settings_fingerprint(os.environ["PROFILE"], os.environ["ENGINE"], 16, json.loads((root / "scene-manifest.json").read_text())["blender_version"]),
+              "settings_fingerprint_sha256": build_settings_fingerprint(os.environ["PROFILE"], os.environ["ENGINE"], 16, scene_manifest["blender_version"], denoising=denoising),
               "mean_frame_seconds": timing["mean_frame_seconds"],
               "max_frame_seconds": timing["max_frame_seconds"],
           }
