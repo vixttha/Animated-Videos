@@ -29,10 +29,11 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertNotRegex(workflow, r"(?m)^\s*path:.*\.png$")
         self.assertGreaterEqual(workflow.count("retention-days: 1"), 3)
 
-    def test_benchmark_full_preview_workload_is_manual_only(self):
+    def test_benchmark_full_preview_workload_has_only_a_narrow_one_shot_push_trigger(self):
         workflow = (ROOT / ".github/workflows/v002-render-benchmark.yml").read_text(encoding="utf-8")
         self.assertIn("workflow_dispatch:", workflow)
-        self.assertNotRegex(workflow, r"(?m)^\s*push:")
+        self.assertIn("paths:\n      - '.github/workflows/v002-render-benchmark.yml'", workflow)
+        self.assertNotIn("'scripts/rendering/**'", workflow)
 
     def test_benchmark_has_a_separate_clean_runner_reproduction(self):
         workflow = (ROOT / ".github/workflows/v002-render-benchmark.yml").read_text(encoding="utf-8")
