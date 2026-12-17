@@ -45,6 +45,13 @@ def _load_worker_receipts(chunks_dir: Path) -> dict[str, dict]:
             raise ValueError("worker receipt contains duplicate or out-of-range frames")
         if worker_id in receipts:
             raise ValueError("duplicate worker receipt")
+        hashes = value.get("frame_sha256")
+        if type(hashes) is not dict or set(hashes) != {str(frame) for frame in frames}:
+            raise ValueError("worker receipt frame hash inventory is incomplete")
+        if any(not isinstance(digest, str) or len(digest) != 64 or any(char not in "0123456789abcdef" for char in digest) for digest in hashes.values()):
+            raise ValueError("worker receipt contains an invalid frame hash")
+        if value.get("frame_count") != len(frames):
+            raise ValueError("worker receipt frame count mismatch")
         receipts[worker_id] = value
     return receipts
 
@@ -138,6 +145,8 @@ def finalize_production(
         for receipt in receipts.values():
             if receipt.get("engine") != engine or receipt.get("profile") != profile:
                 raise ValueError("worker receipt render profile/engine mismatch")
+            if receipt.get("samples") != (samples if engine == "CYCLES" else None):
+                raise ValueError("worker receipt render sample count mismatch")
             if receipt.get("job_fingerprint") != job["job_fingerprint"]:
                 raise ValueError("worker receipt job fingerprint mismatch")
             if receipt.get("scene_fingerprint_sha256") != scene_fingerprint:
@@ -151,6 +160,7 @@ def finalize_production(
         for worker_id, receipt in sorted(receipts.items()):
             archive = Path(chunks_dir) / f"chunk-{worker_id}.tar.age"
             if archive.is_symlink() or not archive.is_file():
+                archive_receipts.append({"worker_id": worker_id, "frames": sorted(receipt["frames"]), "frame_count": 0, "archive_verified": False})
                 continue
             tar_path = work / f"{worker_id}.tar.gz"
             extracted = []

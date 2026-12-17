@@ -292,6 +292,7 @@ jobs:
               "frame_count": len(timing["frames"]),
               "engine": os.environ["ENGINE"],
               "profile": os.environ["PROFILE"],
+              "samples": 16 if os.environ["ENGINE"] == "CYCLES" else None,
               "job_fingerprint": __import__("scripts.rendering.render_job_contract", fromlist=["load_job", "validate_job"]).validate_job(__import__("scripts.rendering.render_job_contract", fromlist=["load_job"]).load_job())["job_fingerprint"],
               "scene_fingerprint_sha256": __import__("scripts.rendering.render_fingerprints", fromlist=["build_scene_fingerprint"]).build_scene_fingerprint(json.loads((root / "scene-manifest.json").read_text())),
               "settings_fingerprint_sha256": __import__("scripts.rendering.render_fingerprints", fromlist=["build_settings_fingerprint"]).build_settings_fingerprint(os.environ["PROFILE"], os.environ["ENGINE"], 16, json.loads((root / "scene-manifest.json").read_text())["blender_version"]),
