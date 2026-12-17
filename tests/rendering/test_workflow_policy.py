@@ -23,7 +23,7 @@ class WorkflowPolicyTests(unittest.TestCase):
         workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
         self.assertIn("scene.blend.age", workflow)
         self.assertIn("scene-manifest.json.age", workflow)
-        self.assertIn("chunk-${{ matrix.worker_id }}.tar.age", workflow)
+        self.assertIn("chunk-{worker}.tar.age", workflow)
         self.assertIn("final.mp4.age", (ROOT / "scripts/rendering/finalize.py").read_text(encoding="utf-8"))
         self.assertNotRegex(workflow, r"(?m)^\s*path:.*\.blend$")
         self.assertNotRegex(workflow, r"(?m)^\s*path:.*\.png$")
