@@ -426,7 +426,7 @@ def main() -> int:
     parser.add_argument("--profile", choices=("preview", "final"), default="preview")
     parser.add_argument("--engine", choices=("CYCLES", "BLENDER_EEVEE_NEXT"), default="CYCLES")
     parser.add_argument("--samples", type=int, default=16)
-    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
     result = build_scene(args.profile, args.output, args.manifest, args.engine, args.samples)
     print(json.dumps({"status": "scene_authored", "film_id": result["film_id"], "scene_sha256": result["scene_sha256"], "scene_spec_fingerprint_sha256": result["scene_spec_fingerprint_sha256"], "asset_count": len(result["asset_ids"]), "frame_count": result["timeline"]["frame_count"]}, sort_keys=True))
     return 0

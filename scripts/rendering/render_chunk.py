@@ -108,7 +108,7 @@ def main() -> int:
     parser.add_argument("--samples", type=int, default=16)
     parser.add_argument("--timing-report", type=Path)
     parser.add_argument("--replace-existing", action="store_true")
-    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:])
     report = render_frames(args.scene, args.output_dir, parse_frames(args.frames), args.profile, engine=args.engine, samples=args.samples, timing_report=args.timing_report, replace_existing=args.replace_existing)
     print(json.dumps({"status": report["status"], "frame_count": report["frame_count"], "max_frame_seconds": report["max_frame_seconds"], "mean_frame_seconds": report["mean_frame_seconds"]}, sort_keys=True))
     return 0
