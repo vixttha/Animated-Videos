@@ -16,7 +16,7 @@ Standard public GitHub-hosted `ubuntu-24.04`:
 
 ## Terms boundary
 
-GitHub's Additional Product Terms do not state a blanket ban on rendering. They require hosted-runner activity to relate to production, testing, deployment or publication of the associated software project and separately state that Actions may only be used to develop and test applications. The project scope is therefore restricted to building, testing, benchmarking and exercising Animolume Studio's own first-party rendering software and its AV-0001 demonstration output. No third-party/customer workload, generic render-as-a-service, unrelated work or disproportionate usage is permitted. This is a conservative engineering interpretation, not a legal guarantee; GitHub's terms and any direction from GitHub control.
+GitHub's Additional Product Terms do not state a blanket ban on rendering. They prohibit GitHub-hosted runner activity unrelated to production, testing, deployment or publication of the associated software project, and separately say Actions may only be used to develop and test applications. The conservative scope here is therefore development/testing of Animolume Studio's own rendering application and pipeline, with AV-0001 serving as its first-party integration/acceptance-test workload. This is not a general authorization to use Actions as a standalone film-production service. No third-party/customer workload, unrelated work or disproportionate usage is permitted. This is an engineering interpretation, not a legal guarantee; GitHub's terms and any direction from GitHub control.
 
 ## Technical feasibility
 
