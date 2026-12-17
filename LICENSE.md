@@ -1,11 +1,18 @@
 # Software license scope
 
-The unmodified PolyForm Strict License 1.0.0 below applies only to original software the Animated Videos rights holder owns and offers in `scripts/g1/` (shell and Python source), `scripts/production/` (Python source), `tests/production/` (Python tests), `schemas/production/` (production schemas), `.github/workflows/g1-pipeline-smoke.yml`, and `.github/workflows/v001-production-contract.yml` on the `Production-Pipeline` branch and its authorized development branches.
+The unmodified PolyForm Strict License 1.0.0 below applies only to original software owned by the Animolume Studio project rights holder and offered in the following software paths and workflow files on `Production-Pipeline` and its authorized development branches:
 
-It does not apply to creative material. All rights are reserved in original films, scripts for films, characters, concept art, Blender scenes, models, textures, audio, and other creative assets the project owns, unless separately labeled otherwise. Planning documents, authorization records, and other nonsoftware materials are not covered by this software license.
+- `scripts/g1/` — original G1 software.
+- `scripts/production/` and `tests/production/` — the v0.0.0.1 production-job adapter and tests.
+- `schemas/production/` — the v0.0.0.1 production schemas.
+- `scripts/rendering/` and `tests/rendering/` — the v0.0.0.2 rendering, authoring, validation, recovery, encryption and media-verification software and tests.
+- `schemas/rendering/` — rendering job and frame-inventory schemas.
+- `production/jobs/AV-0001-the-seedkeeper.json` and `production/jobs/AV-0001-render-v002.json` — machine-readable software job contracts.
+- `.github/workflows/g1-pipeline-smoke.yml`, `.github/workflows/v001-production-contract.yml`, and the v0.0.0.2 workflows `.github/workflows/v002-render-software.yml`, `.github/workflows/v002-render-integration.yml`, `.github/workflows/v002-render-benchmark.yml`, and `.github/workflows/v002-adaptive-render.yml`.
 
-Third-party material, including BART, Blender, FFmpeg, external GitHub Actions, and any third-party assets, keeps its own license and notices. This file does not relicense those materials or the independent tool branches, or withdraw rights under an earlier license.
+This license does not apply to creative material. All rights are reserved in original films, scripts for films, characters, concept art, Blender scenes, models, textures, audio, and other creative assets the project owns, unless separately labeled otherwise. Planning documents, authorization records, and other nonsoftware materials are not covered by this software license.
 
+Third-party material, including BART, Blender, FFmpeg, external GitHub Actions, and any third-party assets, keeps its own license and notices. This file does not relicense those materials or independent tool branches, or withdraw rights under an earlier license.
 ---
 
 # PolyForm Strict License 1.0.0
