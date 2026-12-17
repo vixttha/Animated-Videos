@@ -65,9 +65,9 @@ The Blender authoring worker now saves a native scene and a manifest, then reope
 
 Workflow run: [49985443206](https://github.com/vixttha/Animolume-Studio/actions/runs/49985443206).
 
-- Benchmark job 154076430874: passed.
-- Fresh-runner sample reproduction job 154077777231: passed.
-- Full 144-frame preview finalizer job 154077777343: passed on run 49985443206; the corrected preview-output filename is being rerun on the current candidate.
+- Benchmark job 154086010270: passed.
+- Fresh-runner sample reproduction job 154087388891: passed.
+- Full 144-frame preview finalizer job 154087388859: in progress on corrected candidate run 49988445181. The previous candidate passed run 49985443206.
 
 | Profile | Samples | Denoising | Sample count | Mean frame time | Estimated 144-frame time |
 |---|---:|---|---:|---:|---:|
