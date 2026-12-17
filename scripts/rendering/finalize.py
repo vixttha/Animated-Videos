@@ -7,6 +7,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from scripts.rendering.adaptive_planner import build_plan
 from scripts.rendering.assemble_video import assemble_video
 from scripts.rendering.failure_recovery import build_resume_plan
