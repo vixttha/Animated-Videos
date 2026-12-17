@@ -447,6 +447,14 @@ jobs:
             --profile "$PROFILE" --engine "$ENGINE" --samples "$SAMPLES" \
             --blender "$BLENDER_BIN" --ffmpeg "$FFMPEG_BIN" --ffprobe "$FFPROBE_BIN" \
             --max-recovery-frames 144 --max-recovery-seconds 18000
+      - name: Upload encrypted final video and sanitized report only
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: av0001-final-encrypted
+          path: ${{ runner.temp }}/final-upload/*
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
       - name: Delete encrypted scene and frame artifacts after verified finalization
         if: success()
         env:
@@ -461,14 +469,6 @@ jobs:
             gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}"
             echo "Deleted intermediate artifact ${artifact_id}"
           done
-      - name: Upload encrypted final video and sanitized report only
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: av0001-final-encrypted
-          path: ${{ runner.temp }}/final-upload/*
-          if-no-files-found: error
-          retention-days: 1
-          compression-level: 0
       - name: Remove temporary identity file
         if: always()
         run: rm -f "$RUNNER_TEMP/age-identity.txt"

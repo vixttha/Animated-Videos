@@ -1,11 +1,6 @@
 name: V20 v0.0.0.2 — AV-0001 Public Runner CPU Benchmark
 
 "on":
-  push:
-    branches: [development/v0.0.0.2]
-    paths:
-      - 'scripts/rendering/**'
-      - '.github/workflows/v002-render-benchmark.yml'
   workflow_dispatch:
 
 permissions:

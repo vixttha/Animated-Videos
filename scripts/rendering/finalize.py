@@ -34,9 +34,20 @@ def _read_json(path: Path) -> dict:
 
 
 def _load_worker_receipts(chunks_dir: Path) -> dict[str, dict]:
+    root = Path(chunks_dir)
     receipts = {}
     assigned_frames: set[int] = set()
-    for path in sorted(Path(chunks_dir).glob("receipt-*.json")):
+    archive_names = set()
+    for entry in root.iterdir():
+        if entry.is_symlink() or not entry.is_file():
+            raise ValueError("chunk directory may contain only regular receipt and archive files")
+        if re.fullmatch(r"receipt-worker-[0-9]{2}\.json", entry.name):
+            continue
+        if re.fullmatch(r"chunk-worker-[0-9]{2}\.tar\.age", entry.name):
+            archive_names.add(entry.name)
+            continue
+        raise ValueError(f"unexpected file in encrypted chunk directory: {entry.name}")
+    for path in sorted(root.glob("receipt-*.json")):
         if path.is_symlink() or not path.is_file():
             raise ValueError("worker receipt must be a regular file")
         value = _read_json(path)
@@ -44,8 +55,10 @@ def _load_worker_receipts(chunks_dir: Path) -> dict[str, dict]:
         frames = value.get("frames")
         if not isinstance(worker_id, str) or re.fullmatch(r"worker-[0-9]{2}", worker_id) is None or path.name != f"receipt-{worker_id}.json" or type(frames) is not list:
             raise ValueError("worker receipt identity, filename or frame list is invalid")
-        if len(frames) != len(set(frames)) or any(type(frame) is not int or not 1 <= frame <= 144 for frame in frames):
-            raise ValueError("worker receipt contains duplicate or out-of-range frames")
+        if any(type(frame) is not int or not 1 <= frame <= 144 for frame in frames):
+            raise ValueError("worker receipt contains an out-of-range or non-integer frame")
+        if len(frames) != len(set(frames)):
+            raise ValueError("worker receipt contains duplicate frames")
         if worker_id in receipts:
             raise ValueError("duplicate worker receipt")
         hashes = value.get("frame_sha256")
@@ -60,10 +73,13 @@ def _load_worker_receipts(chunks_dir: Path) -> dict[str, dict]:
             raise ValueError(f"worker receipts contain overlapping frame assignments: {sorted(overlap)}")
         for timing_key in ("mean_frame_seconds", "max_frame_seconds"):
             timing_value = value.get(timing_key)
-            if not isinstance(timing_value, (int, float)) or not math.isfinite(timing_value) or timing_value <= 0:
+            if type(timing_value) not in (int, float) or not math.isfinite(timing_value) or timing_value <= 0:
                 raise ValueError(f"worker receipt {timing_key} must be finite positive seconds")
         assigned_frames.update(frames)
         receipts[worker_id] = value
+    expected_archive_names = {f"chunk-{worker_id}.tar.age" for worker_id in receipts}
+    if not archive_names.issubset(expected_archive_names):
+        raise ValueError("encrypted chunk archive has no matching worker receipt")
     return receipts
 
 
@@ -103,11 +119,11 @@ def finalize_production(
         raise ValueError("profile must be preview or final")
     if engine not in {"CYCLES", "BLENDER_EEVEE_NEXT"}:
         raise ValueError("unsupported render engine")
-    if samples < 1 or samples > 256:
-        raise ValueError("samples must be between 1 and 256")
-    if max_recovery_frames < 0 or max_recovery_frames > 144:
+    if type(samples) is not int or samples < 1 or samples > 256:
+        raise ValueError("samples must be an integer between 1 and 256")
+    if type(max_recovery_frames) is not int or max_recovery_frames < 0 or max_recovery_frames > 144:
         raise ValueError("invalid bounded recovery frame ceiling")
-    if max_recovery_seconds < 1 or max_recovery_seconds > 19800:
+    if type(max_recovery_seconds) is not int or max_recovery_seconds < 1 or max_recovery_seconds > 19800:
         raise ValueError("recovery budget must remain within the 5.5-hour project limit")
 
     identity = Path(identity_file)
