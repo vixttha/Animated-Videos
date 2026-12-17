@@ -84,8 +84,9 @@ def inspect_scene(scene_path: Path, manifest_path: Path, profile: str) -> dict:
     if scene.render.engine == "CYCLES":
         if scene.cycles.device != "CPU" or scene.cycles.samples != 16:
             errors.append("Cycles must use the benchmarked CPU/16-sample profile")
-        if scene.cycles.use_denoising is not False or scene.cycles.use_adaptive_sampling is not False:
-            errors.append("Cycles denoising/adaptive-sampling settings differ from the pinned benchmark profile")
+        expected_denoising = profile == "final"
+        if scene.cycles.use_denoising is not expected_denoising or scene.cycles.use_adaptive_sampling is not False:
+            errors.append("Cycles denoising/adaptive-sampling settings differ from the selected profile")
 
     names = {obj.name for obj in scene.objects}
     required = {

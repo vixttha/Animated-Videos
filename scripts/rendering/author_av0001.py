@@ -104,7 +104,7 @@ def build_scene_spec(profile: str) -> dict[str, Any]:
         },
         "render_defaults": {
             "engine": "CYCLES", "device": "CPU", "samples": 16,
-            "denoising": False, "adaptive_sampling": False, "cycles_seed": 41,
+            "denoising": profile == "final", "adaptive_sampling": False, "cycles_seed": 41,
             "transparent": False, "color_management": "Standard",
             "png_compression": 100, "threads_mode": "AUTO",
         },
