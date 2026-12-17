@@ -1,0 +1,385 @@
+name: V20 v0.0.0.2 — AV-0001 Adaptive Production
+
+"on":
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "AV-0001 output profile"
+        required: true
+        type: choice
+        options: [preview, final]
+        default: preview
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v20-av0001-adaptive-production
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    name: Verify sources, benchmark, author and plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      recipient: ${{ steps.secure.outputs.recipient }}
+      engine: ${{ steps.plan.outputs.engine }}
+      samples: ${{ steps.plan.outputs.samples }}
+      worker_count: ${{ steps.plan.outputs.worker_count }}
+    env:
+      ANIMO_OUTPUT_AGE_IDENTITY: ${{ secrets.ANIMO_OUTPUT_AGE_IDENTITY }}
+      PROFILE: ${{ inputs.profile }}
+    steps:
+      - name: Checkout rendering software candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Checkout exact AV-0001 specification snapshot
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: vixttha/Animolume-Studio
+          ref: 5589a6a6e19e3818b6782d1f1538c43ff6eacaa7
+          path: film-source
+          persist-credentials: false
+      - name: Set up pinned Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: 3.12.16
+      - name: Install and verify pinned age 1.4.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz -o "$RUNNER_TEMP/age.tar.gz"
+          echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  $RUNNER_TEMP/age.tar.gz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/age"
+          tar -xzf "$RUNNER_TEMP/age.tar.gz" -C "$RUNNER_TEMP/age"
+          AGE_BIN="$(find "$RUNNER_TEMP/age" -type f -name age | head -n 1)"
+          AGE_KEYGEN_BIN="$(find "$RUNNER_TEMP/age" -type f -name age-keygen | head -n 1)"
+          test -x "$AGE_BIN" && test -x "$AGE_KEYGEN_BIN"
+          echo "$(dirname "$AGE_BIN")" >> "$GITHUB_PATH"
+          "$AGE_BIN" --version
+      - name: Install and verify Blender 5.2.5
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz"
+          curl --fail --location --silent --show-error "$URL" -o "$RUNNER_TEMP/blender.tar.xz"
+          echo "6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204  $RUNNER_TEMP/blender.tar.xz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP/blender" --strip-components=1
+          echo "BLENDER_BIN=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+      - name: Verify exact owner encryption identity
+        id: secure
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${ANIMO_OUTPUT_AGE_IDENTITY:-}" ]]; then
+            echo "::error::Missing repository Actions secret ANIMO_OUTPUT_AGE_IDENTITY. Production stops before creative files are created."
+            exit 78
+          fi
+          umask 077
+          printf '%s\n' "$ANIMO_OUTPUT_AGE_IDENTITY" > "$RUNNER_TEMP/age-identity.txt"
+          chmod 600 "$RUNNER_TEMP/age-identity.txt"
+          RECIPIENT="$(age-keygen -y "$RUNNER_TEMP/age-identity.txt")"
+          [[ "$RECIPIENT" == age1* ]]
+          echo "recipient=$RECIPIENT" >> "$GITHUB_OUTPUT"
+      - name: Verify all nine canonical AV-0001 source blobs
+        run: python scripts/rendering/verify_sources.py --source-root film-source --job production/jobs/AV-0001-render-v002.json
+      - name: Benchmark AV-0001 on this public runner
+        run: python scripts/rendering/benchmark.py --blender "$BLENDER_BIN" --output-root "$RUNNER_TEMP/benchmark"
+      - name: Choose engine from measured evidence and build adaptive matrix
+        id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/benchmark/benchmark-report.json" "$PROFILE" "$GITHUB_OUTPUT" <<'PY'
+          import json, math, sys
+          from scripts.rendering.adaptive_planner import build_plan
+          report = json.load(open(sys.argv[1], encoding="utf-8"))
+          profile = sys.argv[2]
+          output = sys.argv[3]
+          cycles = next(x for x in report["preview_engine_results"] if x["engine"] == "CYCLES")
+          eevee = next(x for x in report["preview_engine_results"] if x["engine"] == "BLENDER_EEVEE_NEXT")
+          if profile == "final":
+              engine = "CYCLES"
+              timing = report["final_resolution_cpu_cycles_sample"]["frame_timings"]
+          elif eevee["status"] == "available" and eevee["mean_frame_seconds"] <= cycles["mean_frame_seconds"] * 0.8:
+              engine = "BLENDER_EEVEE_NEXT"
+              timing = eevee["frame_timings"]
+          else:
+              engine = "CYCLES"
+              timing = cycles["frame_timings"]
+          samples = 16
+          samples = {int(frame): float(seconds) for frame, seconds in timing.items()}
+          plan = build_plan(list(range(1, 145)), samples, max_runners=8, github_concurrency_limit=20, target_job_seconds=2400, job_timeout_seconds=19800)
+          matrix = {"include": [
+              {"worker_id": chunk["worker_id"], "frames": ",".join(str(frame) for frame in chunk["frames"])}
+              for chunk in plan["chunks"]
+          ]}
+          with open(output, "a", encoding="utf-8") as stream:
+              stream.write("matrix=" + json.dumps(matrix, separators=(",", ":")) + "\n")
+              stream.write("engine=" + engine + "\n")
+              stream.write("samples=16\n")
+              stream.write("worker_count=" + str(plan["worker_count"]) + "\n")
+          print(json.dumps({"engine": engine, "worker_count": plan["worker_count"], "max_parallel": plan["max_parallel"], "estimated_seconds": plan["estimated_total_seconds"]}, sort_keys=True))
+          PY
+      - name: Author the exact AV-0001 scene
+        env:
+          ENGINE: ${{ steps.plan.outputs.engine }}
+          SAMPLES: ${{ steps.plan.outputs.samples }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/scene"
+          python scripts/rendering/author_av0001.py --output "$RUNNER_TEMP/scene/scene.blend" --manifest "$RUNNER_TEMP/scene/scene-manifest.json" --profile "$PROFILE" --engine "$ENGINE" --samples "$SAMPLES"
+      - name: Encrypt scene and manifest; verify upload contains no plaintext
+        env:
+          RECIPIENT: ${{ steps.secure.outputs.recipient }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/scene-upload"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          from scripts.rendering.secure_output import assert_ciphertext_only, encrypt_file
+          root = Path(os.environ["RUNNER_TEMP"])
+          upload = root / "scene-upload"
+          recipient = os.environ["RECIPIENT"]
+          encrypt_file(root / "scene/scene.blend", upload / "scene.blend.age", recipient)
+          encrypt_file(root / "scene/scene-manifest.json", upload / "scene-manifest.json.age", recipient)
+          assert_ciphertext_only(upload)
+          PY
+          python - "$RUNNER_TEMP/benchmark/benchmark-report.json" "$RUNNER_TEMP/scene-upload/render-plan.json" <<'PY'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          pathlib.Path(sys.argv[2]).write_text(json.dumps({
+              "schema_version": "1.0.0",
+              "profile": "${{ inputs.profile }}",
+              "scene_spec_fingerprint_sha256": report["scene_spec_fingerprint_sha256"],
+              "benchmark_status": report["status"],
+              "selected_engine": "${{ steps.plan.outputs.engine }}",
+              "selected_samples": 16,
+              "adaptive_estimate_seconds": report["final_resolution_cpu_cycles_sample"]["estimated_full_final_seconds"] if "${{ inputs.profile }}" == "final" else report["preview_engine_results"][1]["estimated_full_preview_seconds"],
+          }, indent=2, sort_keys=True) + "\n")
+          PY
+      - name: Upload encrypted scene bundle and sanitized plan
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: av0001-scene-encrypted
+          path: |
+            ${{ runner.temp }}/scene-upload/scene.blend.age
+            ${{ runner.temp }}/scene-upload/scene-manifest.json.age
+            ${{ runner.temp }}/scene-upload/render-plan.json
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  render:
+    name: Render assigned frame chunk
+    needs: prepare
+    if: ${{ needs.prepare.result == 'success' }}
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      ANIMO_OUTPUT_AGE_IDENTITY: ${{ secrets.ANIMO_OUTPUT_AGE_IDENTITY }}
+    steps:
+      - name: Checkout rendering software candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up pinned Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: 3.12.16
+      - name: Install and verify age 1.4.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz -o "$RUNNER_TEMP/age.tar.gz"
+          echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  $RUNNER_TEMP/age.tar.gz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/age"
+          tar -xzf "$RUNNER_TEMP/age.tar.gz" -C "$RUNNER_TEMP/age"
+          echo "$(dirname "$(find "$RUNNER_TEMP/age" -type f -name age | head -n 1)")" >> "$GITHUB_PATH"
+      - name: Install and verify Blender 5.2.5
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz -o "$RUNNER_TEMP/blender.tar.xz"
+          echo "6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204  $RUNNER_TEMP/blender.tar.xz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP/blender" --strip-components=1
+          echo "BLENDER_BIN=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+      - name: Download encrypted scene bundle
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: av0001-scene-encrypted
+          path: ${{ runner.temp }}/scene-artifact
+      - name: Decrypt and verify exact scene
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${ANIMO_OUTPUT_AGE_IDENTITY:-}" ]]; then echo "::error::Missing owner encryption identity"; exit 78; fi
+          umask 077
+          printf '%s\n' "$ANIMO_OUTPUT_AGE_IDENTITY" > "$RUNNER_TEMP/age-identity.txt"
+          chmod 600 "$RUNNER_TEMP/age-identity.txt"
+          age -d -i "$RUNNER_TEMP/age-identity.txt" -o "$RUNNER_TEMP/scene.blend" "$RUNNER_TEMP/scene-artifact/scene.blend.age"
+          age -d -i "$RUNNER_TEMP/age-identity.txt" -o "$RUNNER_TEMP/scene-manifest.json" "$RUNNER_TEMP/scene-artifact/scene-manifest.json.age"
+          python - "$RUNNER_TEMP/scene.blend" "$RUNNER_TEMP/scene-manifest.json" <<'PY'
+          import hashlib, json, pathlib, sys
+          scene = pathlib.Path(sys.argv[1])
+          manifest = json.loads(pathlib.Path(sys.argv[2]).read_text())
+          digest = hashlib.sha256(scene.read_bytes()).hexdigest()
+          assert digest == manifest["scene_sha256"]
+          assert manifest["film_id"] == "AV-0001"
+          PY
+      - name: Render only this worker's assigned frames
+        env:
+          PROFILE: ${{ inputs.profile }}
+          ENGINE: ${{ needs.prepare.outputs.engine }}
+          SAMPLES: ${{ needs.prepare.outputs.samples }}
+          FRAMES: ${{ matrix.frames }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/frames"
+          "$BLENDER_BIN" -b "$RUNNER_TEMP/scene.blend" --python-exit-code 17 --python scripts/rendering/render_chunk.py -- --scene "$RUNNER_TEMP/scene.blend" --output-dir "$RUNNER_TEMP/frames" --frames "$FRAMES" --profile "$PROFILE" --engine "$ENGINE" --samples "$SAMPLES" --timing-report "$RUNNER_TEMP/chunk-timing.json"
+      - name: Encrypt frame chunk and remove plaintext
+        env:
+          RECIPIENT: ${{ needs.prepare.outputs.recipient }}
+          WORKER_ID: ${{ matrix.worker_id }}
+          FRAMES: ${{ matrix.frames }}
+          ENGINE: ${{ needs.prepare.outputs.engine }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/chunk-upload"
+          python - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          from scripts.rendering.secure_output import archive_frames, assert_ciphertext_only, encrypt_file
+          root = Path(os.environ["RUNNER_TEMP"])
+          frames = [int(x) for x in os.environ["FRAMES"].split(",")]
+          paths = [root / "frames" / f"frame_{frame:04d}.png" for frame in frames]
+          archive = root / "chunk.tar.gz"
+          archive_frames(paths, archive)
+          upload = root / "chunk-upload"
+          worker = os.environ["WORKER_ID"]
+          encrypted = upload / f"chunk-{worker}.tar.age"
+          encrypt_file(archive, encrypted, os.environ["RECIPIENT"])
+          timing = json.loads((root / "chunk-timing.json").read_text())
+          receipt = {
+              "worker_id": worker,
+              "frames": sorted(frames),
+              "frame_sha256": {str(item["frame"]): item["sha256"] for item in timing["frames"]},
+              "frame_count": len(timing["frames"]),
+              "engine": os.environ["ENGINE"],
+              "mean_frame_seconds": timing["mean_frame_seconds"],
+              "max_frame_seconds": timing["max_frame_seconds"],
+          }
+          (upload / f"receipt-{worker}.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+          assert_ciphertext_only(upload)
+          archive.unlink()
+          shutil.rmtree(root / "frames")
+          (root / "scene.blend").unlink(missing_ok=True)
+          (root / "scene-manifest.json").unlink(missing_ok=True)
+          (root / "age-identity.txt").unlink(missing_ok=True)
+          PY
+      - name: Upload encrypted chunk only
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: av0001-chunk-${{ matrix.worker_id }}
+          path: ${{ runner.temp }}/chunk-upload/*
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  assemble:
+    name: Verify, recover, encode and encrypt final output
+    needs: [prepare, render]
+    if: ${{ always() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      ANIMO_OUTPUT_AGE_IDENTITY: ${{ secrets.ANIMO_OUTPUT_AGE_IDENTITY }}
+    steps:
+      - name: Checkout rendering software candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up pinned Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: 3.12.16
+      - name: Install and verify age 1.4.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz -o "$RUNNER_TEMP/age.tar.gz"
+          echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  $RUNNER_TEMP/age.tar.gz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/age"
+          tar -xzf "$RUNNER_TEMP/age.tar.gz" -C "$RUNNER_TEMP/age"
+          echo "$(dirname "$(find "$RUNNER_TEMP/age" -type f -name age | head -n 1)")" >> "$GITHUB_PATH"
+      - name: Install and verify Blender 5.2.5
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz -o "$RUNNER_TEMP/blender.tar.xz"
+          echo "6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204  $RUNNER_TEMP/blender.tar.xz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP/blender" --strip-components=1
+          echo "BLENDER_BIN=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+      - name: Download encrypted scene bundle
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: av0001-scene-encrypted
+          path: ${{ runner.temp }}/scene-artifact
+      - name: Download any successful encrypted frame chunks
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        continue-on-error: true
+        with:
+          pattern: av0001-chunk-*
+          path: ${{ runner.temp }}/chunks
+          merge-multiple: true
+      - name: Verify identity and decrypt encrypted scene metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${ANIMO_OUTPUT_AGE_IDENTITY:-}" ]]; then echo "::error::Missing owner encryption identity"; exit 78; fi
+          umask 077
+          printf '%s\n' "$ANIMO_OUTPUT_AGE_IDENTITY" > "$RUNNER_TEMP/age-identity.txt"
+          chmod 600 "$RUNNER_TEMP/age-identity.txt"
+      - name: Build pinned LGPL-only FFmpeg 9.1
+        shell: bash
+        run: bash scripts/g1/build_ffmpeg.sh
+      - name: Recover, assemble, fully decode and encrypt final output
+        env:
+          PROFILE: ${{ inputs.profile }}
+          ENGINE: ${{ needs.prepare.outputs.engine }}
+          SAMPLES: ${{ needs.prepare.outputs.samples }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/final-upload" "$RUNNER_TEMP/chunks"
+          python scripts/rendering/finalize.py \
+            --scene-encrypted "$RUNNER_TEMP/scene-artifact/scene.blend.age" \
+            --scene-manifest-encrypted "$RUNNER_TEMP/scene-artifact/scene-manifest.json.age" \
+            --chunks-dir "$RUNNER_TEMP/chunks" \
+            --identity "$RUNNER_TEMP/age-identity.txt" \
+            --output-dir "$RUNNER_TEMP/final-upload" \
+            --profile "$PROFILE" --engine "$ENGINE" --samples "$SAMPLES" \
+            --blender "$BLENDER_BIN" --ffmpeg "$FFMPEG_BIN" --ffprobe "$FFPROBE_BIN" \
+            --max-recovery-frames 36
+      - name: Upload encrypted final video and sanitized report only
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: av0001-final-encrypted
+          path: ${{ runner.temp }}/final-upload/*
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+      - name: Remove temporary identity file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/age-identity.txt"

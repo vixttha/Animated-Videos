@@ -1,0 +1,129 @@
+name: V20 v0.0.0.2 — Distributed Rendering Integration and Recovery
+
+"on":
+  push:
+    branches: [development/v0.0.0.2]
+    paths:
+      - 'scripts/rendering/**'
+      - '.github/workflows/v002-render-integration.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v20-v002-distributed-integration
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Create deterministic four-worker synthetic plan
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up pinned Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: 3.12.16
+      - name: Build four-worker synthetic frame matrix
+        id: plan
+        run: |
+          python - <<'PY'
+          import json, os
+          from scripts.rendering.adaptive_planner import build_plan
+          plan = build_plan(list(range(1, 145)), {}, max_runners=4, github_concurrency_limit=20)
+          matrix = {"include": [
+              {"worker_id": chunk["worker_id"], "frames": ",".join(map(str, chunk["frames"])), "simulate_failure": chunk["worker_id"] == "worker-04"}
+              for chunk in plan["chunks"]
+          ]}
+          with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
+              stream.write("matrix=" + json.dumps(matrix, separators=(",", ":")) + "\n")
+          print(json.dumps({"worker_count": plan["worker_count"], "frame_count": plan["frame_count"]}))
+          PY
+
+  render-fixture:
+    name: Render synthetic chunk ${{ matrix.worker_id }}
+    needs: plan
+    continue-on-error: ${{ matrix.simulate_failure }}
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up pinned Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: 3.12.16
+      - name: Render assigned non-creative test fixture
+        env:
+          FRAMES: ${{ matrix.frames }}
+          SIMULATE_FAILURE: ${{ matrix.simulate_failure }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/frames"
+          if [[ "$SIMULATE_FAILURE" == "true" ]]; then
+            python scripts/rendering/synthetic_fixture.py --frames "$FRAMES" --output-dir "$RUNNER_TEMP/frames" --fail-after 3
+          else
+            python scripts/rendering/synthetic_fixture.py --frames "$FRAMES" --output-dir "$RUNNER_TEMP/frames"
+          fi
+      - name: Upload completed synthetic chunk
+        if: success()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: synthetic-chunk-${{ matrix.worker_id }}
+          path: ${{ runner.temp }}/frames/*.png
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  assemble-and-recover:
+    name: Fresh-runner recovery, reproduction and FFmpeg verification
+    needs: [plan, render-fixture]
+    if: ${{ always() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up pinned Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: 3.12.16
+      - name: Download successful synthetic worker artifacts
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        continue-on-error: true
+        with:
+          pattern: synthetic-chunk-*
+          path: ${{ runner.temp }}/chunks
+          merge-multiple: true
+      - name: Build pinned LGPL-only FFmpeg 9.1
+        shell: bash
+        run: bash scripts/g1/build_ffmpeg.sh
+      - name: Recover missing frames, reproduce on clean runner and validate MP4
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/integration-report"
+          python scripts/rendering/integration_assemble.py \
+            --chunks-dir "$RUNNER_TEMP/chunks" \
+            --output-dir "$RUNNER_TEMP/integration-report" \
+            --ffmpeg "$FFMPEG_BIN" --ffprobe "$FFPROBE_BIN"
+      - name: Upload synthetic integration receipt only
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: v002-synthetic-integration-report
+          path: ${{ runner.temp }}/integration-report/integration-report.json
+          if-no-files-found: error
+          retention-days: 7
