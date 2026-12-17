@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
 from scripts.rendering.finalize import finalize_production
 from scripts.rendering.render_fingerprints import build_scene_fingerprint, build_settings_fingerprint
 from scripts.rendering.render_job_contract import load_job, validate_job
-from scripts.rendering.secure_output import archive_frames, encrypt_file
+from scripts.rendering.secure_output import archive_frames, decrypt_file, encrypt_file
 
 
 def _run(command: list[str]) -> str:
@@ -163,6 +163,13 @@ def run_preview_finalizer_smoke(
         if report["plaintext_creative_uploads"] != 0:
             raise ValueError("preview finalizer reported plaintext creative uploads")
 
+        # Verify the encrypted delivery can be recovered byte-for-byte with
+        # the ephemeral test identity; keep the decrypted copy inside temp.
+        restored_video = work / "restored-final.mp4"
+        decrypt_file(final_upload / "final.mp4.age", restored_video, identity)
+        if _sha256(restored_video) != report["video"]["video_sha256"]:
+            raise ValueError("encrypted final MP4 failed its authenticated round-trip hash check")
+
         result = {
             "schema_version": "1.0.0",
             "status": "av0001_preview_finalizer_smoke_passed",
@@ -176,6 +183,7 @@ def run_preview_finalizer_smoke(
             "video_codec": report["video"]["codec"],
             "video_duration_seconds": report["video"]["duration_seconds"],
             "encrypted_output_size_bytes": report["encrypted_output"]["size_bytes"],
+            "encrypted_output_round_trip": "passed",
             "plaintext_creative_uploads": 0,
             "ephemeral_test_identity": True,
             "runner": {"os": platform.platform(), "architecture": platform.machine(), "cpu_count": os.cpu_count()},
