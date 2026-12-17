@@ -8,7 +8,7 @@
 
 Standard public GitHub-hosted `ubuntu-24.04`:
 - 4 vCPU, 16 GB RAM, 14 GB SSD.
-- Free and unlimited standard-runner use on public repositories under normal use.
+- Standard runner use is free for public repositories, subject to GitHub's service terms, concurrency limits, job-duration limits and abuse controls; this is not an unlimited-compute entitlement.
 - No GPU; Blender Cycles CPU rendering is supported.
 - GitHub Free supports up to 20 concurrent standard runner jobs; this project caps its matrix at 8.
 - Each hosted job has a six-hour execution limit; this project caps jobs at 5.5 hours.

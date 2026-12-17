@@ -27,7 +27,7 @@ Verified standard public runner specification:
 - 16 GB RAM
 - 14 GB SSD
 - No GPU
-- Standard runner use is free and unlimited for public repositories under normal use.
+- Standard runner use is free for public repositories, subject to GitHub's service terms, concurrency limits, job-duration limits and abuse controls; this is not an unlimited-compute entitlement.
 
 Relevant service limits:
 - Standard GitHub Free runner concurrency: 20 jobs.
@@ -105,7 +105,7 @@ FFmpeg receives temporary lossless PPM P6 intermediates generated from validated
 
 ## 9. Current disposition
 
-V20 v0.0.0.2 is the authorized implementation milestone. Software regression, distributed synthetic failure recovery, the real AV-0001 CPU benchmark and fresh-runner perceptual reproduction have passed. The full 144-frame AV-0001 preview finalizer smoke is still pending successful execution; the complete 144-frame 1080p final render is not yet verified. The production workflow remains manual-dispatch-only and fail-closed until the owner encryption identity is configured. No completed AV-0001 film is claimed until actual files and full validation evidence exist.
+V20 v0.0.0.2 is the authorized implementation milestone. Software regression, distributed synthetic failure recovery, the real AV-0001 CPU benchmark and fresh-runner perceptual reproduction have passed. The full 144-frame AV-0001 preview finalizer smoke is still pending successful execution; the complete 144-frame 1080p final render is not yet verified. The production workflow remains manual-dispatch-only and fail-closed until the owner encryption identity is configured and the owner confirms account-wide shared Actions/Packages storage headroom through the required dispatch input. No completed AV-0001 film is claimed until actual files and full validation evidence exist.
 
 ## 10. Official references
 
