@@ -9,6 +9,10 @@ name: V20 v0.0.0.2 — Adaptive Rendering Software Tests
       - 'schemas/rendering/**'
       - 'production/jobs/AV-0001-render-v002.json'
       - '.github/workflows/v002-render-software.yml'
+      - 'SHA256SUMS.txt'
+      - 'LICENSE.md'
+      - 'README.md'
+      - 'docs/**'
   pull_request:
     branches: [Production-Pipeline]
     paths:
@@ -17,6 +21,10 @@ name: V20 v0.0.0.2 — Adaptive Rendering Software Tests
       - 'schemas/rendering/**'
       - 'production/jobs/AV-0001-render-v002.json'
       - '.github/workflows/v002-render-software.yml'
+      - 'SHA256SUMS.txt'
+      - 'LICENSE.md'
+      - 'README.md'
+      - 'docs/**'
 
 permissions:
   contents: read
