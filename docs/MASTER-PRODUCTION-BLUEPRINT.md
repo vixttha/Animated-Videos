@@ -1,7 +1,7 @@
-# Animated Videos — V20 Master Production Blueprint
+# Animolume Studio — V20 Master Production Blueprint
 
-**Revision 3 — 2026-12-16**  
-**Status:** G1 accepted and frozen; Production-HQ, Asset-Library and AV-0001 film workspace established; preproduction specification complete; creative rendering blocked under current infrastructure law.
+**Revision 4 — 2026-12-17**  
+**Status:** G1 accepted and frozen; V20 v0.0.0.1 integrated into Production-Pipeline; Production-HQ, Asset-Library and AV-0001 preproduction established; V20 v0.0.0.2 rendering software implemented with 1080p sample feasibility passed. Full preview acceptance and a policy-compliant final-film execution route remain outstanding.
 
 ## 1. Authority and preserved decisions
 
@@ -48,13 +48,17 @@ Five complementary pillars: technical integrity, artistic quality, cinematic coh
 
 BART performs only its verified operations: primitive creation, read-only inspection, conversion, and bounded mesh repair. It is not a character generator, rigging system, or complete film pipeline. Blender performs remaining modeling, materials, rigging, animation, scenes, camera, lighting, and rendering. FFmpeg handles ordered frame assembly and media inspection. Provenistem, A.R.C.H, and README HQ are consulted for their own independent responsibilities; they are not mandatory runtime dependencies in every job.
 
-## 9. G0/G1/G2 boundaries
+## 9. G0/G1/G2 and rendering boundaries
 
-- G0: consolidated design and applicable prerequisites. Applicable G1 prerequisites are closed in `G0-PREREQUISITE-CLOSURE.md`.
-- G1: genuine software development and regression testing of the asset-to-video pipeline, using a one-second rotating-cube fixture. It is not a creative film. Execution is authorized under `G1-EXECUTION-SCOPE.md`.
-- G2: The Seedkeeper preproduction specification is complete on `film/AV-0001-the-seedkeeper`. No production model, rig, scene, animatic or film has been built. Creative rendering is blocked: GitHub-hosted Actions is limited to associated software-project activity, and no other cloud, paid, local or self-hosted infrastructure is authorized. See `docs/RENDERING-FEASIBILITY-2026-12-16.md`.
-- G3+: production-driven improvements only after demonstrated needs. Asset-Library governance exists, but no asset is eligible for promotion until a real asset passes all required gates.
+- G0: consolidated design and applicable prerequisites. Applicable G1 prerequisites are closed in G0-PREREQUISITE-CLOSURE.md.
+- G1: accepted and frozen software development/regression foundation using the one-second rotating-cube fixture. It is not a creative film.
+- G2: The Seedkeeper's nine canonical preproduction documents remain authoritative on film/AV-0001-the-seedkeeper. V20 v0.0.0.2 adds an original Blender authoring worker and independent scene inspector; the generated scene is an ephemeral acceptance-test input, not an accepted or promoted Asset-Library item.
+- V20 v0.0.0.2: the 1080p Cycles CPU benchmark passes with 16 samples and denoising; conservative frame-set storage is within the project budget. The full 144-frame 640×360 preview acceptance test is tracked separately. No full 144-frame 1080p film has been rendered.
+- GitHub Actions is restricted to software CI, bounded 1080p benchmark samples and the complete encrypted preview acceptance workload. The manual workflow is preview-only. Full 1080p film production is not enabled on GitHub-hosted Actions. See docs/OWNER-AUTHORIZATION-ADDENDUM-2026-12-17.md and the rendering decision.
+- AV-LAW-001 remains unresolved. No final film release, external creative assets or public creative artifacts are authorized.
+
+- G3+: production-driven improvements only after demonstrated needs. Asset-Library governance exists, but no asset is eligible for promotion until a real asset passes all required technical and artistic gates.
 
 ## 10. Approval record
 
-On 2026-12-16 the owner first approved A+B+C+D for `Production-Pipeline`, G0, G1 and Seedkeeper specifications. After G1 acceptance, the owner separately authorized execution of the seven-phase roadmap. That later authorization explicitly established only `Production-HQ`, `Asset-Library` and `film/AV-0001-the-seedkeeper`, each from the exact main baseline. It does not authorize additional branches, main integration, public film release, paid or alternative infrastructure, creative rendering on GitHub Actions, or unrelated repository changes. G1 remains tracked in issue #2; roadmap execution is tracked separately.
+On 2026-12-16 the owner approved the foundation and the seven-phase studio roadmap. The owner later explicitly approved V20 v0.0.0.2, Option C — Adaptive Rendering, and its eight implementation objectives, on the exact Production-Pipeline baseline 631e2fb598fdab289948871a27a2e00594ac9256. The approval authorizes the separate development/v0.0.0.2 candidate and its bounded first-party software acceptance tests; it does not authorize a full final-film render on GitHub Actions, a paid/alternative provider, a main merge or a public release. The 2026-12-17 authorization addendum records this narrower execution boundary. G1 remains tracked in issue #2; V20 v0.0.0.2 is tracked in issue #6.
