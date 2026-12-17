@@ -1,20 +1,18 @@
 name: V20 v0.0.0.2 — SHA-256 Inventory Refresh
 
 "on":
+  push:
+    branches:
+      - development/v0.0.0.2
+    paths:
+      - .github/workflows/v002-sha-inventory.yml
   workflow_dispatch:
-    inputs:
-      owner_authorized:
-        description: "Explicitly authorize a read-only checksum inventory refresh."
-        required: true
-        type: boolean
-        default: false
 
 permissions:
   contents: read
 
 jobs:
   generate:
-    if: inputs.owner_authorized == true
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
