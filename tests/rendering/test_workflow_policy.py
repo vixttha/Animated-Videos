@@ -61,6 +61,18 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertIn("frame_size_samples = {frame: max_frame_bytes for frame in range(1, 145)}", workflow)
         self.assertIn("max_chunk_bytes=240 * 1024 * 1024", workflow)
 
+    def test_preview_workflow_prepares_empty_chunk_directory_for_total_failure_recovery(self):
+        workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
+        self.assertIn("Prepare empty chunk directory for total-worker-failure recovery", workflow)
+        self.assertIn('mkdir -p "$RUNNER_TEMP/chunks"', workflow)
+
+    def test_benchmark_uses_real_frame_sizes_and_enforces_total_storage_budget(self):
+        benchmark = (ROOT / "scripts/rendering/benchmark.py").read_text(encoding="utf-8")
+        self.assertIn("frame_size_samples=conservative_frame_sizes", benchmark)
+        self.assertIn("max_chunk_bytes=240 * 1024 * 1024", benchmark)
+        self.assertIn("estimated_artifact_bytes = max_final_frame_bytes * 144", benchmark)
+        self.assertIn("storage_budget_passed = estimated_artifact_bytes <= storage_budget_bytes", benchmark)
+
     def test_final_video_upload_precedes_intermediate_artifact_deletion(self):
         workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
         upload = workflow.index("Upload encrypted preview and sanitized report only")
