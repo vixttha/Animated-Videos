@@ -156,7 +156,7 @@ def finalize_production(
         render_settings = scene_manifest.get("render", {})
         if render_settings.get("png_compression") != 100:
             raise ValueError("scene PNG compression must use the verified lossless storage profile")
-        if render_settings.get("cycles_seed") != 123 or render_settings.get("adaptive_sampling") is not False:
+        if render_settings.get("cycles_seed") != 41 or render_settings.get("adaptive_sampling") is not False:
             raise ValueError("scene Cycles seed/adaptive sampling settings mismatch")
         if render_settings.get("denoising") is not False or render_settings.get("threads_mode") != "AUTO":
             raise ValueError("scene denoising/thread settings mismatch")

@@ -65,7 +65,7 @@ def render_frames(
     if engine == "CYCLES":
         scene.cycles.device = "CPU"
         scene.cycles.samples = samples
-        scene.cycles.seed = 123
+        scene.cycles.seed = 41
         scene.cycles.use_denoising = False
         scene.cycles.use_adaptive_sampling = False
     scene.render.threads_mode = "AUTO"

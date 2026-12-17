@@ -68,7 +68,7 @@ def build_scene_spec(profile: str) -> dict[str, Any]:
         },
         "render_defaults": {
             "engine": "CYCLES", "device": "CPU", "samples": 16,
-            "denoising": False, "adaptive_sampling": False, "cycles_seed": 123,
+            "denoising": False, "adaptive_sampling": False, "cycles_seed": 41,
             "transparent": False, "color_management": "Standard",
             "png_compression": 100, "threads_mode": "AUTO",
         },
@@ -373,8 +373,8 @@ def build_scene(profile: str, output: Path, manifest_path: Path, engine: str = "
     if engine == "CYCLES":
         scene.cycles.device = "CPU"
         scene.cycles.samples = samples
-        scene.cycles.seed = 41
-        scene.cycles.use_denoising = False
+        scene.cycles.seed = spec["render_defaults"]["cycles_seed"]
+        scene.cycles.use_denoising = spec["render_defaults"]["denoising"]
         scene.cycles.use_adaptive_sampling = spec["render_defaults"]["adaptive_sampling"]
     scene.render.threads_mode = spec["render_defaults"]["threads_mode"]
     scene.render.resolution_x, scene.render.resolution_y = spec["profile"]["resolution"]
@@ -388,7 +388,7 @@ def build_scene(profile: str, output: Path, manifest_path: Path, engine: str = "
     scene.render.image_settings.color_depth = "8"
     scene.render.image_settings.compression = spec["render_defaults"]["png_compression"]
     scene.render.film_transparent = False
-    scene.view_settings.view_transform = "Standard"
+    scene.view_settings.view_transform = spec["render_defaults"]["color_management"]
     scene.view_settings.exposure = 0.0
     scene.view_settings.gamma = 1.0
     scene.render.filepath = "//renders/frame_"
