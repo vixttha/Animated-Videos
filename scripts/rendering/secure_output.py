@@ -139,7 +139,7 @@ def archive_frames(frame_paths: list[Path], destination: Path) -> dict[str, Any]
     files = []
     for raw in frame_paths:
         path = Path(raw)
-        if path.is_symlink() or not path.is_file() or not re.fullmatch(r"frame_[0-9]{4}\\.png", path.name):
+        if path.is_symlink() or not path.is_file() or not re.fullmatch(r"frame_[0-9]{4}\.png", path.name):
             raise SecureOutputError("frame archive accepts only regular numbered PNG files")
         if path.name in seen:
             raise SecureOutputError("duplicate frame in archive input")
@@ -158,7 +158,7 @@ def archive_frames(frame_paths: list[Path], destination: Path) -> dict[str, Any]
     return {"frame_count": len(files), "archive_size_bytes": destination.stat().st_size, "sha256": _sha256(destination)}
 
 
-def safe_extract_frame_archive(archive_path: Path, destination: Path, *, allowed_frames: set[int] | None = None, max_frame_bytes: int = 128 * 1024 * 1024) -> list[dict[str, Any]]:
+def safe_extract_frame_archive(archive_path: Path, destination: Path, *, allowed_frames: set[int] | None = None, max_frame_bytes: int = 64 * 1024 * 1024, max_total_bytes: int = 8 * 1024 * 1024 * 1024) -> list[dict[str, Any]]:
     import re
     import shutil
     import tarfile
@@ -174,6 +174,7 @@ def safe_extract_frame_archive(archive_path: Path, destination: Path, *, allowed
     staging = Path(tempfile.mkdtemp(prefix="animolume-extract-", dir=destination.parent))
     receipts = []
     seen = set()
+    total_bytes = 0
     try:
         with tarfile.open(archive_path, mode="r:gz") as archive:
             members = archive.getmembers()
@@ -184,9 +185,9 @@ def safe_extract_frame_archive(archive_path: Path, destination: Path, *, allowed
                     continue
                 if not member.isfile() or member.issym() or member.islnk():
                     raise SecureOutputError("frame archive contains a non-regular member")
-                if member.name.startswith("/") or "\\\\" in member.name or ".." in Path(member.name).parts:
+                if member.name.startswith("/") or "\\" in member.name or ".." in Path(member.name).parts:
                     raise SecureOutputError("frame archive contains a path traversal")
-                match = re.fullmatch(r"frames/frame_([0-9]{4})\\.png", member.name)
+                match = re.fullmatch(r"frames/frame_([0-9]{4})\.png", member.name)
                 if not match:
                     raise SecureOutputError("frame archive contains an unexpected path")
                 frame = int(match.group(1))
@@ -196,6 +197,9 @@ def safe_extract_frame_archive(archive_path: Path, destination: Path, *, allowed
                     raise SecureOutputError("frame archive contains a duplicate frame")
                 if member.size < 1 or member.size > max_frame_bytes:
                     raise SecureOutputError("frame archive member size is outside the permitted range")
+                total_bytes += member.size
+                if total_bytes > max_total_bytes:
+                    raise SecureOutputError("frame archive exceeds the total extraction size limit")
                 seen.add(frame)
                 source = archive.extractfile(member)
                 if source is None:

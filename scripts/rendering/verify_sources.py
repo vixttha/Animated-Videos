@@ -10,7 +10,7 @@ from scripts.rendering.render_job_contract import EXPECTED_SOURCE_DOCUMENTS, loa
 
 
 def git_blob_sha1(data: bytes) -> str:
-    header = f"blob {len(data)}\\0".encode("ascii")
+    header = f"blob {len(data)}\0".encode("ascii")
     return hashlib.sha1(header + data).hexdigest()
 
 

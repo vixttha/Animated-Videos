@@ -15,7 +15,7 @@ from scripts.rendering.verify_sources import git_blob_sha1, verify_sources
 class VerifySourcesTests(unittest.TestCase):
     def test_git_blob_hash_matches_git_object_format(self):
         data = b"source specification"
-        expected = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\\0" + data).hexdigest()
+        expected = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
         self.assertEqual(git_blob_sha1(data), expected)
 
     def test_verifies_exact_pinned_files(self):
