@@ -38,6 +38,8 @@ class AdaptivePlannerTests(unittest.TestCase):
     def test_missing_timings_use_stable_even_distribution(self):
         plan = build_plan(list(range(1, 145)), {}, max_runners=4)
         counts = [len(chunk["frames"]) for chunk in plan["chunks"]]
+        self.assertEqual(plan["worker_count"], 4)
+        self.assertEqual([chunk["worker_id"] for chunk in plan["chunks"]], ["worker-01", "worker-02", "worker-03", "worker-04"])
         self.assertLessEqual(max(counts) - min(counts), 1)
 
     def test_empty_frames_and_invalid_timings_are_rejected(self):

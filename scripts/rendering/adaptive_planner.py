@@ -49,7 +49,12 @@ def build_plan(
     else:
         estimates = {frame: 1.0 for frame in frames}
     total_seconds = sum(estimates.values())
-    desired = max(1, math.ceil(total_seconds / target_job_seconds))
+    if samples:
+        desired = max(1, math.ceil(total_seconds / target_job_seconds))
+    else:
+        # Without timing evidence, use the configured bounded worker ceiling.
+        # Production plans always supply measured benchmark timings.
+        desired = min(len(frames), max_runners, github_concurrency_limit, 8)
 
     if size_samples:
         ordered_sizes = sorted(size_samples.values())
