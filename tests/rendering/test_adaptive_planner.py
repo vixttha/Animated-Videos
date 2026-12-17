@@ -49,6 +49,10 @@ class AdaptivePlannerTests(unittest.TestCase):
             build_plan([1, 2], {1: -1.0, 2: 1.0})
         with self.assertRaises(ValueError):
             build_plan([1, 1], {1: 1.0})
+        with self.assertRaisesRegex(ValueError, "planned frames"):
+            build_plan([1, 2], {1: 1.0, 99: 2.0})
+        with self.assertRaises(ValueError):
+            build_plan([1, 2], {1: True, 2: 1.0})
 
     def test_artifact_budget_increases_worker_count_when_timing_does_not(self):
         frames = list(range(1, 145))

@@ -44,6 +44,18 @@ class FailureRecoveryTests(unittest.TestCase):
         self.assertEqual(result["retry_frames"], [])
         self.assertEqual(result["terminal_failures"], [])
 
+    def test_rejects_boolean_frames_and_non_integer_retry_limits(self):
+        with self.assertRaises(ValueError):
+            build_resume_plan([1, 2], [True], [], {})
+        with self.assertRaises(ValueError):
+            build_resume_plan([1, 2], [], [], {}, max_retries=1.5)
+        with self.assertRaises(ValueError):
+            build_resume_plan([1, 2], [], [], {99: 0})
+
+    def test_rejects_boolean_retry_counts(self):
+        with self.assertRaises(ValueError):
+            build_resume_plan([1, 2], [], [1], {2: True})
+
 
 if __name__ == "__main__":
     unittest.main()

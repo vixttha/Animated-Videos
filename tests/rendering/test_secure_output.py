@@ -102,6 +102,12 @@ class SecureOutputTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             encrypt_file(source, encrypted, self.recipient)
 
+    def test_frame_archive_rejects_corrupt_gzip_or_tar_bytes(self):
+        archive = self.root / "corrupt.tar.gz"
+        archive.write_bytes(b"not a gzip or tar archive")
+        with self.assertRaisesRegex(ValueError, "corrupt or unreadable"):
+            safe_extract_frame_archive(archive, self.root / "corrupt-extract")
+
     def test_frame_archive_rejects_path_traversal(self):
         import tarfile
         archive = self.root / "bad.tar.gz"
