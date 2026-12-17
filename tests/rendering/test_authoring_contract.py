@@ -14,7 +14,7 @@ from scripts.rendering.render_chunk import parse_frames
 
 class AV0001AuthoringContractTests(unittest.TestCase):
     def test_rendering_cli_scripts_import_when_executed_by_file_path(self):
-        for script in ("benchmark.py", "render_chunk.py", "author_av0001.py", "verify_sources.py", "finalize.py", "synthetic_fixture.py", "integration_assemble.py"):
+        for script in ("benchmark.py", "render_chunk.py", "author_av0001.py", "verify_sources.py", "finalize.py", "synthetic_fixture.py", "integration_assemble.py", "preview_finalizer_smoke.py"):
             result = subprocess.run(
                 [sys.executable, str(ROOT / "scripts" / "rendering" / script), "--help"],
                 capture_output=True, text=True,
