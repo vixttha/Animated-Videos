@@ -20,8 +20,11 @@ def git_blob_sha1(data: bytes) -> str:
 
 
 def verify_sources(source_root: Path, expected: Mapping[str, str] = EXPECTED_SOURCE_DOCUMENTS) -> dict:
-    root = Path(source_root).resolve()
-    if root.is_symlink() or not root.is_dir():
+    raw_root = Path(source_root)
+    if raw_root.is_symlink():
+        raise ValueError("film source root must not be a symlink")
+    root = raw_root.resolve()
+    if not root.is_dir():
         raise ValueError("film source root must be a real directory")
     verified = []
     for relative, expected_sha in expected.items():

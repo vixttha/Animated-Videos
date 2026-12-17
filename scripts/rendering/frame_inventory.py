@@ -55,8 +55,11 @@ def scan_inventory(
     profile: str,
     expected_size: tuple[int, int],
 ) -> dict[str, Any]:
-    root = Path(output_dir).resolve()
-    if root.is_symlink() or not root.is_dir():
+    raw_root = Path(output_dir)
+    if raw_root.is_symlink():
+        raise ValueError("output directory must not be a symlink")
+    root = raw_root.resolve()
+    if not root.is_dir():
         raise ValueError("output directory must be a real directory")
     if len(expected_frames) != len(set(expected_frames)) or any(type(frame) is not int or frame < 1 for frame in expected_frames):
         raise ValueError("expected frames must be unique positive integers")
@@ -108,13 +111,25 @@ def plan_recovery(
     ):
         if inventory.get(key) != value:
             raise ValueError(f"inventory fingerprint/profile mismatch: {key}")
-    root = Path(output_dir or inventory.get("_output_dir", "")).resolve()
+    raw_root = Path(output_dir or inventory.get("_output_dir", ""))
+    if raw_root.is_symlink():
+        raise ValueError("recovery output directory must not be a symlink")
+    root = raw_root.resolve()
     if not root.is_dir():
         raise ValueError("recovery requires the actual frame output directory")
     expected = sorted(expected_frames)
     if len(expected) != len(set(expected)):
         raise ValueError("expected frames must be unique")
-    recorded = {item["frame"]: item for item in inventory.get("frames", []) if type(item) is dict and type(item.get("frame")) is int}
+    frame_records = inventory.get("frames")
+    if type(frame_records) is not list:
+        raise ValueError("inventory frame records must be an array")
+    recorded = {}
+    for item in frame_records:
+        if type(item) is not dict or type(item.get("frame")) is not int or item["frame"] in recorded:
+            raise ValueError("inventory contains malformed or duplicate frame records")
+        if item.get("valid") is not True or not isinstance(item.get("sha256"), str) or len(item["sha256"]) != 64:
+            raise ValueError("inventory contains an invalid frame receipt")
+        recorded[item["frame"]] = item
     retain = []
     render = []
     invalid = []

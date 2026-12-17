@@ -84,6 +84,20 @@ class FrameInventoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "dimensions"):
             inspect_frame(self.frames / "frame_0001.png", 1, (16, 16))
 
+    def test_symlinked_output_root_is_rejected(self):
+        external = self.root / "external"
+        external.mkdir()
+        link = self.root / "linked-frames"
+        link.symlink_to(external, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            scan_inventory(link, [1], **self.fingerprints)
+
+    def test_tampered_inventory_duplicate_receipts_are_rejected(self):
+        inventory = scan_inventory(self.frames, [1, 2], **self.fingerprints)
+        inventory["frames"].append(dict(inventory["frames"][0]))
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            plan_recovery(inventory, [1, 2], **self.fingerprints)
+
     def test_symlinked_frame_is_rejected(self):
         outside = self.root / "outside.png"
         outside.write_bytes(png(8, 8))

@@ -75,8 +75,19 @@ def finalize_production(
 
     identity = Path(identity_file)
     recipient = validate_identity(identity)
-    job = validate_job(load_job(job_path))
-    output_dir = Path(output_dir).resolve()
+    raw_output_dir = Path(output_dir)
+    if raw_output_dir.is_symlink():
+        raise ValueError("final upload directory must not be a symlink")
+    raw_chunks_dir = Path(chunks_dir)
+    if raw_chunks_dir.is_symlink() or not raw_chunks_dir.is_dir():
+        raise ValueError("encrypted chunk directory must be a real directory")
+    raw_scene_encrypted = Path(scene_encrypted)
+    raw_manifest_encrypted = Path(scene_manifest_encrypted)
+    if raw_scene_encrypted.is_symlink() or raw_manifest_encrypted.is_symlink():
+        raise ValueError("encrypted scene inputs must not be symlinks")
+    job_manifest = load_job(job_path)
+    job = validate_job(job_manifest)
+    output_dir = raw_output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     if any(output_dir.iterdir()):
         raise ValueError("final upload directory must be empty before production")
@@ -98,7 +109,27 @@ def finalize_production(
             raise ValueError("decrypted scene does not match its authenticated manifest")
         if scene_manifest.get("timeline", {}).get("frame_count") != 144:
             raise ValueError("scene manifest timeline mismatch")
-        scene_fingerprint = scene_manifest.get("scene_spec_fingerprint_sha256")
+        if scene_manifest.get("source_documents") != job_manifest["film"]["source_documents"]:
+            raise ValueError("scene manifest canonical source pins mismatch")
+        if scene_manifest.get("rig", {}).get("root_fixed") is not True or scene_manifest.get("rig", {}).get("feet_fixed") is not True:
+            raise ValueError("scene manifest rig stability mismatch")
+        if scene_manifest.get("animation", {}).get("lamp_light_ramp") != {"start_frame": 73, "end_frame": 96}:
+            raise ValueError("scene manifest lamp timing mismatch")
+        if scene_manifest.get("render", {}).get("engine") != engine:
+            raise ValueError("scene render engine mismatch")
+        if engine == "CYCLES" and scene_manifest.get("render", {}).get("samples") != samples:
+            raise ValueError("scene render sample count mismatch")
+        expected_asset_ids = {
+            "AV-0001-CHAR-001", "AV-0001-RIG-CHAR-001", "AV-0001-ENV-PLANT-001",
+            "AV-0001-PROP-POT-001", "AV-0001-ENV-GREENHOUSE-001", "AV-0001-MAT-001",
+            "AV-0001-LGT-001", "AV-0001-CAM-001", "AV-0001-ANIM-001",
+        }
+        if not expected_asset_ids.issubset(set(scene_manifest.get("asset_ids", []))):
+            raise ValueError("scene manifest asset register is incomplete")
+        scene_fingerprint = fingerprint({
+            "scene_spec_fingerprint_sha256": scene_manifest.get("scene_spec_fingerprint_sha256"),
+            "scene_sha256": scene_manifest.get("scene_sha256"),
+        })
         if not isinstance(scene_fingerprint, str) or len(scene_fingerprint) != 64:
             raise ValueError("scene fingerprint is missing")
         expected_size = (640, 360) if profile == "preview" else (1920, 1080)
@@ -107,6 +138,9 @@ def finalize_production(
             "samples": samples if engine == "CYCLES" else None,
             "frame_rate": 24, "frame_start": 1, "frame_end": 144,
             "blender_version": scene_manifest.get("blender_version"),
+            "blender_archive_sha256": "6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204",
+            "render_script_sha256": _sha256(Path(__file__).with_name("render_chunk.py")),
+            "png_decoder_script_sha256": _sha256(Path(__file__).parents[1] / "g1" / "png_to_ppm.py"),
         })
 
         receipts = _load_worker_receipts(chunks_dir)
@@ -116,12 +150,17 @@ def finalize_production(
             if archive.is_symlink() or not archive.is_file():
                 continue
             tar_path = work / f"{worker_id}.tar.gz"
+            extracted = []
             try:
                 decrypt_file(archive, tar_path, identity)
                 extracted = safe_extract_frame_archive(tar_path, frames_dir, allowed_frames=set(receipt["frames"]))
                 expected_hashes = receipt.get("frame_sha256", {})
+                if {item["frame"] for item in extracted} != set(receipt["frames"]):
+                    raise SecureOutputError("frame archive does not match worker frame assignment")
+                if set(expected_hashes) != {str(frame) for frame in receipt["frames"]}:
+                    raise SecureOutputError("worker receipt hash inventory is incomplete")
                 for item in extracted:
-                    if expected_hashes and expected_hashes.get(str(item["frame"])) != item["sha256"]:
+                    if expected_hashes.get(str(item["frame"])) != item["sha256"]:
                         raise SecureOutputError("frame archive hash does not match worker receipt")
                 archive_receipts.append({
                     "worker_id": worker_id,
@@ -130,6 +169,8 @@ def finalize_production(
                     "archive_verified": True,
                 })
             except (OSError, ValueError, subprocess.CalledProcessError, json.JSONDecodeError):
+                for item in extracted:
+                    (frames_dir / f"frame_{item['frame']:04d}.png").unlink(missing_ok=True)
                 archive_receipts.append({
                     "worker_id": worker_id,
                     "frames": sorted(receipt["frames"]),

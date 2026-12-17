@@ -48,10 +48,14 @@ def render_frames(
     if engine not in {"CYCLES", "BLENDER_EEVEE_NEXT"}:
         raise ValueError("unsupported render engine")
     expected_size = (640, 360) if profile == "preview" else (1920, 1080)
-    scene_path = Path(scene_path).resolve()
-    output_dir = Path(output_dir).resolve()
-    if scene_path.is_symlink() or not scene_path.is_file():
+    raw_scene_path = Path(scene_path)
+    raw_output_dir = Path(output_dir)
+    if raw_scene_path.is_symlink() or not raw_scene_path.is_file():
         raise ValueError("scene file must be a regular non-symlink file")
+    if raw_output_dir.is_symlink():
+        raise ValueError("render output directory must not be a symlink")
+    scene_path = raw_scene_path.resolve()
+    output_dir = raw_output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.open_mainfile(filepath=str(scene_path), load_ui=False, use_scripts=False)
     scene = bpy.context.scene
@@ -71,6 +75,8 @@ def render_frames(
     receipts = []
     for frame in frames:
         output = output_dir / f"frame_{frame:04d}.png"
+        if output.is_symlink():
+            raise ValueError(f"refusing to write through a frame symlink: {frame}")
         if output.exists() and not replace_existing:
             raise ValueError(f"refusing to overwrite existing frame {frame}")
         scene.frame_set(frame)

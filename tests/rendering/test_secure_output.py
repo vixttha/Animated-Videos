@@ -86,6 +86,22 @@ class SecureOutputTests(unittest.TestCase):
         self.assertEqual((extracted / "frame_0001.png").read_bytes(), b"frame-one")
         self.assertEqual((extracted / "frame_0002.png").read_bytes(), b"frame-two")
 
+    def test_frame_archive_rejects_symlink_source_and_existing_destination(self):
+        frames = self.root / "source-frames"
+        frames.mkdir()
+        target = self.root / "target.png"
+        target.write_bytes(b"data")
+        link = frames / "frame_0001.png"
+        link.symlink_to(target)
+        with self.assertRaises(ValueError):
+            archive_frames([link], self.root / "out.tar.gz")
+        source = self.root / "plain.bin"
+        source.write_bytes(b"plain")
+        encrypted = self.root / "plain.bin.age"
+        encrypt_file(source, encrypted, self.recipient)
+        with self.assertRaises(ValueError):
+            encrypt_file(source, encrypted, self.recipient)
+
     def test_frame_archive_rejects_path_traversal(self):
         import tarfile
         archive = self.root / "bad.tar.gz"

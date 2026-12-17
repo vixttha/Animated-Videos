@@ -40,6 +40,8 @@ def encrypt_file(source: Path, destination: Path, recipient: str, *, age_bin: st
     if not recipient.startswith("age1") or not re.fullmatch(r"age1[0-9a-z]+", recipient):
         raise SecureOutputError("invalid age recipient")
     destination.parent.mkdir(parents=True, exist_ok=True)
+    if destination.is_symlink() or destination.exists():
+        raise SecureOutputError("encrypted destination must not already exist or be a symlink")
     if source.resolve() == destination.resolve():
         raise SecureOutputError("encrypted destination must differ from plaintext source")
     try:
@@ -47,7 +49,8 @@ def encrypt_file(source: Path, destination: Path, recipient: str, *, age_bin: st
     except (OSError, subprocess.CalledProcessError) as exc:
         destination.unlink(missing_ok=True)
         raise SecureOutputError("age encryption failed") from exc
-    header = destination.read_bytes()[:64]
+    with destination.open("rb") as stream:
+        header = stream.read(64)
     if not header.startswith(b"age-encryption.org/v1"):
         destination.unlink(missing_ok=True)
         raise SecureOutputError("encrypted output does not contain an age file header")
@@ -64,8 +67,12 @@ def decrypt_file(source: Path, destination: Path, identity_file: Path, *, age_bi
     destination = Path(destination)
     if source.is_symlink() or not source.is_file():
         raise SecureOutputError("ciphertext source must be a regular non-symlink file")
-    if not source.read_bytes().startswith(b"age-encryption.org/v1"):
+    with source.open("rb") as stream:
+        header = stream.read(64)
+    if not header.startswith(b"age-encryption.org/v1"):
         raise SecureOutputError("source is not an age ciphertext")
+    if destination.is_symlink() or destination.exists():
+        raise SecureOutputError("decrypted destination must not already exist or be a symlink")
     destination.parent.mkdir(parents=True, exist_ok=True)
     try:
         _run([age_bin, "-d", "-i", str(identity_file), "-o", str(destination), str(source)])
@@ -119,7 +126,9 @@ def assert_ciphertext_only(upload_root: Path) -> dict[str, int]:
         if not path.is_file():
             continue
         if path.suffix == ".age":
-            if not path.read_bytes().startswith(b"age-encryption.org/v1"):
+            with path.open("rb") as stream:
+                header = stream.read(64)
+            if not header.startswith(b"age-encryption.org/v1"):
                 raise SecureOutputError(f"ciphertext file has invalid age header: {path.name}")
             encrypted += 1
         elif path.suffix == ".json":
@@ -134,8 +143,11 @@ def archive_frames(frame_paths: list[Path], destination: Path) -> dict[str, Any]
     import re
 
     destination = Path(destination)
+    if destination.is_symlink() or destination.exists():
+        raise SecureOutputError("frame archive destination must not already exist or be a symlink")
     destination.parent.mkdir(parents=True, exist_ok=True)
     seen = set()
+    total_bytes = 0
     files = []
     for raw in frame_paths:
         path = Path(raw)
@@ -144,6 +156,9 @@ def archive_frames(frame_paths: list[Path], destination: Path) -> dict[str, Any]
         if path.name in seen:
             raise SecureOutputError("duplicate frame in archive input")
         seen.add(path.name)
+        total_bytes += path.stat().st_size
+        if path.stat().st_size > 64 * 1024 * 1024 or total_bytes > 8 * 1024 * 1024 * 1024:
+            raise SecureOutputError("frame archive input exceeds the size limits")
         files.append(path)
     if not files:
         raise SecureOutputError("cannot create an empty frame archive")
@@ -168,9 +183,11 @@ def safe_extract_frame_archive(archive_path: Path, destination: Path, *, allowed
     destination = Path(destination)
     if archive_path.is_symlink() or not archive_path.is_file():
         raise SecureOutputError("frame archive must be a regular non-symlink file")
-    destination.mkdir(parents=True, exist_ok=True)
+    if archive_path.stat().st_size > max_total_bytes:
+        raise SecureOutputError("compressed frame archive exceeds the size limit")
     if destination.is_symlink():
         raise SecureOutputError("frame extraction directory must not be a symlink")
+    destination.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix="animolume-extract-", dir=destination.parent))
     receipts = []
     seen = set()
@@ -178,8 +195,8 @@ def safe_extract_frame_archive(archive_path: Path, destination: Path, *, allowed
     try:
         with tarfile.open(archive_path, mode="r:gz") as archive:
             members = archive.getmembers()
-            if not members:
-                raise SecureOutputError("frame archive is empty")
+            if not members or len(members) > 145:
+                raise SecureOutputError("frame archive member count is outside the permitted range")
             for member in members:
                 if member.isdir() and member.name == "frames":
                     continue
@@ -210,11 +227,11 @@ def safe_extract_frame_archive(archive_path: Path, destination: Path, *, allowed
                 if target.stat().st_size != member.size:
                     raise SecureOutputError("extracted frame size does not match archive metadata")
                 receipts.append({"frame": frame, "size_bytes": member.size, "sha256": _sha256(target)})
-        for receipt in receipts:
+        targets = [destination / f"frame_{receipt['frame']:04d}.png" for receipt in receipts]
+        if any(target.exists() or target.is_symlink() for target in targets):
+            raise SecureOutputError("frame archive would overwrite an existing frame")
+        for receipt, target in zip(receipts, targets):
             source = staging / f"frame_{receipt['frame']:04d}.png"
-            target = destination / source.name
-            if target.exists() or target.is_symlink():
-                raise SecureOutputError("frame archive would overwrite an existing frame")
             os.replace(source, target)
         return sorted(receipts, key=lambda item: item["frame"])
     finally:

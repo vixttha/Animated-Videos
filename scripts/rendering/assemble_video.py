@@ -70,10 +70,14 @@ def assemble_video(
     if profile not in PROFILE_SIZES:
         raise ValueError("unknown output profile")
     width, height = PROFILE_SIZES[profile]
-    frame_dir = Path(frame_dir).resolve()
-    output_path = Path(output_path).resolve()
-    if frame_dir.is_symlink() or not frame_dir.is_dir():
+    raw_frame_dir = Path(frame_dir)
+    output_path = Path(output_path)
+    if raw_frame_dir.is_symlink() or not raw_frame_dir.is_dir():
         raise ValueError("frame directory must be a real directory")
+    if output_path.is_symlink() or output_path.exists():
+        raise ValueError("video output path must not already exist or be a symlink")
+    frame_dir = raw_frame_dir.resolve()
+    output_path = output_path.resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="animolume-ppm-") as temporary:
         ppm_dir = Path(temporary)
@@ -98,7 +102,11 @@ def assemble_video(
     if not output_path.is_file() or output_path.stat().st_size == 0:
         raise ValueError("FFmpeg did not produce a nonempty video")
     import hashlib
-    digest = hashlib.sha256(output_path.read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with output_path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    digest = digest.hexdigest()
     return {**validated, "video_sha256": digest, "video_size_bytes": output_path.stat().st_size, "full_decode": "passed", "ppm_intermediates": "temporary_only", "frame_count_converted": len(png_hashes)}
 
 
