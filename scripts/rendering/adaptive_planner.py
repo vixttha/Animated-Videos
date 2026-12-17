@@ -39,7 +39,9 @@ def build_plan(
     samples = dict(timing_samples or {})
     if any(type(frame) is not int or frame < 1 for frame in samples):
         raise ValueError("timing sample frame IDs must be positive integers")
-    if any(not isinstance(seconds, (int, float)) or not math.isfinite(seconds) or seconds <= 0 for seconds in samples.values()):
+    if not set(samples).issubset(frames):
+        raise ValueError("timing samples must refer to planned frames")
+    if any(type(seconds) not in (int, float) or not math.isfinite(seconds) or seconds <= 0 for seconds in samples.values()):
         raise ValueError("frame timing samples must be finite positive seconds")
 
     if samples:

@@ -63,6 +63,7 @@ def encrypt_file(source: Path, destination: Path, recipient: str, *, age_bin: st
 
 
 def decrypt_file(source: Path, destination: Path, identity_file: Path, *, age_bin: str = "age") -> dict[str, Any]:
+    validate_identity(identity_file)
     source = Path(source)
     destination = Path(destination)
     if source.is_symlink() or not source.is_file():
@@ -234,6 +235,8 @@ def safe_extract_frame_archive(archive_path: Path, destination: Path, *, allowed
             source = staging / f"frame_{receipt['frame']:04d}.png"
             os.replace(source, target)
         return sorted(receipts, key=lambda item: item["frame"])
+    except (tarfile.TarError, OSError, EOFError) as exc:
+        raise SecureOutputError("frame archive is corrupt or unreadable") from exc
     finally:
         import shutil
         shutil.rmtree(staging, ignore_errors=True)
