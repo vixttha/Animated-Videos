@@ -133,6 +133,9 @@ def finalize_production(
             raise ValueError("render plan profile/engine mismatch")
         if render_plan.get("scene_spec_fingerprint_sha256") != scene_manifest.get("scene_spec_fingerprint_sha256"):
             raise ValueError("render plan scene fingerprint mismatch")
+        estimated_artifact_bytes = render_plan.get("estimated_artifact_bytes")
+        if type(estimated_artifact_bytes) is not int or estimated_artifact_bytes < 1 or estimated_artifact_bytes > 350 * 1024 * 1024:
+            raise ValueError("render plan exceeds the 350 MiB artifact budget")
         benchmark_total_seconds = render_plan.get("adaptive_estimate_seconds")
         if scene_manifest.get("film_id") != "AV-0001":
             raise ValueError("encrypted scene manifest is not AV-0001")
@@ -259,6 +262,9 @@ def finalize_production(
             subprocess.run(command, check=True, capture_output=True, text=True)
 
         final_inventory = scan_inventory(frames_dir, expected_frames, **fingerprints)
+        total_frame_bytes = sum(item["size_bytes"] for item in final_inventory["frames"])
+        if total_frame_bytes > 350 * 1024 * 1024:
+            raise ValueError("verified PNG frames exceed the 350 MiB project artifact budget")
         if final_inventory["missing_frames"] or final_inventory["invalid_frames"] or len(final_inventory["frames"]) != 144:
             raise ValueError("final frame inventory is incomplete or invalid after bounded recovery")
 
@@ -268,6 +274,8 @@ def finalize_production(
             ffmpeg_bin=ffmpeg_bin, ffprobe_bin=ffprobe_bin,
         )
         encrypted_receipt = encrypt_file(video_path, output_dir / "final.mp4.age", recipient)
+        if encrypted_receipt["size_bytes"] > 100 * 1024 * 1024:
+            raise ValueError("encrypted final video exceeds the 100 MiB artifact budget")
         report = {
             "schema_version": "1.0.0",
             "status": "validated_and_encrypted",

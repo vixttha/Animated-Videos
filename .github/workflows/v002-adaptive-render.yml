@@ -111,8 +111,15 @@ jobs:
           else:
               engine = "CYCLES"
               timing = cycles["frame_timings"]
-          samples = 16
-          samples = {int(frame): float(seconds) for frame, seconds in timing.items()}
+          if profile == "final":
+              frame_sizes = report["final_resolution_cpu_cycles_sample"]["frame_sizes_bytes"]
+          else:
+              frame_sizes = next(item for item in report["preview_engine_results"] if item["engine"] == engine)["frame_sizes_bytes"]
+          max_frame_bytes = max(int(size) for size in frame_sizes.values())
+          estimated_artifact_bytes = int(max_frame_bytes * 144 * 1.25)
+          if estimated_artifact_bytes > 350 * 1024 * 1024:
+              raise SystemExit(f"Estimated PNG frame archive exceeds the 350 MiB project artifact budget: {estimated_artifact_bytes}")
+          timing = {int(frame): float(seconds) for frame, seconds in timing.items()}
           plan = build_plan(list(range(1, 145)), samples, max_runners=8, github_concurrency_limit=20, target_job_seconds=2400, job_timeout_seconds=19800)
           matrix = {"include": [
               {"worker_id": chunk["worker_id"], "frames": ",".join(str(frame) for frame in chunk["frames"])}
@@ -169,6 +176,22 @@ jobs:
               "adaptive_estimate_seconds": estimate,
           }, indent=2, sort_keys=True) + "\n")
           from scripts.rendering.secure_output import assert_ciphertext_only
+          if estimate <= 0:
+              raise SystemExit("Benchmark estimate must be positive")
+          selected_sizes = report["final_resolution_cpu_cycles_sample"]["frame_sizes_bytes"] if profile == "final" else selected["frame_sizes_bytes"]
+          estimated_bytes = int(max(int(value) for value in selected_sizes.values()) * 144 * 1.25)
+          if estimated_bytes > 350 * 1024 * 1024:
+              raise SystemExit("Render plan exceeds the 350 MiB encrypted frame artifact budget")
+          pathlib.Path(sys.argv[2]).write_text(json.dumps({
+              "schema_version": "1.0.0",
+              "profile": profile,
+              "scene_spec_fingerprint_sha256": report["scene_spec_fingerprint_sha256"],
+              "benchmark_status": report["status"],
+              "selected_engine": engine,
+              "selected_samples": 16,
+              "adaptive_estimate_seconds": estimate,
+              "estimated_artifact_bytes": estimated_bytes,
+          }, indent=2, sort_keys=True) + "\\n")
           assert_ciphertext_only(pathlib.Path(sys.argv[2]).parent)
           PY
       - name: Upload encrypted scene bundle and sanitized plan
@@ -283,6 +306,9 @@ jobs:
           upload = root / "chunk-upload"
           worker = os.environ["WORKER_ID"]
           encrypted = upload / f"chunk-{worker}.tar.age"
+          archive_info = archive_frames(paths, archive)
+          if archive_info["archive_size_bytes"] > 180 * 1024 * 1024:
+              raise SystemExit("Encrypted chunk exceeds the 180 MiB per-worker artifact budget")
           encrypt_file(archive, encrypted, os.environ["RECIPIENT"])
           timing = json.loads((root / "chunk-timing.json").read_text())
           receipt = {
