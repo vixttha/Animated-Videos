@@ -32,6 +32,9 @@ def inspect_frame(path: Path, frame_number: int, expected_size: tuple[int, int])
     expected_name = f"frame_{frame_number:04d}.png"
     if path.name != expected_name:
         raise ValueError(f"frame filename mismatch: expected {expected_name}")
+    size_bytes = path.stat().st_size
+    if size_bytes < 64 or size_bytes > 64 * 1024 * 1024:
+        raise ValueError("frame PNG size is outside the 64 MiB safety bound")
     data = path.read_bytes()
     width, height, pixels = decode_png_rgb8(data, expected_size=expected_size)
     return {
@@ -63,6 +66,10 @@ def scan_inventory(
         raise ValueError("output directory must be a real directory")
     if len(expected_frames) != len(set(expected_frames)) or any(type(frame) is not int or frame < 1 for frame in expected_frames):
         raise ValueError("expected frames must be unique positive integers")
+    expected_names = {f"frame_{frame:04d}.png" for frame in expected_frames}
+    unexpected = sorted(item.name for item in root.iterdir() if item.name not in expected_names)
+    if unexpected:
+        raise ValueError(f"frame output directory contains unexpected entries: {unexpected}")
     records = []
     missing = []
     invalid = []
