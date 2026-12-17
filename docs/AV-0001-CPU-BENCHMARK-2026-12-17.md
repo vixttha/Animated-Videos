@@ -5,29 +5,29 @@
 ## Provenance
 
 - Repository: vixttha/Animolume-Studio
-- Benchmark workflow run: https://github.com/vixttha/Animolume-Studio/actions/runs/49985443206
-- Benchmark job: 154076430874 — passed
-- Fresh-runner reproduction job: 154077777231 — passed
-- Full preview finalizer job: 154077777343 — passed
-- Sanitized benchmark report artifact: 17084572667
-- Sanitized preview finalizer report artifact: 17085508398
-- Benchmark workflow candidate commit: 61739d019cb3526c3e69c4064318728415c7fe84
-- Scene specification fingerprint: e8c1d1e2a52e64a7f7e84b58cf2e3e0a74d9817f8df8509b9c0f2d9b7df2a1b8
+- Benchmark workflow run: https://github.com/vixttha/Animolume-Studio/actions/runs/49988445181
+- Benchmark job: 154086010270 — passed
+- Fresh-runner reproduction job: 154087388891 — passed
+- Full preview finalizer job: 154087388859 — in progress at record update
+- Sanitized benchmark report artifact: 17084804226
+- Sanitized preview finalizer report artifact: 17086208586 (clean-runner reproduction report)
+- Benchmark workflow candidate commit: 507fba61f0369ffc314e5d1309818eb8af6c155d
+- Scene specification fingerprint: 1c295a8b6a152aa4f01d6ce5785ecb35b98579c2f9990279b39b1010253522e5
 - Blender: 5.2.5 LTS
 - Blender archive SHA-256: 6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204
 - Runner: Ubuntu 24.04 standard public GitHub-hosted runner, x86_64, 4 vCPU, 15,701 MiB reported total memory
 - Creative files uploaded by the benchmark: no; only a sanitized report artifact was uploaded
 
-The benchmark and fresh-runner sample reproduction jobs passed. The full preview finalizer also passed: 144 frames, 6.0-second MPEG-4 video, injected corruptions at frames 5/72/144 selectively recovered, full video decode passed, encrypted output round-trip passed and plaintext creative uploads remained zero.
+The benchmark and fresh-runner sample reproduction jobs passed. The fresh-runner report recorded perceptual-hash Hamming distance zero for all nine sampled frames; exact PNG hashes were not byte-identical. The full preview finalizer from the previous candidate passed; the corrected preview-output-name rerun is currently in progress.
 
 ## Measured CPU results
 
 | Profile | Resolution | Engine | Samples | Denoising | Frames sampled | Mean per-frame | Estimated 144-frame time |
 |---|---:|---|---:|---|---:|---:|---:|
-| Preview | 640×360 | Cycles CPU | 16 | Off | 6 | 3.3548 s | 483.091 s (8.05 min) |
-| Final benchmark | 1920×1080 | Cycles CPU | 16 | OpenImageDenoise on | 3 | 39.4224 s | 5,676.83 s (94.61 min) |
+| Preview | 640×360 | Cycles CPU | 16 | Off | 6 | 2.9386 s | 423.156 s (7.05 min) |
+| Final benchmark | 1920×1080 | Cycles CPU | 16 | OpenImageDenoise on | 3 | 41.8498 s | 6,026.371 s (100.44 min) |
 
-Final-resolution sample frames were 72, 84 and 96. Their measured frame times were approximately 39.19–39.59 seconds. The size-aware adaptive plan assigned three workers, 48 frames each, with a conservative estimated 1,892.203 seconds (31.54 minutes) for the slowest chunk.
+Final-resolution sample frames were 72, 84 and 96. Their measured frame times were approximately 41.46–42.13 seconds. The size-aware adaptive plan assigned three workers, 48 frames each, with a conservative estimated 2,014.406 seconds (33.57 minutes) for the slowest chunk.
 
 Eevee Next was attempted but unavailable in this headless runner. Cycles CPU is therefore the verified engine for AV-0001 on this runner class.
 
@@ -37,23 +37,23 @@ Eevee Next was attempted but unavailable in this headless runner. Cycles CPU is 
 
 The measured PNG sample sizes were:
 
-- Frame 72: 1,139,443 bytes.
-- Frame 84: 1,138,540 bytes.
-- Frame 96: 1,143,954 bytes.
+- Frame 72: 1,129,728 bytes.
+- Frame 84: 1,129,584 bytes.
+- Frame 96: 1,135,145 bytes.
 
 Using the maximum measured frame size for all 144 frames gives:
 
-- Estimated frame set: 164,729,376 bytes (157.07 MiB).
+- Estimated frame set: 163,460,880 bytes (155.89 MiB).
 - Project artifact budget: 482,344,960 bytes (460 MiB).
 - Storage result: **PASS**, with substantial headroom.
 - Adaptive plan: 3 workers × 48 frames.
-- Conservative estimated chunk size: 54,909,792 bytes per worker.
+- Conservative estimated chunk size: 54,486,960 bytes per worker.
 
 The earlier non-denoised 1080p sample produced a conservative estimate above the project budget. Enabling OpenImageDenoise for the final benchmark profile reduced the estimated frame-set storage by approximately 70% while retaining 16 samples. The denoising setting is included in the scene manifest, worker receipt and settings fingerprint.
 
 ### 640×360 preview profile
 
-The largest measured preview PNG was 437,434 bytes. A conservative maximum-frame-size extrapolation for 144 frames is 62,990,496 bytes (60.07 MiB), below the project budget.
+The largest measured preview PNG was 441,869 bytes. A conservative maximum-frame-size extrapolation for 144 frames is 63,629,136 bytes (60.68 MiB), below the project budget. The size-aware preview plan uses one worker and estimates 423.156 seconds.
 
 The benchmark report's preview adaptive-plan byte fields were initially generated without frame-size samples. The implementation has since been corrected to use the measured maximum preview-frame size and the same 240 MiB per-worker ceiling. The preview timing and frame-size samples above remain valid; a rerun is required to publish the corrected plan fields in a new report.
 
@@ -77,7 +77,7 @@ A separate fresh standard runner re-authored the same pinned AV-0001 scene and r
 - Sanitized benchmark/reproduction receipts can be produced without uploading creative files.
 
 **Not yet proven:**
-- Re-running the full 144-frame preview finalizer against the corrected preview.mp4.age output name, including selective on-disk corruption recovery, FFmpeg assembly, full decode and encrypted upload.
+- Completing the current corrected-candidate full 144-frame preview finalizer against preview.mp4.age, including selective on-disk corruption recovery, FFmpeg assembly, full decode and encrypted upload.
 - Completion of the full 144-frame 1080p final film.
 - Artistic acceptance of the resulting film.
 - Byte-identical PNG output across independent runner hosts.
