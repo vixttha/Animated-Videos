@@ -123,6 +123,8 @@ def finalize_production(
 ) -> dict:
     if profile not in {"preview", "final"}:
         raise ValueError("profile must be preview or final")
+    if os.environ.get("GITHUB_ACTIONS") == "true" and profile == "final":
+        raise ValueError("full 1080p film production is blocked on GitHub-hosted Actions; use the final profile only for bounded software benchmarks")
     if engine not in {"CYCLES", "BLENDER_EEVEE_NEXT"}:
         raise ValueError("unsupported render engine")
     if type(samples) is not int or samples < 1 or samples > 256:
@@ -331,12 +333,13 @@ def finalize_production(
         if final_inventory["missing_frames"] or final_inventory["invalid_frames"] or len(final_inventory["frames"]) != 144:
             raise ValueError("final frame inventory is incomplete or invalid after bounded recovery")
 
-        video_path = work / "final.mp4"
+        video_name = "preview.mp4" if profile == "preview" else "final.mp4"
+        video_path = work / video_name
         video_receipt = assemble_video(
             frames_dir, video_path, profile,
             ffmpeg_bin=ffmpeg_bin, ffprobe_bin=ffprobe_bin,
         )
-        encrypted_receipt = encrypt_file(video_path, output_dir / "final.mp4.age", recipient)
+        encrypted_receipt = encrypt_file(video_path, output_dir / f"{video_name}.age", recipient)
         if encrypted_receipt["size_bytes"] > 20 * 1024 * 1024:
             raise ValueError("encrypted final video exceeds the 20 MiB artifact budget")
         report = {

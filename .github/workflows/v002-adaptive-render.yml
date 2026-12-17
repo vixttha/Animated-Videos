@@ -1,4 +1,4 @@
-name: V20 v0.0.0.2 — AV-0001 Adaptive Production
+name: V20 v0.0.0.2 — GitHub-Native Adaptive Preview Acceptance
 
 "on":
   workflow_dispatch:
@@ -7,20 +7,10 @@ name: V20 v0.0.0.2 — AV-0001 Adaptive Production
         description: "AV-0001 output profile"
         required: true
         type: choice
-        options: [preview, final]
+        options: [preview]
         default: preview
       owner_run_authorized:
         description: "Explicitly authorize this one AV-0001 first-party acceptance render."
-        required: true
-        type: boolean
-        default: false
-      final_render_authorized:
-        description: "For the 1080p final profile only, explicitly authorize a complete final-resolution render."
-        required: true
-        type: boolean
-        default: false
-      rights_clearance_confirmed:
-        description: "For the 1080p final profile only, confirm AV-LAW-001 rights clearance has been resolved."
         required: true
         type: boolean
         default: false
@@ -55,24 +45,18 @@ jobs:
       ANIMO_OUTPUT_AGE_IDENTITY: ${{ secrets.ANIMO_OUTPUT_AGE_IDENTITY }}
       PROFILE: ${{ inputs.profile }}
       OWNER_RUN_AUTHORIZED: ${{ inputs.owner_run_authorized }}
-      FINAL_RENDER_AUTHORIZED: ${{ inputs.final_render_authorized }}
-      RIGHTS_CLEARANCE_CONFIRMED: ${{ inputs.rights_clearance_confirmed }}
       SHARED_STORAGE_HEADROOM_CONFIRMED: ${{ inputs.shared_storage_headroom_confirmed }}
     steps:
-      - name: Require explicit owner authorization and final-rights gate
+      - name: Require owner authorization and block full film production on Actions
         shell: bash
         run: |
           set -euo pipefail
           if [[ "${OWNER_RUN_AUTHORIZED}" != "true" ]]; then
-            echo "::error::Owner must explicitly authorize this AV-0001 acceptance render."
+            echo "::error::Owner must explicitly authorize this AV-0001 preview acceptance render."
             exit 78
           fi
-          if [[ "${PROFILE}" == "final" && "${FINAL_RENDER_AUTHORIZED}" != "true" ]]; then
-            echo "::error::The 1080p final profile requires separate explicit owner authorization."
-            exit 78
-          fi
-          if [[ "${PROFILE}" == "final" && "${RIGHTS_CLEARANCE_CONFIRMED}" != "true" ]]; then
-            echo "::error::The 1080p final profile remains blocked until AV-LAW-001 rights clearance is resolved."
+          if [[ "${PROFILE}" != "preview" ]]; then
+            echo "::error::GitHub-hosted Actions is limited to software acceptance testing; full 1080p film production is blocked."
             exit 78
           fi
       - name: Require owner confirmation of account-wide shared storage headroom
@@ -491,10 +475,10 @@ jobs:
             --profile "$PROFILE" --engine "$ENGINE" --samples "$SAMPLES" \
             --blender "$BLENDER_BIN" --ffmpeg "$FFMPEG_BIN" --ffprobe "$FFPROBE_BIN" \
             --max-recovery-frames 144 --max-recovery-seconds 18000
-      - name: Upload encrypted final video and sanitized report only
+      - name: Upload encrypted preview and sanitized report only
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
-          name: av0001-final-encrypted
+          name: av0001-preview-encrypted
           path: ${{ runner.temp }}/final-upload/*
           if-no-files-found: error
           retention-days: 1

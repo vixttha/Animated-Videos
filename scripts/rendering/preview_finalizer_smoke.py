@@ -168,7 +168,7 @@ def run_preview_finalizer_smoke(
         # Verify the encrypted delivery can be recovered byte-for-byte with
         # the ephemeral test identity; keep the decrypted copy inside temp.
         restored_video = work / "restored-final.mp4"
-        decrypt_file(final_upload / "final.mp4.age", restored_video, identity)
+        decrypt_file(final_upload / "preview.mp4.age", restored_video, identity)
         if _sha256(restored_video) != report["video"]["video_sha256"]:
             raise ValueError("encrypted final MP4 failed its authenticated round-trip hash check")
 
