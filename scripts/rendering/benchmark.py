@@ -34,7 +34,16 @@ def _memory_total_mib() -> int | None:
     return None
 
 
+def parse_frame_list(value: str) -> list[int]:
+    frames = [int(part.strip()) for part in value.split(",") if part.strip()]
+    if not frames or len(frames) != len(set(frames)) or any(frame < 1 or frame > 144 for frame in frames):
+        raise ValueError("benchmark frame list must contain unique frames from 1 through 144")
+    return frames
+
+
 def run_benchmark(blender: str, output_root: Path, *, preview_frames: str = "1,36,72,84,96,144", final_frames: str = "72,84,96") -> dict:
+    preview_frame_numbers = parse_frame_list(preview_frames)
+    final_frame_numbers = parse_frame_list(final_frames)
     output_root = Path(output_root).resolve()
     output_root.mkdir(parents=True, exist_ok=True)
     report_path = output_root / "benchmark-report.json"
