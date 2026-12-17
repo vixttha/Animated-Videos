@@ -1,0 +1,73 @@
+name: V20 v0.0.0.1 — Production Contract
+
+"on":
+  push:
+    branches: [development/v0.0.0.1]
+    paths:
+      - 'schemas/production/**'
+      - 'production/jobs/**'
+      - 'scripts/production/**'
+      - 'tests/production/**'
+      - '.github/workflows/v001-production-contract.yml'
+      - 'docs/V0.0.0.1-*.md'
+      - 'LICENSE.md'
+      - 'README.md'
+      - 'SHA256SUMS.txt'
+  pull_request:
+    branches: [Production-Pipeline]
+    paths:
+      - 'schemas/production/**'
+      - 'production/jobs/**'
+      - 'scripts/production/**'
+      - 'tests/production/**'
+      - '.github/workflows/v001-production-contract.yml'
+      - 'docs/V0.0.0.1-*.md'
+      - 'LICENSE.md'
+      - 'README.md'
+      - 'SHA256SUMS.txt'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v20-v001-production-contract-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate-and-plan:
+    name: Validate contract and deterministic dry-run plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up pinned Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: 3.12.16
+      - name: Compile production contract and tests
+        run: python -m compileall -q scripts/production tests/production
+      - name: Run synthetic contract regression suite
+        run: python -m unittest discover -s tests/production -p 'test_*.py' -v
+      - name: Validate the pinned AV-0001 job
+        run: python scripts/production/job_contract.py validate
+      - name: Prove both profile plans are deterministic and non-executing
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/production/job_contract.py plan --profile both > "$RUNNER_TEMP/plan-one.json"
+          python scripts/production/job_contract.py plan --profile both > "$RUNNER_TEMP/plan-two.json"
+          cmp "$RUNNER_TEMP/plan-one.json" "$RUNNER_TEMP/plan-two.json"
+          python - "$RUNNER_TEMP/plan-one.json" <<'PY'
+          import json
+          import sys
+          plan = json.load(open(sys.argv[1], encoding="utf-8"))
+          assert len(plan["plans"]) == 2
+          assert all(item["frame_count"] == 144 for item in plan["plans"])
+          assert plan["execution_gate"]["dispatch_allowed"] is False
+          assert plan["execution_gate"]["render_commands_emitted"] is False
+          assert plan["execution_gate"]["creative_compute_started"] is False
+          print("Both 144-frame profiles are deterministic dry-run plans; dispatch remains blocked.")
+          PY
