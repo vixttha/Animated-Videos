@@ -131,6 +131,10 @@ def finalize_production(
         render_plan = _read_json(raw_render_plan)
         if render_plan.get("profile") != profile or render_plan.get("selected_engine") != engine:
             raise ValueError("render plan profile/engine mismatch")
+        if render_plan.get("benchmark_status") != "benchmark_completed":
+            raise ValueError("render plan must be based on a completed real-runner benchmark")
+        if render_plan.get("selected_samples") != samples:
+            raise ValueError("render plan sample count mismatch")
         if render_plan.get("scene_spec_fingerprint_sha256") != scene_manifest.get("scene_spec_fingerprint_sha256"):
             raise ValueError("render plan scene fingerprint mismatch")
         estimated_artifact_bytes = render_plan.get("estimated_artifact_bytes")
@@ -331,6 +335,7 @@ def main() -> int:
     parser.add_argument("--scene-encrypted", type=Path, required=True)
     parser.add_argument("--scene-manifest-encrypted", type=Path, required=True)
     parser.add_argument("--chunks-dir", type=Path, required=True)
+    parser.add_argument("--render-plan", type=Path, required=True)
     parser.add_argument("--identity", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--profile", choices=("preview", "final"), required=True)
