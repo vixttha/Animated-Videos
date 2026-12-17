@@ -608,7 +608,7 @@ def build_scene(profile: str, output: Path, manifest_path: Path, engine: str = "
             "samples": samples if engine == "CYCLES" else None,
             "cycles_seed": spec["render_defaults"]["cycles_seed"],
             "adaptive_sampling": spec["render_defaults"]["adaptive_sampling"],
-            "denoising": spec["render_defaults"]["denoising"],
+            "denoising": spec["render_defaults"]["denoising"] if engine == "CYCLES" else None,
             "threads_mode": spec["render_defaults"]["threads_mode"],
             "color_management": spec["render_defaults"]["color_management"],
             "png_compression": spec["render_defaults"]["png_compression"],

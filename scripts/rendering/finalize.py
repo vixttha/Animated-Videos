@@ -55,6 +55,12 @@ def _load_worker_receipts(chunks_dir: Path) -> dict[str, dict]:
         frames = value.get("frames")
         if not isinstance(worker_id, str) or re.fullmatch(r"worker-[0-9]{2}", worker_id) is None or path.name != f"receipt-{worker_id}.json" or type(frames) is not list:
             raise ValueError("worker receipt identity, filename or frame list is invalid")
+        receipt_engine = value.get("engine")
+        receipt_denoising = value.get("denoising")
+        if receipt_engine == "CYCLES" and type(receipt_denoising) is not bool:
+            raise ValueError("Cycles worker receipt must declare its denoising setting")
+        if receipt_engine != "CYCLES" and receipt_denoising is not None:
+            raise ValueError("non-Cycles worker receipt must not declare Cycles denoising")
         if any(type(frame) is not int or not 1 <= frame <= 144 for frame in frames):
             raise ValueError("worker receipt contains an out-of-range or non-integer frame")
         if len(frames) != len(set(frames)):
@@ -167,6 +173,9 @@ def finalize_production(
             raise ValueError("render plan must be based on a completed real-runner benchmark")
         if render_plan.get("selected_samples") != samples:
             raise ValueError("render plan sample count mismatch")
+        expected_denoising = (profile == "final") if engine == "CYCLES" else None
+        if render_plan.get("denoising") is not expected_denoising:
+            raise ValueError("render plan denoising setting mismatch")
         if render_plan.get("scene_spec_fingerprint_sha256") != scene_manifest.get("scene_spec_fingerprint_sha256"):
             raise ValueError("render plan scene fingerprint mismatch")
         estimated_artifact_bytes = render_plan.get("estimated_artifact_bytes")
@@ -194,7 +203,7 @@ def finalize_production(
             raise ValueError("scene PNG compression must use the verified lossless storage profile")
         if render_settings.get("cycles_seed") != 41 or render_settings.get("adaptive_sampling") is not False:
             raise ValueError("scene Cycles seed/adaptive sampling settings mismatch")
-        if render_settings.get("denoising") is not False or render_settings.get("threads_mode") != "AUTO":
+        if render_settings.get("denoising") is not expected_denoising or render_settings.get("threads_mode") != "AUTO":
             raise ValueError("scene denoising/thread settings mismatch")
         if render_settings.get("transparent") is not False or render_settings.get("color_management") != "Standard":
             raise ValueError("scene transparency/color-management settings mismatch")
@@ -213,6 +222,7 @@ def finalize_production(
         expected_size = (640, 360) if profile == "preview" else (1920, 1080)
         settings_fingerprint = build_settings_fingerprint(
             profile, engine, samples, scene_manifest.get("blender_version", ""),
+            denoising=expected_denoising,
         )
 
         receipts = _load_worker_receipts(chunks_dir)
@@ -222,6 +232,8 @@ def finalize_production(
                 raise ValueError("worker receipt render profile/engine mismatch")
             if receipt.get("samples") != (samples if engine == "CYCLES" else None):
                 raise ValueError("worker receipt render sample count mismatch")
+            if receipt.get("denoising") is not expected_denoising:
+                raise ValueError("worker receipt denoising setting mismatch")
             if receipt.get("job_fingerprint") != job["job_fingerprint"]:
                 raise ValueError("worker receipt job fingerprint mismatch")
             if receipt.get("scene_fingerprint_sha256") != scene_fingerprint:
@@ -307,6 +319,7 @@ def finalize_production(
                 "--scene", str(scene_path), "--output-dir", str(frames_dir),
                 "--frames", ",".join(str(frame) for frame in retry_frames),
                 "--profile", profile, "--engine", engine, "--samples", str(samples),
+                "--denoising" if expected_denoising is True else "--no-denoising",
                 "--replace-existing", "--timing-report", str(recovery_timing),
             ]
             subprocess.run(command, check=True, capture_output=True, text=True)

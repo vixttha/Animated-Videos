@@ -105,6 +105,7 @@ def run_preview_finalizer_smoke(
             "engine": "CYCLES",
             "profile": "preview",
             "samples": 16,
+            "denoising": False,
             "job_fingerprint": job_fp,
             "scene_fingerprint_sha256": scene_fp,
             "settings_fingerprint_sha256": settings_fp,
@@ -134,6 +135,7 @@ def run_preview_finalizer_smoke(
             "benchmark_status": benchmark["status"],
             "selected_engine": "CYCLES",
             "selected_samples": 16,
+            "denoising": False,
             "adaptive_estimate_seconds": estimate,
             "estimated_artifact_bytes": estimated_artifact_bytes,
         }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
