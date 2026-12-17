@@ -1,0 +1,79 @@
+name: V20 v0.0.0.2 — AV-0001 Public Runner CPU Benchmark
+
+"on":
+  push:
+    branches: [development/v0.0.0.2]
+    paths:
+      - 'scripts/rendering/**'
+      - '.github/workflows/v002-render-benchmark.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: v20-v002-av0001-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    name: AV-0001 Eevee/Cycles CPU benchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Set up pinned Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: 3.12.16
+      - name: Record standard runner resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Runner: $RUNNER_OS / $RUNNER_ARCH / $ImageOS / $ImageVersion"
+          nproc
+          free -h
+          df -h "$RUNNER_TEMP"
+      - name: Download and verify Blender 5.2.5
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://download.blender.org/release/Blender5.2/blender-5.2.5-linux-x64.tar.xz"
+          curl --fail --location --silent --show-error "$URL" -o "$RUNNER_TEMP/blender.tar.xz"
+          echo "6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204  $RUNNER_TEMP/blender.tar.xz" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/blender"
+          tar -xf "$RUNNER_TEMP/blender.tar.xz" -C "$RUNNER_TEMP/blender" --strip-components=1
+          "$RUNNER_TEMP/blender/blender" --version | head -n 3
+          echo "BLENDER_BIN=$RUNNER_TEMP/blender/blender" >> "$GITHUB_ENV"
+      - name: Author AV-0001 and benchmark real CPU frames
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/rendering/benchmark.py --blender "$BLENDER_BIN" --output-root "$RUNNER_TEMP/benchmark"
+          python - "$RUNNER_TEMP/benchmark/benchmark-report.json" <<'PY'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          assert report["status"] == "benchmark_completed"
+          assert report["creative_files_uploaded"] is False
+          assert report["blender"]["version"].startswith("5.2.5")
+          assert report["final_resolution_cpu_cycles_sample"]["frames_tested"] == 3
+          assert report["final_resolution_cpu_cycles_sample"]["estimated_full_final_seconds"] > 0
+          print(json.dumps({
+              "status": report["status"],
+              "runner": report["runner"],
+              "preview_engines": [{"engine": x["engine"], "status": x["status"]} for x in report["preview_engine_results"]],
+              "final_estimated_seconds": report["final_resolution_cpu_cycles_sample"]["estimated_full_final_seconds"],
+              "creative_files_uploaded": report["creative_files_uploaded"],
+          }, sort_keys=True))
+          PY
+      - name: Upload sanitized benchmark report only
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: av0001-cpu-benchmark-report
+          path: ${{ runner.temp }}/benchmark/benchmark-report.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 6

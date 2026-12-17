@@ -61,9 +61,9 @@ class AssembleVideoTests(unittest.TestCase):
         }
         self.assertTrue(validate_probe(probe, "preview")["valid"])
 
-    def test_ffmpeg_command_uses_exact_numbered_png_sequence(self):
+    def test_ffmpeg_command_uses_exact_numbered_ppm_sequence(self):
         command = build_ffmpeg_command("ffmpeg", Path("/tmp/frames"), Path("/tmp/output.mp4"), "final")
-        self.assertIn("/tmp/frames/frame_%04d.png", command)
+        self.assertIn("/tmp/frames/frame_%04d.ppm", command)
         self.assertIn("24", command)
         self.assertEqual(command[-1], "/tmp/output.mp4")
 

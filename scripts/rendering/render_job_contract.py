@@ -66,6 +66,11 @@ def _sha(value: Any, label: str, length: int = 40) -> None:
     _require(type(value) is str and len(value) == length and all(c in "0123456789abcdef" for c in value), f"{label} must be lowercase SHA-{length * 4}")
 
 
+def load_job(path: Path = DEFAULT_JOB) -> dict[str, Any]:
+    """Load the immutable versioned render-job manifest without mutating it."""
+    return load_json(path)
+
+
 def validate_job(job: dict[str, Any]) -> dict[str, Any]:
     expected_top = {
         "schema_version", "job_id", "film", "timeline", "profiles", "dependencies",
