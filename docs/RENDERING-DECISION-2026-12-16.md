@@ -96,7 +96,13 @@ The repository is public; workflow artifacts are not treated as private.
 - Upload only ciphertext and allow-listed sanitized JSON reports.
 - Public Actions artifacts are temporary, not a permanent creative archive. The preview workflow uses short retention.
 
-## 7. Preserved boundaries and current status
+## 7. GitHub Actions policy basis
+
+GitHub's Additional Product Terms for Actions include a "Use for Development and Testing" clause stating that Actions may only be accessed and used to develop and test applications. They also restrict hosted-runner activity unrelated to the production, testing, deployment or publication of the associated software project, and allow GitHub to restrict excessive public-runner usage. This project therefore treats the complete 640×360 preview as an acceptance test of Animolume Studio's own rendering software. It does not treat a complete 1080p creative film as software CI. The full final-film render remains disabled on GitHub-hosted Actions.
+
+Official source: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#actions
+
+## 8. Preserved boundaries and current status
 
 - G1 remains accepted and frozen.
 - V20 v0.0.0.1 remains integrated in `Production-Pipeline`.
