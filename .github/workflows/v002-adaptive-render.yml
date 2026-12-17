@@ -313,6 +313,9 @@ jobs:
           upload = root / "chunk-upload"
           worker = os.environ["WORKER_ID"]
           encrypted = upload / f"chunk-{worker}.tar.age"
+          raw_frame_bytes = sum(path.stat().st_size for path in paths)
+          if raw_frame_bytes > 240 * 1024 * 1024:
+              raise SystemExit("Raw frame chunk exceeds the 240 MiB per-worker artifact budget")
           archive_info = archive_frames(paths, archive)
           if archive_info["archive_size_bytes"] > 240 * 1024 * 1024:
               raise SystemExit("Frame chunk exceeds the 240 MiB per-worker artifact budget")

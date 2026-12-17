@@ -39,8 +39,8 @@ def _load_worker_receipts(chunks_dir: Path) -> dict[str, dict]:
         value = _read_json(path)
         worker_id = value.get("worker_id")
         frames = value.get("frames")
-        if not isinstance(worker_id, str) or not worker_id.startswith("worker-") or type(frames) is not list:
-            raise ValueError("worker receipt identity or frame list is invalid")
+        if not isinstance(worker_id, str) or re.fullmatch(r"worker-[0-9]{2}", worker_id) is None or path.name != f"receipt-{worker_id}.json" or type(frames) is not list:
+            raise ValueError("worker receipt identity, filename or frame list is invalid")
         if len(frames) != len(set(frames)) or any(type(frame) is not int or not 1 <= frame <= 144 for frame in frames):
             raise ValueError("worker receipt contains duplicate or out-of-range frames")
         if worker_id in receipts:
@@ -202,14 +202,17 @@ def finalize_production(
         archive_receipts = []
         for worker_id, receipt in sorted(receipts.items()):
             archive = Path(chunks_dir) / f"chunk-{worker_id}.tar.age"
-            if archive.is_symlink() or not archive.is_file():
+            if archive.is_symlink() or not archive.is_file() or archive.stat().st_size > 240 * 1024 * 1024:
                 archive_receipts.append({"worker_id": worker_id, "frames": sorted(receipt["frames"]), "frame_count": 0, "archive_verified": False})
                 continue
             tar_path = work / f"{worker_id}.tar.gz"
             extracted = []
             try:
                 decrypt_file(archive, tar_path, identity)
-                extracted = safe_extract_frame_archive(tar_path, frames_dir, allowed_frames=set(receipt["frames"]))
+                extracted = safe_extract_frame_archive(
+                    tar_path, frames_dir, allowed_frames=set(receipt["frames"]),
+                    max_total_bytes=240 * 1024 * 1024,
+                )
                 expected_hashes = receipt.get("frame_sha256", {})
                 if {item["frame"] for item in extracted} != set(receipt["frames"]):
                     raise SecureOutputError("frame archive does not match worker frame assignment")

@@ -22,6 +22,32 @@ class FinalizerCliContractTests(unittest.TestCase):
         self.assertEqual(raised.exception.code, 0)
         self.assertIn("--render-plan", output.getvalue())
 
+    def test_worker_receipt_identity_is_restricted_and_matches_filename(self):
+        import json
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            unsafe = root / "receipt-worker-01.json"
+            unsafe.write_text(json.dumps({
+                "worker_id": "worker-../../outside",
+                "frames": [1],
+                "frame_sha256": {"1": "a" * 64},
+                "frame_count": 1,
+            }))
+            with self.assertRaisesRegex(ValueError, "identity"):
+                finalize._load_worker_receipts(root)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            mismatch = root / "receipt-worker-01.json"
+            mismatch.write_text(json.dumps({
+                "worker_id": "worker-02",
+                "frames": [1],
+                "frame_sha256": {"1": "a" * 64},
+                "frame_count": 1,
+            }))
+            with self.assertRaisesRegex(ValueError, "identity"):
+                finalize._load_worker_receipts(root)
+
     def test_finalizer_requires_a_real_benchmark_and_matching_samples(self):
         source = (ROOT / "scripts/rendering/finalize.py").read_text(encoding="utf-8")
         self.assertIn('render_plan.get("benchmark_status") != "benchmark_completed"', source)
