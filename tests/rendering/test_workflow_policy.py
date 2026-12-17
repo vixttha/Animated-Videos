@@ -66,6 +66,13 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertLess(upload, deletion)
         self.assertRegex(workflow, r"assemble:[\s\S]*?permissions:\n      contents: read\n      actions: write")
 
+    def test_production_dispatch_requires_owner_authorization_and_final_rights_gate(self):
+        workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
+        for name in ("owner_run_authorized", "final_render_authorized", "rights_clearance_confirmed"):
+            self.assertIn(name + ":\n        description:", workflow)
+            self.assertIn("$" + "{{ inputs." + name + " }}", workflow)
+        self.assertIn("The 1080p final profile remains blocked until AV-LAW-001 rights clearance is resolved.", workflow)
+
     def test_production_dispatch_requires_owner_shared_storage_confirmation(self):
         workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
         self.assertIn("shared_storage_headroom_confirmed:", workflow)

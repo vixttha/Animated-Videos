@@ -9,6 +9,21 @@ name: V20 v0.0.0.2 — AV-0001 Adaptive Production
         type: choice
         options: [preview, final]
         default: preview
+      owner_run_authorized:
+        description: "Explicitly authorize this one AV-0001 first-party acceptance render."
+        required: true
+        type: boolean
+        default: false
+      final_render_authorized:
+        description: "For the 1080p final profile only, explicitly authorize a complete final-resolution render."
+        required: true
+        type: boolean
+        default: false
+      rights_clearance_confirmed:
+        description: "For the 1080p final profile only, confirm AV-LAW-001 rights clearance has been resolved."
+        required: true
+        type: boolean
+        default: false
       shared_storage_headroom_confirmed:
         description: "Confirm that account-wide GitHub Actions artifact and private Packages storage leaves enough shared quota for this run."
         required: true
@@ -39,8 +54,27 @@ jobs:
     env:
       ANIMO_OUTPUT_AGE_IDENTITY: ${{ secrets.ANIMO_OUTPUT_AGE_IDENTITY }}
       PROFILE: ${{ inputs.profile }}
+      OWNER_RUN_AUTHORIZED: ${{ inputs.owner_run_authorized }}
+      FINAL_RENDER_AUTHORIZED: ${{ inputs.final_render_authorized }}
+      RIGHTS_CLEARANCE_CONFIRMED: ${{ inputs.rights_clearance_confirmed }}
       SHARED_STORAGE_HEADROOM_CONFIRMED: ${{ inputs.shared_storage_headroom_confirmed }}
     steps:
+      - name: Require explicit owner authorization and final-rights gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${OWNER_RUN_AUTHORIZED}" != "true" ]]; then
+            echo "::error::Owner must explicitly authorize this AV-0001 acceptance render."
+            exit 78
+          fi
+          if [[ "${PROFILE}" == "final" && "${FINAL_RENDER_AUTHORIZED}" != "true" ]]; then
+            echo "::error::The 1080p final profile requires separate explicit owner authorization."
+            exit 78
+          fi
+          if [[ "${PROFILE}" == "final" && "${RIGHTS_CLEARANCE_CONFIRMED}" != "true" ]]; then
+            echo "::error::The 1080p final profile remains blocked until AV-LAW-001 rights clearance is resolved."
+            exit 78
+          fi
       - name: Require owner confirmation of account-wide shared storage headroom
         shell: bash
         run: |
