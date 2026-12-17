@@ -67,7 +67,7 @@ Workflow run: [49985443206](https://github.com/vixttha/Animolume-Studio/actions/
 
 - Benchmark job 154076430874: passed.
 - Fresh-runner sample reproduction job 154077777231: passed.
-- Full 144-frame preview finalizer job 154077777343: in progress at the time of this record.
+- Full 144-frame preview finalizer job 154077777343: passed on run 49985443206; the corrected preview-output filename is being rerun on the current candidate.
 
 | Profile | Samples | Denoising | Sample count | Mean frame time | Estimated 144-frame time |
 |---|---:|---|---:|---:|---:|
@@ -79,6 +79,8 @@ Eevee Next was attempted and was unavailable in the headless runner. Cycles CPU 
 The denoised 1080p sample PNGs were 1,139,443, 1,138,540 and 1,143,954 bytes. The conservative 144-frame estimate is 164,729,376 bytes (157.07 MiB), below the 460 MiB project budget. The size-aware planner assigns three workers with 48 frames each, estimating approximately 54.91 MB and 1,892.2 seconds per worker.
 
 The earlier non-denoised 1080p sample exceeded the project storage budget. Enabling denoising for the final benchmark profile reduced the estimated frame-set storage by about 70% while preserving 16 samples. The selected setting is fingerprinted and checked by the author, renderer and finalizer.
+
+The full 144-frame 640×360 preview finalizer smoke also passed on run 49985443206: all frames were validated, injected corruptions at frames 5, 72 and 144 were selectively recovered, the six-second MPEG-4 video fully decoded, and the encrypted output round-trip passed with zero plaintext creative uploads. The corrected candidate changes the preview output name from final.mp4.age to preview.mp4.age; that exact candidate is being rerun.
 
 These are sample-based estimates, not a completed final film or a runtime guarantee.
 

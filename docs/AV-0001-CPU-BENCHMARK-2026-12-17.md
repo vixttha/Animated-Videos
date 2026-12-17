@@ -1,6 +1,6 @@
 # AV-0001 CPU Benchmark — 2026-12-17
 
-**Result:** real-runner benchmark and fresh-runner sample reproduction passed. The benchmark demonstrates a feasible denoised 1080p frame-size budget. It does not prove or authorize a complete final-film render. The full 144-frame preview finalizer job was still running at the time of this record; a corrected preview-output naming rerun remains required.
+**Result:** real-runner benchmark, fresh-runner sample reproduction and the full 144-frame preview finalizer smoke passed. The benchmark demonstrates a feasible denoised 1080p frame-size budget. It does not prove or authorize a complete final-film render. The full preview passed on the previous candidate using the earlier final.mp4.age name; a rerun against the corrected preview.mp4.age output name remains required.
 
 ## Provenance
 
@@ -8,8 +8,9 @@
 - Benchmark workflow run: https://github.com/vixttha/Animolume-Studio/actions/runs/49985443206
 - Benchmark job: 154076430874 — passed
 - Fresh-runner reproduction job: 154077777231 — passed
-- Full preview finalizer job: 154077777343 — in progress at record time
+- Full preview finalizer job: 154077777343 — passed
 - Sanitized benchmark report artifact: 17084572667
+- Sanitized preview finalizer report artifact: 17085508398
 - Benchmark workflow candidate commit: 61739d019cb3526c3e69c4064318728415c7fe84
 - Scene specification fingerprint: e8c1d1e2a52e64a7f7e84b58cf2e3e0a74d9817f8df8509b9c0f2d9b7df2a1b8
 - Blender: 5.2.5 LTS
@@ -17,7 +18,7 @@
 - Runner: Ubuntu 24.04 standard public GitHub-hosted runner, x86_64, 4 vCPU, 15,701 MiB reported total memory
 - Creative files uploaded by the benchmark: no; only a sanitized report artifact was uploaded
 
-The benchmark and fresh-runner sample reproduction jobs passed. The separate full preview finalizer job was not yet complete when this record was written.
+The benchmark and fresh-runner sample reproduction jobs passed. The full preview finalizer also passed: 144 frames, 6.0-second MPEG-4 video, injected corruptions at frames 5/72/144 selectively recovered, full video decode passed, encrypted output round-trip passed and plaintext creative uploads remained zero.
 
 ## Measured CPU results
 
@@ -76,7 +77,7 @@ A separate fresh standard runner re-authored the same pinned AV-0001 scene and r
 - Sanitized benchmark/reproduction receipts can be produced without uploading creative files.
 
 **Not yet proven:**
-- Completion of the full 144-frame preview finalizer against the corrected preview.mp4.age output name, including selective on-disk corruption recovery, FFmpeg assembly, full decode and encrypted upload.
+- Re-running the full 144-frame preview finalizer against the corrected preview.mp4.age output name, including selective on-disk corruption recovery, FFmpeg assembly, full decode and encrypted upload.
 - Completion of the full 144-frame 1080p final film.
 - Artistic acceptance of the resulting film.
 - Byte-identical PNG output across independent runner hosts.

@@ -73,7 +73,7 @@ The six measured preview frames produced an estimated 483.091-second total for a
 - Software regression suite: passed on the current development candidate.
 - Synthetic distributed failure/recovery and clean-runner reproduction: passed.
 - Actual AV-0001 scene authoring and independent inspection: passed in the benchmark job.
-- Full 144-frame preview finalizer smoke: still in progress in run 49985443206 at the time of this record; final acceptance depends on its completion and the corrected preview-output naming rerun.
+- Full 144-frame preview finalizer smoke: passed in run 49985443206. It recovered only injected corrupt frames 5, 72 and 144, fully decoded the six-second video and passed encrypted-output round-trip with zero plaintext creative uploads. The corrected candidate's preview.mp4.age naming is being rerun.
 - Full 144-frame 1080p film: not rendered and not authorized on GitHub Actions.
 - AV-LAW-001: unresolved.
 - Public Actions artifacts are temporary; no permanent private creative archive is established.
