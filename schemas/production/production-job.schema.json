@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vixttha/Animated-Videos/blob/Production-Pipeline/schemas/production/production-job.schema.json",
+  "title": "V20 production job contract",
+  "description": "Machine-readable production specification. This schema describes jobs; it does not authorize or execute creative rendering.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "job_id", "milestone", "mode", "film", "timeline", "profiles", "storyboard", "dependencies", "rights", "execution", "output"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "job_id": {"type": "string", "pattern": "^[A-Z0-9-]+-v[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "milestone": {"const": "v0.0.0.1"},
+    "mode": {"const": "dry_run_only"},
+    "film": {"$ref": "#/$defs/film"},
+    "timeline": {"$ref": "#/$defs/timeline"},
+    "profiles": {
+      "type": "object", "additionalProperties": false, "required": ["preview", "final"],
+      "properties": {"preview": {"$ref": "#/$defs/profile"}, "final": {"$ref": "#/$defs/profile"}}
+    },
+    "storyboard": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"$ref": "#/$defs/beat"}},
+    "dependencies": {"$ref": "#/$defs/dependencies"},
+    "rights": {"$ref": "#/$defs/rights"},
+    "execution": {"$ref": "#/$defs/execution"},
+    "output": {"$ref": "#/$defs/output"}
+  },
+  "$defs": {
+    "sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "sourceReference": {
+      "type": "object", "additionalProperties": false, "required": ["path", "blob_sha"],
+      "properties": {"path": {"type": "string", "minLength": 1}, "blob_sha": {"$ref": "#/$defs/sha1"}}
+    },
+    "film": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "source_branch", "source_commit", "status", "specifications"],
+      "properties": {
+        "id": {"const": "AV-0001"}, "title": {"const": "The Seedkeeper"},
+        "source_branch": {"const": "film/AV-0001-the-seedkeeper"}, "source_commit": {"$ref": "#/$defs/sha1"},
+        "status": {"const": "preproduction_specification_complete"},
+        "specifications": {
+          "type": "object", "additionalProperties": false,
+          "required": ["creative_spec", "asset_specifications", "storyboard", "animation_breakdown", "rights_register", "film_record", "production_acceptance"],
+          "properties": {
+            "creative_spec": {"$ref": "#/$defs/sourceReference"}, "asset_specifications": {"$ref": "#/$defs/sourceReference"},
+            "storyboard": {"$ref": "#/$defs/sourceReference"}, "animation_breakdown": {"$ref": "#/$defs/sourceReference"},
+            "rights_register": {"$ref": "#/$defs/sourceReference"}, "film_record": {"$ref": "#/$defs/sourceReference"},
+            "production_acceptance": {"$ref": "#/$defs/sourceReference"}
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["frame_rate", "frame_start", "frame_end", "frame_count", "duration_seconds", "aspect_ratio", "shot_count", "audio_required"],
+      "properties": {
+        "frame_rate": {"const": 24}, "frame_start": {"const": 1}, "frame_end": {"const": 144}, "frame_count": {"const": 144},
+        "duration_seconds": {"const": 6}, "aspect_ratio": {"const": "16:9"}, "shot_count": {"const": 1}, "audio_required": {"const": false}
+      }
+    },
+    "profile": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "width", "height", "frame_rate", "frame_start", "frame_end", "aspect_ratio", "image_format", "color_mode", "bit_depth"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1}, "width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1},
+        "frame_rate": {"const": 24}, "frame_start": {"const": 1}, "frame_end": {"const": 144}, "aspect_ratio": {"const": "16:9"},
+        "image_format": {"const": "PNG"}, "color_mode": {"const": "RGB"}, "bit_depth": {"const": 8}
+      }
+    },
+    "beat": {
+      "type": "object", "additionalProperties": false, "required": ["beat", "frame_start", "frame_end", "acceptance_focus"],
+      "properties": {"beat": {"type": "string", "minLength": 1}, "frame_start": {"type": "integer", "minimum": 1}, "frame_end": {"type": "integer", "minimum": 1}, "acceptance_focus": {"type": "string", "minLength": 1}}
+    },
+    "dependencies": {
+      "type": "object", "additionalProperties": false,
+      "required": ["production_pipeline_baseline", "g1_accepted_candidate", "bart_consumer_commit", "bart_upstream_commit", "blender", "ffmpeg"],
+      "properties": {
+        "production_pipeline_baseline": {"$ref": "#/$defs/sha1"}, "g1_accepted_candidate": {"$ref": "#/$defs/sha1"},
+        "bart_consumer_commit": {"$ref": "#/$defs/sha1"}, "bart_upstream_commit": {"$ref": "#/$defs/sha1"},
+        "blender": {"type": "object", "additionalProperties": false, "required": ["version", "archive_sha256"], "properties": {"version": {"const": "5.2.5"}, "archive_sha256": {"$ref": "#/$defs/sha256"}}},
+        "ffmpeg": {"type": "object", "additionalProperties": false, "required": ["version", "license", "external_libraries_enabled"], "properties": {"version": {"const": "9.1"}, "license": {"const": "LGPL-2.1-or-later"}, "external_libraries_enabled": {"const": false}}}
+      }
+    },
+    "rights": {
+      "type": "object", "additionalProperties": false,
+      "required": ["original_assets_only", "external_creative_assets", "creative_materials_license", "public_repository_creative_assets_allowed", "av_law_001"],
+      "properties": {
+        "original_assets_only": {"const": true}, "external_creative_assets": {"const": "prohibited_without_verified_rights_and_recorded_approval"},
+        "creative_materials_license": {"const": "reserved_all_rights_no_license_granted"}, "public_repository_creative_assets_allowed": {"const": false}, "av_law_001": {"const": "unresolved"}
+      }
+    },
+    "execution": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "creative_render_authorized", "authorized_worker", "github_actions_creative_rendering_allowed", "dispatch_allowed", "status", "reason"],
+      "properties": {
+        "mode": {"const": "dry_run_only"}, "creative_render_authorized": {"const": false}, "authorized_worker": {"const": false},
+        "github_actions_creative_rendering_allowed": {"const": false}, "dispatch_allowed": {"const": false}, "status": {"const": "blocked"},
+        "reason": {"const": "no_compliant_route_under_current_constraints"}
+      }
+    },
+    "output": {
+      "type": "object", "additionalProperties": false, "required": ["native_frames_authoritative", "container_candidate", "codec", "audio_required"],
+      "properties": {
+        "native_frames_authoritative": {"const": true}, "container_candidate": {"const": "MP4"},
+        "codec": {"const": "not_selected_pending_authorized_benchmark"}, "audio_required": {"const": false}
+      }
+    }
+  }
+}

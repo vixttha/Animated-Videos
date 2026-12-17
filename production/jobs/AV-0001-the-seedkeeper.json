@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0.0",
+  "job_id": "AV-0001-v0.0.0.1",
+  "milestone": "v0.0.0.1",
+  "mode": "dry_run_only",
+  "film": {
+    "id": "AV-0001",
+    "title": "The Seedkeeper",
+    "source_branch": "film/AV-0001-the-seedkeeper",
+    "source_commit": "5589a6a6e19e3818b6782d1f1538c43ff6eacaa7",
+    "status": "preproduction_specification_complete",
+    "specifications": {
+      "creative_spec": {"path": "docs/CREATIVE-SPEC.md", "blob_sha": "92ef96b83a7b04a26cb38c8de6366366f040c3a7"},
+      "asset_specifications": {"path": "docs/ASSET-SPECIFICATIONS.md", "blob_sha": "2f2c2a532916f04e63b6cfebd2d8ec175030aec4"},
+      "storyboard": {"path": "docs/STORYBOARD.md", "blob_sha": "3b3e75463ea7d487141386785ea463a6c37c0dc7"},
+      "animation_breakdown": {"path": "docs/ANIMATION-BREAKDOWN.md", "blob_sha": "5fcb966ad85dc5b87bb7e5db777563d1e5ff2127"},
+      "rights_register": {"path": "docs/RIGHTS-REGISTER.md", "blob_sha": "e6b6c6764c9ee155dbde08583ccb6d096e4d8e5a"},
+      "film_record": {"path": "records/film.json", "blob_sha": "4abacd25daf6757c5811b01b14ad93b6fb3e4620"},
+      "production_acceptance": {"path": "docs/PRODUCTION-AND-ACCEPTANCE.md", "blob_sha": "b7b3fd13941e12b2955019b39bbf6b9b444e51a8"}
+    }
+  },
+  "timeline": {
+    "frame_rate": 24, "frame_start": 1, "frame_end": 144, "frame_count": 144,
+    "duration_seconds": 6, "aspect_ratio": "16:9", "shot_count": 1, "audio_required": false
+  },
+  "profiles": {
+    "preview": {
+      "id": "preview-640x360-24fps", "width": 640, "height": 360, "frame_rate": 24,
+      "frame_start": 1, "frame_end": 144, "aspect_ratio": "16:9", "image_format": "PNG", "color_mode": "RGB", "bit_depth": 8
+    },
+    "final": {
+      "id": "final-target-1920x1080-24fps", "width": 1920, "height": 1080, "frame_rate": 24,
+      "frame_start": 1, "frame_end": 144, "aspect_ratio": "16:9", "image_format": "PNG", "color_mode": "RGB", "bit_depth": 8
+    }
+  },
+  "storyboard": [
+    {"beat": "establish", "frame_start": 1, "frame_end": 24, "acceptance_focus": "Both silhouettes readable; plant condition clear."},
+    {"beat": "discovery", "frame_start": 25, "frame_end": 48, "acceptance_focus": "Gaze direction clearly identifies the plant."},
+    {"beat": "decision", "frame_start": 49, "frame_end": 72, "acceptance_focus": "Pause is intentional; movement is mechanically plausible."},
+    {"beat": "illumination", "frame_start": 73, "frame_end": 96, "acceptance_focus": "Light source direction and intensity feel motivated."},
+    {"beat": "resolution", "frame_start": 97, "frame_end": 120, "acceptance_focus": "No foot movement, sliding or unnecessary motion."},
+    {"beat": "hold", "frame_start": 121, "frame_end": 144, "acceptance_focus": "Calm, readable final composition; no abrupt ending."}
+  ],
+  "dependencies": {
+    "production_pipeline_baseline": "da19852e3ad857a4b4afba51dfa6f6a2d7e4156f",
+    "g1_accepted_candidate": "58a095633ae99b013c0e81da4207cf5c0a35278c",
+    "bart_consumer_commit": "fae54ebc84eddf921277b92e5afb9b2305bc9f41",
+    "bart_upstream_commit": "e0e887a5e991a7a6ed7597e4a36dd47a49cd8ccb",
+    "blender": {"version": "5.2.5", "archive_sha256": "6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204"},
+    "ffmpeg": {"version": "9.1", "license": "LGPL-2.1-or-later", "external_libraries_enabled": false}
+  },
+  "rights": {
+    "original_assets_only": true,
+    "external_creative_assets": "prohibited_without_verified_rights_and_recorded_approval",
+    "creative_materials_license": "reserved_all_rights_no_license_granted",
+    "public_repository_creative_assets_allowed": false,
+    "av_law_001": "unresolved"
+  },
+  "execution": {
+    "mode": "dry_run_only",
+    "creative_render_authorized": false,
+    "authorized_worker": false,
+    "github_actions_creative_rendering_allowed": false,
+    "dispatch_allowed": false,
+    "status": "blocked",
+    "reason": "no_compliant_route_under_current_constraints"
+  },
+  "output": {
+    "native_frames_authoritative": true,
+    "container_candidate": "MP4",
+    "codec": "not_selected_pending_authorized_benchmark",
+    "audio_required": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vixttha/Animated-Videos/blob/Production-Pipeline/schemas/production/frame-inventory.schema.json",
+  "title": "V20 read-only frame inventory",
+  "description": "A read-only observation supplied to the dry-run recovery planner. It never authorizes rendering or dispatch.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profile_id", "frames"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "profile_id": {"enum": ["preview-640x360-24fps", "final-target-1920x1080-24fps"]},
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["frame", "valid"],
+        "properties": {
+          "frame": {"type": "integer", "minimum": 1, "maximum": 144},
+          "valid": {"type": "boolean"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"valid": {"const": true}}, "required": ["valid"]},
+            "then": {"required": ["sha256"]}
+          }
+        ]
+      }
+    }
+  }
+}
