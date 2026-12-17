@@ -1,53 +1,84 @@
-# AV-0001 Rendering Feasibility — revised for V20 v0.0.0.2
+# AV-0001 Rendering Feasibility — V20 v0.0.0.2
 
 ## Result
 
-**Technically feasible on free public GitHub-hosted standard runners, subject to the narrow software-project association and Actions service terms.** The previous conclusion that no compliant compute route existed was too restrictive because it treated all rendering as categorically disallowed.
+**The rendering software and its bounded acceptance workload are feasible on free standard GitHub-hosted runners.** The full final film is not authorized for GitHub Actions and has not been rendered. The implementation uses GitHub Actions for software development/testing, not as a general render farm.
 
-## Verified route
+## Verified $0 route
 
-Standard public GitHub-hosted `ubuntu-24.04`:
-- 4 vCPU, 16 GB RAM, 14 GB SSD.
-- Standard runner use is free for public repositories, subject to GitHub's service terms, concurrency limits, job-duration limits and abuse controls; this is not an unlimited-compute entitlement.
-- No GPU; Blender Cycles CPU rendering is supported.
-- GitHub Free supports up to 20 concurrent standard runner jobs; this project caps its matrix at 8.
-- Each hosted job has a six-hour execution limit; this project caps jobs at 5.5 hours.
-- Public Actions artifacts are accessible to repository readers and have a maximum 90-day retention; the project uploads creative content only as age-encrypted ciphertext.
+- Standard public GitHub-hosted `ubuntu-24.04` runners only.
+- CPU rendering; no GPU/larger runners.
+- 4 vCPU, 16 GB RAM and 14 GB SSD runner class.
+- Public-repository standard runner use has no per-minute charge, subject to GitHub's terms, concurrency, duration and excessive-use controls.
+- Project caps: 8 concurrent matrix workers and 19,800-second job timeout.
+- No paid compute, external provider, local machine, self-hosted runner, subscription, API credit or render farm.
 
-## Terms boundary
+## Actions terms boundary
 
-GitHub's Additional Product Terms do not state a blanket ban on rendering. They prohibit GitHub-hosted runner activity unrelated to production, testing, deployment or publication of the associated software project, and separately say Actions may only be used to develop and test applications. The conservative scope here is therefore development/testing of Animolume Studio's own rendering application and pipeline, with AV-0001 serving as its first-party integration/acceptance-test workload. This is not a general authorization to use Actions as a standalone film-production service. No third-party/customer workload, unrelated work or disproportionate usage is permitted. This is an engineering interpretation, not a legal guarantee; GitHub's terms and any direction from GitHub control.
+GitHub's published terms describe Actions as a service for developing and testing applications. This implementation therefore limits the Actions workload to tests of Animolume Studio's own rendering software:
 
-## Technical feasibility
+1. ordinary software CI and security regressions;
+2. three representative 1920×1080 frames for final-profile performance and storage benchmarking;
+3. the complete 144-frame 640×360 encrypted preview acceptance test.
 
-- Blender 5.2.5 supports background CPU rendering.
-- G1 already passed a 24-frame Cycles CPU render on a free public runner, with selective recovery and clean-runner reproduction.
-- AV-0001 is 144 frames, 24 FPS, six seconds; preview 640×360 and final target 1920×1080.
-- AV-0001 has now been benchmarked on an actual standard public runner. Cycles CPU at 640×360 averaged 3.0383 seconds across six sample frames; the measured estimate for all 144 preview frames is 437.508 seconds (about 7.3 minutes). At 1920×1080, Cycles CPU at 16 samples averaged 24.9302 seconds across three representative frames; the extrapolated full-film estimate is 3,589.944 seconds (about 59.8 minutes). The final-resolution estimate is sample-based, not a measured full render or runtime guarantee.
-- The measured final-resolution plan estimates two balanced workers at about 1,793.6 seconds (29.9 minutes) each. The adaptive planner now accounts for both frame time and estimated artifact bytes, with a 240 MiB per-worker archive ceiling.
-- Eevee Next was attempted but was unavailable in the headless runner (headless_runner_engine_error); Cycles CPU is the verified engine for this workload.
-- Adaptive distribution uses measured per-frame times and a deterministic planner. It uses one runner when sufficient and a bounded matrix (maximum 8) when the measured workload justifies it.
-- FFmpeg 9.1 remains pinned to the existing signed LGPL-only/no-external-library build. PNGs are converted losslessly to PPM P6 for the existing PPM decoder; native MPEG-4 Part 2 is used. No H.264/GPL codec library is introduced.
+The manual workflow offers only the preview profile and requires explicit owner authorization, the owner-controlled age identity and confirmation of shared storage headroom. The finalizer rejects a full final-profile run in the GitHub Actions environment. This is a conservative engineering interpretation, not a legal opinion or guarantee; GitHub's terms and service decisions control.
 
-## Security feasibility
+## Scene authoring feasibility
 
-Public artifacts cannot be treated as private. Creative source and outputs are encrypted with age before artifact upload. The production workflow fails closed without the owner-controlled `ANIMO_OUTPUT_AGE_IDENTITY` Actions secret. Only sanitized metrics, hashes and ciphertext may be uploaded. CI uses disposable test identities only.
+The actual AV-0001 scene is now built by a dependency-free Python authoring entry point executed inside Blender 5.2.5. It includes the original mechanical caretaker, articulated lamp arm, fixed feet/root, seedling, terracotta pot, greenhouse corner, procedural materials, static low camera and lighting. It is not a committed creative asset.
 
-## Remaining constraints
+The builder writes a native `.blend` and a machine-readable manifest, then reopens the exact saved scene for independent inspection. The inspector validates the nine pinned source documents, script/scene/manifest fingerprints, asset/object inventory, rig hierarchy, fixed transforms, head discovery/return, lamp aim and frames 73–96 light ramp, camera framing, materials, external texture absence and silence.
 
-- No GPU acceleration.
-- The 1080p full-film estimate is extrapolated from only three representative frames; the complete 144-frame final render remains unverified.
-- GitHub may restrict excessive public-runner use.
-- Encrypted Actions artifacts are temporary and are not a permanent creative archive.
-- The final artistic acceptance still requires review of actual preview playback; automated technical checks do not replace visual judgment.
-- AV-LAW-001 remains unresolved.
+## Actual CPU benchmark — run 49985443206
 
-## Actual benchmark evidence
+Benchmark job 154076430874 passed on a standard public runner. Fresh-runner sample reproduction job 154077777231 passed.
 
-The sanitized AV-0001 benchmark and fresh-runner reproduction are recorded in AV-0001-CPU-BENCHMARK-2026-12-17.md. The benchmark job and clean-runner comparison passed on run 49960181343; the overall workflow was marked failed because a later preview-finalizer job encountered an HTTP 403 while downloading Blender. That download issue is being addressed with an official Blender mirror fallback and a pinned SHA-256 check.
+| Profile | Resolution | Samples | Denoising | Frames sampled | Mean frame time | Estimated full 144-frame time |
+|---|---:|---:|---|---:|---:|---:|
+| Preview | 640×360 | 16 | Off | 6 | 3.3548 s | 483.091 s (8.05 min) |
+| Final benchmark | 1920×1080 | 16 | OpenImageDenoise on | 3 | 39.4224 s | 5,676.83 s (94.61 min) |
 
-The clean-runner comparison passed all nine sample-frame perceptual comparisons with Hamming distance zero. The PNG file SHA-256 hashes were not byte-identical across runner hosts, so this is a perceptual reproduction result, not a claim of byte-for-byte deterministic output.
+Eevee Next was attempted but unavailable in headless execution; Cycles CPU is the verified engine.
+
+### 1080p storage feasibility
+
+Measured PNG sizes for frames 72, 84 and 96 were 1,139,443, 1,138,540 and 1,143,954 bytes. Using the maximum sample size for every expected frame gives:
+
+- Estimated 144-frame frame set: 164,729,376 bytes (157.07 MiB).
+- Project artifact budget: 460 MiB.
+- Storage estimate: **PASS**.
+- Adaptive plan: 3 workers × 48 frames.
+- Conservative estimated chunk size: 54,909,792 bytes per worker.
+- Estimated slowest worker duration: 1,892.203 seconds (31.54 minutes).
+
+The earlier non-denoised sample exceeded the project storage budget. Final-profile denoising reduced the conservative frame-set estimate by approximately 70%. Denoising is included in scene manifests, worker receipts and settings fingerprints.
+
+### Preview feasibility
+
+The six measured preview frames produced an estimated 483.091-second total for all 144 frames. The maximum sample PNG was 437,434 bytes; the conservative maximum-frame-size extrapolation is 62,990,496 bytes (about 60.07 MiB), within the project budget. The preview's full encrypted finalizer run is tracked separately from this benchmark.
+
+## Recovery and security
+
+- Deterministic frame assignment; bounded worker count and retry count.
+- Real PNG decoding, CRC/dimension checks and recomputed SHA-256.
+- Exact job, scene, settings and renderer fingerprints.
+- Missing/corrupt/stale frames only are rerendered.
+- Empty chunk directories are valid recovery inputs, so total worker failure can fall back to bounded local recovery.
+- Encrypted scene and frame artifacts; plaintext upload is rejected.
+- Final preview is fully decoded and encrypted before upload.
+- The full final-profile finalizer is blocked on GitHub Actions.
+
+## Current evidence and remaining constraints
+
+- Software regression suite: passed on the current development candidate.
+- Synthetic distributed failure/recovery and clean-runner reproduction: passed.
+- Actual AV-0001 scene authoring and independent inspection: passed in the benchmark job.
+- Full 144-frame preview finalizer smoke: still in progress in run 49985443206 at the time of this record; final acceptance depends on its completion and the corrected preview-output naming rerun.
+- Full 144-frame 1080p film: not rendered and not authorized on GitHub Actions.
+- AV-LAW-001: unresolved.
+- Public Actions artifacts are temporary; no permanent private creative archive is established.
+- No artistic acceptance is claimed without actual preview playback review.
 
 ## Decision
 
-Use Option C — Adaptive Rendering on standard free public runners. Keep G1 and v0.0.0.1 frozen. Implement v0.0.0.2 as a separate subsystem. Do not merge, release or upload plaintext creative assets.
+Keep Option C. Use standard free public runners for software CI, bounded final-profile samples and the complete encrypted preview acceptance workload only. Preserve the 1080p profile and denoising benchmark for future planning, but do not dispatch a full final film render through GitHub Actions.

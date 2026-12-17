@@ -1,118 +1,116 @@
-# AV-0001 Rendering Decision & Autonomous Production Feasibility — revised for V20 v0.0.0.2
+# AV-0001 Rendering Decision — V20 v0.0.0.2
 
-**Decision status:** GO only for bounded development and testing of the first-party Animolume Studio application and its associated rendering software project on free standard GitHub-hosted public runners. AV-0001 may be used as a first-party integration/acceptance-test workload to exercise that software. This is not permission to use Actions as an independent film-production service, for general-purpose rendering, third-party workloads or render-as-a-service.
+**Decision:** Use Option C — adaptive rendering — for first-party software development and acceptance testing on free standard GitHub-hosted public runners. The GitHub Actions workflow is restricted to a complete 640×360 preview acceptance run. The 1920×1080 profile is permitted only for bounded benchmark samples. A complete final-film render is not enabled on GitHub-hosted Actions.
 
-**Authority:** The owner selected Option C — Adaptive Rendering and explicitly authorized V20 v0.0.0.2 implementation. The project remains $0, cloud-only and single-agent. No paid service, larger/GPU runner, alternative cloud provider, local machine or self-hosted runner is permitted.
+**Owner constraints:** $0 total cost; public standard runners only; CPU-only; no GPU/larger runners, paid compute, alternative providers, local rendering, self-hosted runners, third-party workloads or general-purpose render service. One sequential agent lane. No main merge or public release without separate approval.
 
-**Exact implementation parent:** `Production-Pipeline` at `631e2fb598fdab289948871a27a2e00594ac9256`.  
+**Implementation parent:** `Production-Pipeline` at `631e2fb598fdab289948871a27a2e00594ac9256`.  
 **Accepted G1 candidate:** `58a095633ae99b013c0e81da4207cf5c0a35278c`.  
-**v0.0.0.1 contract:** preserved unchanged.
+**V20 v0.0.0.1:** preserved and integrated into `Production-Pipeline`; no change to G1 or the accepted .1 contract.
 
-## 1. Corrected GitHub Actions interpretation
+## 1. Actions use boundary
 
-The prior record was too restrictive when it treated GitHub-hosted runners as categorically prohibited for rendering.
+GitHub's published terms describe Actions as a service for developing and testing applications. The implementation therefore limits Actions to tests of Animolume Studio's own first-party rendering software:
 
-The current GitHub Additional Product Terms for Actions (effective 2026-08-27) do **not** state a blanket prohibition on rendering. They prohibit GitHub-hosted runner activity unrelated to the production, testing, deployment or publication of the software project associated with the repository. The same terms state that Actions may only be accessed and used to develop and test applications, prohibit disproportionate server burden and commercial Actions-as-a-service offerings, and allow GitHub to restrict excessive public-repository usage.
+- software CI, schema and security regressions;
+- a three-frame 1920×1080 benchmark to measure the final profile;
+- a 144-frame 640×360 preview acceptance workload to exercise scheduling, encrypted worker artifacts, recovery, FFmpeg assembly, full decode and clean-runner reproduction.
 
-Animolume Studio's repository is the first-party software project that implements the studio's rendering application and pipeline. AV-0001 is used here as the project's bounded first-party integration/acceptance-test workload: it exercises scene authoring, frame scheduling, recovery, secure output and video verification. The permission being relied on is the development/testing of that associated application, not a blanket right to use Actions to manufacture unrelated creative deliverables. This narrow use remains subject to GitHub's interpretation and all service limits. It does **not** authorize arbitrary unrelated film rendering, third-party/customer jobs, a public render service, a serverless compute platform or excessive usage. If a workflow cannot be shown to develop or test the associated application, it must not run on GitHub Actions.
+The workflow does not provide full 1080p film production. The job contract marks `production_dispatch=false`, the manual workflow offers only `preview`, and the finalizer independently rejects a full final-profile run when `GITHUB_ACTIONS=true`. The final profile is available only for bounded benchmark samples.
 
-This is an engineering interpretation of the published terms, not a legal opinion or guarantee of GitHub approval. The applicable terms and service limits take precedence.
+This is a conservative engineering interpretation of the published terms, not a legal opinion or a guarantee of GitHub approval. The terms and GitHub's service decisions control.
 
-## 2. $0 compute decision
+## 2. Zero-cost runner policy
 
-Use only standard public GitHub-hosted `ubuntu-24.04` runners.
+- Runner: standard public `ubuntu-24.04`.
+- Verified runner class: 4 vCPU, 16 GB RAM, 14 GB SSD; no GPU.
+- Cost: $0; no paid APIs, subscriptions, credits, storage or alternative compute.
+- Matrix ceiling: 8 workers, below the documented GitHub Free concurrency ceiling of 20.
+- Job timeout: 19,800 seconds (5.5 hours), below the six-hour hosted-job ceiling.
+- Adaptive assignment is based on measured frame time and conservative frame-size estimates.
+- Per-worker encrypted archive ceiling: 240 MiB.
+- Total project artifact budget: 460 MiB, preserving reserve below the 500 MB GitHub Free allowance.
+- Shared account storage remains an owner-confirmed prerequisite for any manual preview dispatch.
 
-Verified standard public runner specification:
-- 4 vCPU
-- 16 GB RAM
-- 14 GB SSD
-- No GPU
-- Standard runner use is free for public repositories, subject to GitHub's service terms, concurrency limits, job-duration limits and abuse controls; this is not an unlimited-compute entitlement.
+## 3. Option C — adaptive preview architecture
 
-Relevant service limits:
-- Standard GitHub Free runner concurrency: 20 jobs.
-- Maximum GitHub-hosted job duration: 6 hours.
-- Public artifact retention: maximum 90 days.
-- GitHub Free artifact storage allowance: 500 MB.
-- GitHub may restrict excessive public-runner use.
+1. Verify the exact nine pinned AV-0001 source documents.
+2. Author the original Blender scene from the machine-readable scene specification.
+3. Independently reopen and inspect the saved `.blend` file.
+4. Benchmark actual preview and final-profile sample frames on a standard public runner.
+5. Build a deterministic plan using measured frame times and conservative frame-size samples.
+6. Assign every preview frame exactly once, with at most eight workers.
+7. Validate actual PNG structure, dimensions, CRCs, SHA-256 and job/scene/settings fingerprints.
+8. Re-render only missing, corrupt, stale or invalid frames; bound recovery attempts.
+9. Encrypt scene and worker artifacts before upload.
+10. Assemble the preview through the pinned LGPL-only FFmpeg 9.1 build, fully decode it, encrypt it, and upload only ciphertext plus a sanitized report.
 
-Project controls are deliberately lower:
-- Maximum adaptive matrix parallelism: 8 workers.
-- Job timeout: 19,800 seconds (5.5 hours), leaving margin below GitHub's six-hour ceiling.
-- No GPU/larger runners.
-- No automatic unbounded retries.
-- No persistent artifact accumulation; only short-lived, encrypted production artifacts and sanitized test receipts.
-- No paid storage, API, subscription, compute or external provider.
+A full final-resolution film render is deliberately outside the current GitHub Actions execution scope.
 
-## 3. Option C — Adaptive rendering
+## 4. AV-0001 scene contract
 
-The renderer measures actual frame costs, then chooses the smallest worker count that meets the target chunk duration. Small workloads use one runner. Larger workloads are balanced over a bounded matrix of standard public runners. It never assumes that more runners are always faster.
-
-1. Build the AV-0001 scene from the canonical nine pinned source documents.
-2. Benchmark representative preview and final-resolution frames on a real public runner.
-3. Estimate per-frame costs from measured timings.
-4. Assign every expected frame exactly once using deterministic longest-processing-time balancing.
-5. Render only missing or invalid frames.
-6. Validate actual PNG files, recompute hashes and bind them to exact job, scene, settings and renderer fingerprints.
-7. Encrypt creative source and frame chunks before they leave a runner.
-8. Decrypt and validate on the finalizer runner, assemble through the existing LGPL-only FFmpeg 9.1 build, fully decode, and encrypt the final MP4 before upload.
-
-## 4. AV-0001 remains the first-party workload
-
-- Six seconds, frames 1–144, 24 FPS, one continuous shot, silent.
+- Film: *The Seedkeeper*, six seconds, frames 1–144, 24 FPS, one 16:9 shot, silent.
 - Preview: 640×360.
-- Final target: 1920×1080.
-- Original assets only: 0.55 m caretaker, rigid mechanical lamp arm, struggling seedling, terracotta pot and compact greenhouse corner.
-- No external creative assets, textures, fonts, music or audio.
-- Lamp illumination ramps over frames 73–96; root and feet remain fixed.
-- Visual acceptance remains separate from automated technical acceptance. Automated checks cannot claim subjective artistic acceptance.
+- Final benchmark profile: 1920×1080.
+- Original mechanical caretaker, fixed-foot rig, articulated maintenance lamp, struggling seedling, terracotta pot and greenhouse corner.
+- Nine canonical film source documents are pinned by exact blob SHA.
+- Static low three-quarter 45 mm camera; no camera motion or depth of field.
+- Root and feet remain fixed.
+- Warm lamp illumination ramps from frame 73 through frame 96.
+- Original procedural materials; no unpinned external textures or creative assets.
 
-## 5. Rendering engine and benchmark
+The Blender authoring worker now saves a native scene and a manifest, then reopens the exact saved scene for independent inspection. The inspector checks source pins, scene/manifest/script hashes, object inventory, rig parenting, fixed transforms, camera framing, lamp targeting and timing, surface-detail nodes, external image use and absence of audio.
 
-Benchmark Eevee Next and Cycles CPU where the headless runner supports them. The AV-0001 benchmark confirmed Cycles CPU at 16 samples on the standard public runner; Eevee Next was unavailable in headless execution. The current verified profile uses Cycles CPU, 16 samples, denoising disabled and Standard color management. These are technical settings, not an artistic quality acceptance.
+## 5. Verified benchmark
 
-Benchmark evidence contains runner facts, exact Blender version/archive SHA, engine availability, sample settings, frame timings, total runner memory, sample frame sizes and hashes, and sample-based full-film estimates. It does not claim process peak memory and does not upload the scene, frame images or contact sheets. Actual results and the clean-runner comparison are preserved in AV-0001-CPU-BENCHMARK-2026-12-17.md.
+Workflow run: [49985443206](https://github.com/vixttha/Animolume-Studio/actions/runs/49985443206).
 
-## 6. Secure output handling
+- Benchmark job 154076430874: passed.
+- Fresh-runner sample reproduction job 154077777231: passed.
+- Full 144-frame preview finalizer job 154077777343: in progress at the time of this record.
 
-The repository is public. GitHub documents that signed-in users with read access to a repository can download workflow artifacts; public repository artifacts are therefore treated as publicly accessible.
+| Profile | Samples | Denoising | Sample count | Mean frame time | Estimated 144-frame time |
+|---|---:|---|---:|---:|---:|
+| 640×360 preview | 16 | Off | 6 | 3.3548 s | 483.091 s (8.05 min) |
+| 1920×1080 final benchmark | 16 | OpenImageDenoise on | 3 | 39.4224 s | 5,676.83 s (94.61 min) |
 
-- Never commit unreleased creative source or outputs.
-- Never upload plaintext `.blend`, mesh, texture, PNG, EXR, MP4 or other creative files to public Actions artifacts.
-- Use age 1.4.0 encryption for scene, frame chunks and final video.
-- The production workflow requires the owner-controlled Actions secret `ANIMO_OUTPUT_AGE_IDENTITY`.
-- The secret is written only to a mode-0600 runner-temporary file, never printed, committed or uploaded.
-- Every upload directory is scanned; only `.age` ciphertext and allow-listed sanitized JSON reports may be uploaded.
-- Missing/malformed identity, failed encryption, unexpected plaintext or failed integrity checks stop the workflow.
-- CI uses ephemeral test-only identities; these never protect production assets.
-- Encrypted artifacts are still temporary GitHub artifacts (maximum 90 days). They are not a permanent archive or a confidentiality guarantee beyond the encryption key.
+Eevee Next was attempted and was unavailable in the headless runner. Cycles CPU is the verified engine.
 
-## 7. Recovery and delivery
+The denoised 1080p sample PNGs were 1,139,443, 1,138,540 and 1,143,954 bytes. The conservative 144-frame estimate is 164,729,376 bytes (157.07 MiB), below the 460 MiB project budget. The size-aware planner assigns three workers with 48 frames each, estimating approximately 54.91 MB and 1,892.2 seconds per worker.
 
-Native PNG frames are authoritative. Recovery reads the actual files, validates PNG structure/CRC/dimensions, recomputes SHA-256, and checks the job/scene/settings fingerprints. A manifest's `valid` boolean is never trusted on its own. Retain only verified unchanged frames; regenerate missing, corrupt, stale or tampered frames.
+The earlier non-denoised 1080p sample exceeded the project storage budget. Enabling denoising for the final benchmark profile reduced the estimated frame-set storage by about 70% while preserving 16 samples. The selected setting is fingerprinted and checked by the author, renderer and finalizer.
 
-FFmpeg receives temporary lossless PPM P6 intermediates generated from validated RGB8 PNGs, because the frozen FFmpeg 9.1 build intentionally enables its PPM decoder and native MPEG-4 encoder. PPM intermediates are deleted after assembly. The MP4 must have exactly one video stream, 24 FPS, 144 frames, six seconds, expected dimensions, no audio, correct codec and successful full decode. The final MP4 is encrypted before upload.
+These are sample-based estimates, not a completed final film or a runtime guarantee.
 
-## 8. Preserved boundaries
+## 6. Security and retention
 
-- G1 remains accepted/frozen; no G1 script, workflow, threshold or evidence is changed.
-- v0.0.0.1 schemas, manifest, API and tests remain unchanged.
-- BART remains limited to its verified primitive creation/inspection/repair/conversion functions; Blender builds the custom robot, rig, plant and environment.
-- Production-HQ owns film records; Asset-Library remains empty until an asset passes its independent technical and artistic acceptance.
-- AV-LAW-001 remains unresolved; creative rights remain reserved.
-- One agent, one branch, sequential Head → Worker → Validate → Internal Auditor → Head.
-- No main merge, public release, new repository, external repository writes or paid infrastructure.
+The repository is public; workflow artifacts are not treated as private.
 
-## 9. Current disposition
+- Never commit or upload plaintext unreleased creative files.
+- Use age 1.4.0 for scene, frame chunks and preview video.
+- Require owner-controlled `ANIMO_OUTPUT_AGE_IDENTITY` for the manual preview workflow.
+- Use mode-0600 runner-temporary identity files; never print or upload them.
+- Fail closed on missing identity, unexpected plaintext, invalid paths, bad hashes, corrupt archives or failed encryption.
+- Upload only ciphertext and allow-listed sanitized JSON reports.
+- Public Actions artifacts are temporary, not a permanent creative archive. The preview workflow uses short retention.
 
-V20 v0.0.0.2 is the authorized implementation milestone. Software regression, distributed synthetic failure recovery, the real AV-0001 CPU benchmark and fresh-runner perceptual reproduction have passed. The full 144-frame AV-0001 preview finalizer smoke is still pending successful execution; the complete 144-frame 1080p final render is not yet verified. The production workflow remains manual-dispatch-only and fail-closed until the owner encryption identity is configured and the owner confirms account-wide shared Actions/Packages storage headroom through the required dispatch input. No completed AV-0001 film is claimed until actual files and full validation evidence exist.
+## 7. Preserved boundaries and current status
 
-## 10. Official references
+- G1 remains accepted and frozen.
+- V20 v0.0.0.1 remains integrated in `Production-Pipeline`.
+- Production-HQ remains the film-record authority.
+- Asset-Library remains the asset-governance authority.
+- AV-LAW-001 remains unresolved.
+- No final 1080p film has been rendered.
+- No creative output has been released.
+- No main merge or public release is included in this milestone.
 
-- GitHub Additional Product Terms — Actions: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features
-- GitHub-hosted runner specifications: https://docs.github.com/en/actions/reference/runners/github-hosted-runners
-- GitHub Actions limits: https://docs.github.com/en/actions/reference/limits
-- GitHub workflow artifacts and access: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
-- GitHub artifact download permissions: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts
-- Blender 5.2 command-line rendering: https://docs.blender.org/manual/en/5.2/advanced/command_line/render.html
-- age v1.4.0 release and checksums: https://github.com/FiloSottile/age/releases/tag/v1.4.0
+## Official references
+
+- [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service)
+- [GitHub Actions billing and usage](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
+- [GitHub-hosted runners](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+- [GitHub Actions limits](https://docs.github.com/en/actions/reference/limits)
+- [GitHub workflow artifacts](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts)
+- [Blender 5.2 command-line rendering](https://docs.blender.org/manual/en/5.2/advanced/command_line/render.html)
+- [age v1.4.0 release](https://github.com/FiloSottile/age/releases/tag/v1.4.0)
