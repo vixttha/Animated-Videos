@@ -61,6 +61,8 @@ class AV0001AuthoringContractTests(unittest.TestCase):
         ])
         self.assertEqual(spec["camera"]["height_m"], 0.36)
         self.assertEqual(spec["camera"]["lens_mm"], 45)
+        self.assertFalse(spec["render_defaults"]["denoising"])
+        self.assertTrue(build_scene_spec("final")["render_defaults"]["denoising"])
 
     def test_authoring_runs_an_independent_saved_scene_inspection(self):
         source = (ROOT / "scripts/rendering/author_av0001.py").read_text(encoding="utf-8")

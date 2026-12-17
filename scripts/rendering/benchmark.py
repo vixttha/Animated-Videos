@@ -106,11 +106,23 @@ def run_benchmark(blender: str, output_root: Path, *, preview_frames: str = "1,3
             "--python", "scripts/rendering/render_chunk.py", "--",
             "--scene", str(scene), "--output-dir", str(final_dir),
             "--frames", final_frames, "--profile", "final",
-            "--engine", "CYCLES", "--samples", "16", "--timing-report", str(final_timing),
+            "--engine", "CYCLES", "--samples", "16", "--denoising", "--timing-report", str(final_timing),
         ])
         final_measured = json.loads(final_timing.read_text(encoding="utf-8"))
         final_seconds = {item["frame"]: item["seconds"] for item in final_measured["frames"]}
-        final_plan = build_plan(list(range(1, 145)), final_seconds)
+        final_sizes = {int(item["frame"]): int(item["size_bytes"]) for item in final_measured["frames"]}
+        max_final_frame_bytes = max(final_sizes.values())
+        conservative_frame_sizes = {frame: max_final_frame_bytes for frame in range(1, 145)}
+        final_plan = build_plan(
+            list(range(1, 145)), final_seconds,
+            max_runners=8, github_concurrency_limit=20,
+            target_job_seconds=2400, job_timeout_seconds=19800,
+            frame_size_samples=conservative_frame_sizes,
+            max_chunk_bytes=240 * 1024 * 1024,
+        )
+        estimated_artifact_bytes = max_final_frame_bytes * 144
+        storage_budget_bytes = 460 * 1024 * 1024
+        storage_budget_passed = estimated_artifact_bytes <= storage_budget_bytes
         report = {
             "schema_version": "1.0.0",
             "status": "benchmark_completed",
@@ -128,6 +140,7 @@ def run_benchmark(blender: str, output_root: Path, *, preview_frames: str = "1,3
             "preview_engine_results": records,
             "final_resolution_cpu_cycles_sample": {
                 "resolution": [1920, 1080], "samples": 16,
+                "denoising": final_measured["denoising"],
                 "frames_tested": final_measured["frame_count"],
                 "mean_frame_seconds": final_measured["mean_frame_seconds"],
                 "max_frame_seconds": final_measured["max_frame_seconds"],
@@ -136,6 +149,9 @@ def run_benchmark(blender: str, output_root: Path, *, preview_frames: str = "1,3
                 "frame_sizes_bytes": {str(item["frame"]): item["size_bytes"] for item in final_measured["frames"]},
                 "perceptual_hashes": {str(frame): perceptual_hash_png(final_dir / f"frame_{frame:04d}.png") for frame in final_frame_numbers},
                 "estimated_full_final_seconds": round(statistics.mean(final_seconds.values()) * 144, 3),
+                "estimated_artifact_bytes": estimated_artifact_bytes,
+                "storage_budget_bytes": storage_budget_bytes,
+                "storage_budget_passed": storage_budget_passed,
                 "adaptive_plan": final_plan,
                 "wall_seconds": round(time.monotonic() - final_started, 3),
             },
@@ -157,7 +173,17 @@ def main() -> int:
     parser.add_argument("--final-frames", default="72,84,96")
     args = parser.parse_args()
     report = run_benchmark(args.blender, args.output_root, preview_frames=args.preview_frames, final_frames=args.final_frames)
-    print(json.dumps({"status": report["status"], "elapsed_seconds": report["elapsed_seconds"], "preview_engines": [{ "engine": x["engine"], "status": x["status"] } for x in report["preview_engine_results"]], "final_estimate_seconds": report["final_resolution_cpu_cycles_sample"]["estimated_full_final_seconds"]}, sort_keys=True))
+    final = report["final_resolution_cpu_cycles_sample"]
+    print(json.dumps({
+        "status": report["status"],
+        "elapsed_seconds": report["elapsed_seconds"],
+        "preview_engines": [{"engine": x["engine"], "status": x["status"]} for x in report["preview_engine_results"]],
+        "final_estimate_seconds": final["estimated_full_final_seconds"],
+        "final_denoising": final["denoising"],
+        "estimated_artifact_bytes": final["estimated_artifact_bytes"],
+        "storage_budget_passed": final["storage_budget_passed"],
+        "adaptive_worker_count": final["adaptive_plan"]["worker_count"],
+    }, sort_keys=True))
     return 0
 
 
