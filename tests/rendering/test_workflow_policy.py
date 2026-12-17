@@ -118,5 +118,9 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertIn("clean_runner_reproduction", (ROOT / "scripts/rendering/integration_assemble.py").read_text(encoding="utf-8"))
 
 
+    def test_software_workflow_checks_the_complete_sha256_inventory(self):
+        workflow = (ROOT / ".github/workflows/v002-render-software.yml").read_text(encoding="utf-8")
+        self.assertIn("sha256sum --check SHA256SUMS.txt", workflow)
+
 if __name__ == "__main__":
     unittest.main()
