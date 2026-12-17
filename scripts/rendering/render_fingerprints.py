@@ -54,6 +54,7 @@ def build_settings_fingerprint(
         "threads_mode": "AUTO",
         "film_transparent": False,
         "frame_rate": 24,
+        "fps_base": 1.0,
         "frame_start": 1,
         "frame_end": 144,
         "image_format": "PNG",

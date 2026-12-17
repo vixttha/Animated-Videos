@@ -72,6 +72,7 @@ def render_frames(
     scene.render.resolution_x, scene.render.resolution_y = expected_size
     scene.render.resolution_percentage = 100
     scene.render.fps = 24
+    scene.render.fps_base = 1.0
     scene.frame_start = 1
     scene.frame_end = 144
     scene.render.image_settings.file_format = "PNG"

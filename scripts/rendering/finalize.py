@@ -162,6 +162,8 @@ def finalize_production(
             raise ValueError("scene denoising/thread settings mismatch")
         if render_settings.get("transparent") is not False or render_settings.get("color_management") != "Standard":
             raise ValueError("scene transparency/color-management settings mismatch")
+        if render_settings.get("fps_base") != 1.0:
+            raise ValueError("scene frame-rate base must be exactly 1.0")
         if engine == "CYCLES" and scene_manifest.get("render", {}).get("samples") != samples:
             raise ValueError("scene render sample count mismatch")
         expected_asset_ids = {
