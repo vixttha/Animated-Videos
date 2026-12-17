@@ -13,7 +13,7 @@
 - Phase 5 rendering: feasibility research complete; no compliant creative-render route exists under current restrictions.
 - Phase 6 first film: blocked by Phase 5.
 - Phase 7 reusable system: governance foundation established; no asset promotion yet.
-- **v0.0.0.1:** autonomous production adapter implemented on development/v0.0.0.1; contract CI and acceptance review are in progress. This is a dry-run software milestone, not a render authorization.
+- **v0.0.0.1:** autonomous production adapter implemented on development/v0.0.0.1; software-only CI passed, 18-criterion branch acceptance completed, merge review pending. This is a dry-run software milestone, not a render authorization.
 - main remains unchanged at 9335fdf77d64a466bb684d3ecc84234562f41ade.
 
 ## Branch responsibilities
