@@ -62,5 +62,10 @@ jobs:
         run: |
           set -euo pipefail
           ruby -e 'require "yaml"; ARGV.each { |path| YAML.load_file(path, aliases: true); puts "YAML OK: #{path}" }' .github/workflows/*.yml
+      - name: Lint GitHub Actions workflows with pinned actionlint
+        shell: bash
+        run: |
+          set -euo pipefail
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 .github/workflows/*.yml
       - name: Compile rendering and production Python
         run: python -m compileall -q scripts/rendering tests/rendering scripts/production tests/production
