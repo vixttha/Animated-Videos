@@ -1,8 +1,8 @@
 # Animated Videos — pipeline software license
 
-The unmodified PolyForm Strict License 1.0.0 below applies only to original software the Animated Videos rights holder owns and offers in `scripts/g1/` (shell and Python source) and `.github/workflows/g1-pipeline-smoke.yml` on the `Production-Pipeline` branch.
+The unmodified PolyForm Strict License 1.0.0 below applies only to original software the Animated Videos rights holder owns in scripts/g1/, scripts/production/, tests/production/, schemas/production/, .github/workflows/g1-pipeline-smoke.yml, and .github/workflows/v001-production-contract.yml on the Production-Pipeline branch and its authorized development branches. This includes the v0.0.0.1 validator/planner, its tests, the production-job schemas, and the software-only CI workflow.
 
-It does not apply to creative material. All rights are reserved in original films, scripts for films, characters, concept art, Blender scenes, models, textures, audio, and other creative assets the project owns, unless separately labeled otherwise. Planning documents, authorization records, and other nonsoftware materials are not covered by this software license.
+It does not apply to creative material or grant rights in film job records, planning documents, authorization records or other nonsoftware materials. All rights are reserved in original films, scripts for films, characters, concept art, Blender scenes, models, textures, audio, and other creative assets the project owns, unless separately labeled otherwise.
 
 Third-party material, including BART, Blender, FFmpeg, external GitHub Actions, and any third-party assets, keeps its own license and notices. This file does not relicense those materials or the independent tool branches, or withdraw rights under an earlier license.
 
@@ -42,7 +42,7 @@ You may have "fair use" rights for the software under the law. These terms do no
 
 ## No Other Rights
 
-These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else.  These terms do not imply any other licenses.
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else. These terms do not imply any other licenses.
 
 ## Patent Defense
 
@@ -50,7 +50,7 @@ If you make any written claim that the software infringes or contributes to infr
 
 ## Violations
 
-The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice.  Otherwise, all your licenses end immediately.
+The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice. Otherwise, all your licenses end immediately.
 
 ## No Liability
 
@@ -62,7 +62,7 @@ The **licensor** is the individual or entity offering these terms, and the **sof
 
 **You** refers to the individual or entity agreeing to these terms.
 
-**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
+**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization. **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.
 
 **Your licenses** are all the licenses granted to you for the software under these terms.
 
