@@ -57,5 +57,10 @@ jobs:
         run: python -m unittest discover -s tests/rendering -p 'test_*.py' -v
       - name: Run preserved v0.0.0.1 production contract suite
         run: python -m unittest discover -s tests/production -p 'test_*.py' -v
+      - name: Parse every GitHub Actions workflow YAML file
+        shell: bash
+        run: |
+          set -euo pipefail
+          ruby -e 'require "yaml"; ARGV.each { |path| YAML.load_file(path, aliases: true); puts "YAML OK: #{path}" }' .github/workflows/*.yml
       - name: Compile rendering and production Python
         run: python -m compileall -q scripts/rendering tests/rendering scripts/production tests/production

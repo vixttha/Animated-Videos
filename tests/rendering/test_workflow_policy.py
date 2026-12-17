@@ -29,6 +29,12 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertNotRegex(workflow, r"(?m)^\s*path:.*\.png$")
         self.assertGreaterEqual(workflow.count("retention-days: 1"), 3)
 
+    def test_benchmark_has_a_separate_clean_runner_reproduction(self):
+        workflow = (ROOT / ".github/workflows/v002-render-benchmark.yml").read_text(encoding="utf-8")
+        self.assertIn("clean-reproduction:", workflow)
+        self.assertIn("reproduce_benchmark.py", workflow)
+        self.assertIn("verify_sources.py", workflow)
+
     def test_synthetic_integration_injects_one_bounded_worker_failure(self):
         workflow = (ROOT / ".github/workflows/v002-render-integration.yml").read_text(encoding="utf-8")
         self.assertIn("simulate_failure", workflow)
