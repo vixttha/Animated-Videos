@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -12,6 +13,14 @@ from scripts.rendering.render_chunk import parse_frames
 
 
 class AV0001AuthoringContractTests(unittest.TestCase):
+    def test_rendering_cli_scripts_import_when_executed_by_file_path(self):
+        for script in ("benchmark.py", "render_chunk.py"):
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts" / "rendering" / script), "--help"],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_scene_spec_covers_canonical_asset_identities(self):
         spec = build_scene_spec("preview")
         ids = {asset["asset_id"] for asset in spec["assets"]}

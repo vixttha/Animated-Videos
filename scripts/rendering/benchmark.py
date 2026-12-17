@@ -12,6 +12,12 @@ import tempfile
 import time
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.rendering.adaptive_planner import build_plan
+
 
 def _run(command: list[str]) -> str:
     return subprocess.run(command, check=True, capture_output=True, text=True).stdout
@@ -28,8 +34,6 @@ def _memory_total_mib() -> int | None:
 
 
 def run_benchmark(blender: str, output_root: Path, *, preview_frames: str = "1,36,72,84,96,144", final_frames: str = "72,84,96") -> dict:
-    from scripts.rendering.adaptive_planner import build_plan
-
     output_root = Path(output_root).resolve()
     output_root.mkdir(parents=True, exist_ok=True)
     report_path = output_root / "benchmark-report.json"
@@ -67,6 +71,7 @@ def run_benchmark(blender: str, output_root: Path, *, preview_frames: str = "1,3
                     "preview_frames_tested": measured["frame_count"],
                     "mean_frame_seconds": measured["mean_frame_seconds"],
                     "max_frame_seconds": measured["max_frame_seconds"],
+                    "frame_timings": frame_seconds,
                     "estimated_full_preview_seconds": round(statistics.mean(frame_seconds.values()) * 144, 3),
                     "adaptive_preview_plan": plan,
                     "engine_wall_seconds": round(time.monotonic() - engine_started, 3),
@@ -113,6 +118,7 @@ def run_benchmark(blender: str, output_root: Path, *, preview_frames: str = "1,3
                 "frames_tested": final_measured["frame_count"],
                 "mean_frame_seconds": final_measured["mean_frame_seconds"],
                 "max_frame_seconds": final_measured["max_frame_seconds"],
+                "frame_timings": final_seconds,
                 "estimated_full_final_seconds": round(statistics.mean(final_seconds.values()) * 144, 3),
                 "adaptive_plan": final_plan,
                 "wall_seconds": round(time.monotonic() - final_started, 3),
