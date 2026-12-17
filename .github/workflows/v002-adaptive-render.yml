@@ -153,17 +153,23 @@ jobs:
           assert_ciphertext_only(upload)
           PY
           python - "$RUNNER_TEMP/benchmark/benchmark-report.json" "$RUNNER_TEMP/scene-upload/render-plan.json" <<'PY'
-          import json, pathlib, sys
+          import json, os, pathlib, sys
           report = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          profile = os.environ["PROFILE"]
+          engine = os.environ["ENGINE"]
+          selected = next(item for item in report["preview_engine_results"] if item["engine"] == engine)
+          estimate = report["final_resolution_cpu_cycles_sample"]["estimated_full_final_seconds"] if profile == "final" else selected["estimated_full_preview_seconds"]
           pathlib.Path(sys.argv[2]).write_text(json.dumps({
               "schema_version": "1.0.0",
-              "profile": "${{ inputs.profile }}",
+              "profile": profile,
               "scene_spec_fingerprint_sha256": report["scene_spec_fingerprint_sha256"],
               "benchmark_status": report["status"],
-              "selected_engine": "${{ steps.plan.outputs.engine }}",
+              "selected_engine": engine,
               "selected_samples": 16,
-              "adaptive_estimate_seconds": report["final_resolution_cpu_cycles_sample"]["estimated_full_final_seconds"] if "${{ inputs.profile }}" == "final" else report["preview_engine_results"][1]["estimated_full_preview_seconds"],
+              "adaptive_estimate_seconds": estimate,
           }, indent=2, sort_keys=True) + "\n")
+          from scripts.rendering.secure_output import assert_ciphertext_only
+          assert_ciphertext_only(pathlib.Path(sys.argv[2]).parent)
           PY
       - name: Upload encrypted scene bundle and sanitized plan
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -260,6 +266,7 @@ jobs:
           RECIPIENT: ${{ needs.prepare.outputs.recipient }}
           WORKER_ID: ${{ matrix.worker_id }}
           FRAMES: ${{ matrix.frames }}
+          PROFILE: ${{ inputs.profile }}
           ENGINE: ${{ needs.prepare.outputs.engine }}
         run: |
           set -euo pipefail
