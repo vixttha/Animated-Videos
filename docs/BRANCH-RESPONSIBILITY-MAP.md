@@ -1,31 +1,39 @@
-# Branch Responsibility Map — 2026-12-16
+# Animolume Studio — Branch Responsibility Map
 
-All three newly established branches originate from main baseline `9335fdf77d64a466bb684d3ecc84234562f41ade`. Main itself remains unchanged.
+**Updated:** 2026-12-17  
+**Operating rule:** one agent, one active development branch, one sequential lane. No merge to main without explicit owner approval.
 
-| Branch | Responsibility | Pinned reference | Status |
-|---|---|---|---|
-| `main` | Curated public studio homepage | `9335fdf77d64a466bb684d3ecc84234562f41ade` | Unchanged |
-| `Production-Pipeline` | Technical engine and G1 evidence | G1 candidate `58a095633ae99b013c0e81da4207cf5c0a35278c`; acceptance docs `887660fb4f31823434a510f187f44db4b3819d15` | G1 accepted/frozen |
-| `Production-HQ` | Film identities, specifications, plans and histories | Initial `0469a99060f10aa64188b6cd677d04f06e04b2dd`; last-reconciled head `ff73d0e2f11c9ae104ad4061704b21cb5887839a` | Established |
-| `Asset-Library` | Reusable asset catalog, provenance and validation | Initial `e913829a45c4eb4f8a4203e9d35f0b705aa7d43a`; last-reconciled head `32d77598ba2a392b9294b55000104fee2a3aad27` | Framework established; zero assets |
-| `film/AV-0001-the-seedkeeper` | AV-0001 source and production records | `1dd87982222cd088be12aeb55af7058ae7e2b527` | Preproduction specification complete |
-| `BART` | Asset-engineering toolkit snapshot | `fae54ebc84eddf921277b92e5afb9b2305bc9f41` | Pinned reference |
-| `Provenistem` | Ideas and feature catalog | `c8f34df8de0146015ca4e2d12114ee520af3ed8c` | Independent |
-| `A.R.C.H` | Branch library and workspace coordination | `de643f484c94b7e13b46c1d293721ad4d0690214` | Independent |
-| `README-HQ` | Documentation design and history | `d33751a14af4c3eaf2f6f2558cd4d5b350490350` | Independent |
-| `readme-publication/v0.0.1` | Versioned README publication workspace | `c26bc544efebf0a4bc591b26cd76a92dcc267ccd` | Independent |
-Cross-branch head pins in this map and the Production-HQ register are immutable snapshots captured during the last reconciliation; they are not live branch refs. Query GitHub for current branch heads and refresh these snapshots only during deliberate reconciliation.
+## Permanent responsibilities
 
-## Dependency rules
+| Branch | Responsibility | Current state |
+|---|---|---|
+| main | Curated public studio identity and approved publication information | Unchanged at 9335fdf77d64a466bb684d3ecc84234562f41ade |
+| Production-Pipeline | Permanent production-engineering software, schemas, workflows, reusable pipeline contracts and evidence | V20 v0.0.0.1 integrated; head 631e2fb598fdab289948871a27a2e00594ac9256 |
+| Production-HQ | Film identities, canonical specifications, production plans and film histories | Established; head f128a36f9f0ac80fddc5bcfd45b6b0af12959e9f |
+| Asset-Library | Reusable asset identities, versioning, provenance, validation and promotion | Governance established; head 32d77598ba2a392b9294b55000104fee2a3aad27; zero accepted assets |
+| film/AV-0001-the-seedkeeper | The Seedkeeper's film-specific creative specification and future source assets | Nine canonical source documents pinned at source commit 5589a6a6e19e3818b6782d1f1538c43ff6eacaa7 |
+| development/v0.0.0.2 | Isolated V20 adaptive-rendering implementation and acceptance candidate | Active candidate; based on exact Production-Pipeline parent 631e2fb598fdab289948871a27a2e00594ac9256; not merged |
 
-- Film workspaces pin exact tool and asset revisions; no silent floating dependencies.
-- Production-HQ owns film metadata, not copies of film assets or the engine.
-- Asset-Library owns accepted asset records and exact source references, not duplicate working copies.
-- Production-Pipeline owns reusable technical capabilities, not the canonical film catalog.
-- BART, Provenistem, A.R.C.H and README-HQ retain independent responsibilities.
-- No branch in this map is merged into main by the roadmap.
+## Accepted production history
 
+- G1 accepted candidate: 58a095633ae99b013c0e81da4207cf5c0a35278c. G1 remains frozen.
+- V20 v0.0.0.1 was reviewed and merged through PR #5 into Production-Pipeline at merge commit 631e2fb598fdab289948871a27a2e00594ac9256.
+- V20 v0.0.0.2 is isolated on development/v0.0.0.2. Its target is Production-Pipeline, not main. It remains subject to exact-candidate review and separate owner approval.
+- No main merge, public release, external repository update or asset promotion has occurred in this milestone.
 
-## Reusable technique reference (external pinned source)
+## Rendering and rights boundary
 
-The Animated Videos README-HQ workspace preserves five project-specific combinations (57 distinct technique IDs each) under `workspace/v0.0.1/combinations/`. Their selection manifest pins the separate `vixttha/README-HQ` repository's `README-Technique-Library` branch, version `v0.1.11`, commit `792c4647fe7746206acf68627e82adaff1af7013`. This is a reference library, not a runtime dependency. The combinations are proposals and conditional techniques remain deferred until verified.
+The v0.0.0.2 branch contains the original Blender scene author, independent inspector, adaptive CPU planner, encrypted preview/recovery pipeline and final-profile benchmark. GitHub Actions is restricted to software development/testing: bounded 1920×1080 benchmark samples and a complete encrypted 640×360 preview acceptance workload. Full 1080p film production is disabled on GitHub-hosted Actions. The final film has not been rendered. AV-LAW-001 remains unresolved.
+
+## Dependency pins
+
+- Production-Pipeline baseline: 631e2fb598fdab289948871a27a2e00594ac9256.
+- G1 candidate: 58a095633ae99b013c0e81da4207cf5c0a35278c.
+- BART source snapshot: fae54ebc84eddf921277b92e5afb9b2305bc9f41.
+- Blender: 5.2.5, archive SHA-256 pinned in the render-job manifest.
+- FFmpeg: 9.1, LGPL-only/no-external-library build.
+- age: 1.4.0, pinned archive SHA-256 in the render-job manifest.
+
+## Change control
+
+Production-HQ owns film records; Asset-Library owns reusable asset governance; Production-Pipeline owns reusable production software; the AV-0001 film branch owns canonical film-specific source. Do not duplicate these responsibilities, silently rewrite historical pins, classify branches without authorization, or merge development work into main.
