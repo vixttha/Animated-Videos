@@ -71,16 +71,16 @@ Workflow run: [49985443206](https://github.com/vixttha/Animolume-Studio/actions/
 
 | Profile | Samples | Denoising | Sample count | Mean frame time | Estimated 144-frame time |
 |---|---:|---|---:|---:|---:|
-| 640×360 preview | 16 | Off | 6 | 3.3548 s | 483.091 s (8.05 min) |
-| 1920×1080 final benchmark | 16 | OpenImageDenoise on | 3 | 39.4224 s | 5,676.83 s (94.61 min) |
+| 640×360 preview | 16 | Off | 6 | 2.9386 s | 423.156 s (7.05 min) |
+| 1920×1080 final benchmark | 16 | OpenImageDenoise on | 3 | 41.8498 s | 6,026.371 s (100.44 min) |
 
 Eevee Next was attempted and was unavailable in the headless runner. Cycles CPU is the verified engine.
 
-The denoised 1080p sample PNGs were 1,139,443, 1,138,540 and 1,143,954 bytes. The conservative 144-frame estimate is 164,729,376 bytes (157.07 MiB), below the 460 MiB project budget. The size-aware planner assigns three workers with 48 frames each, estimating approximately 54.91 MB and 1,892.2 seconds per worker.
+The denoised 1080p sample PNGs were 1,129,728, 1,129,584 and 1,135,145 bytes. The conservative 144-frame estimate is 163,460,880 bytes (155.89 MiB), below the 460 MiB project budget. The size-aware planner assigns three workers with 48 frames each, estimating approximately 54.49 MB and 2,014.406 seconds per worker.
 
 The earlier non-denoised 1080p sample exceeded the project storage budget. Enabling denoising for the final benchmark profile reduced the estimated frame-set storage by about 70% while preserving 16 samples. The selected setting is fingerprinted and checked by the author, renderer and finalizer.
 
-The full 144-frame 640×360 preview finalizer smoke also passed on run 49985443206: all frames were validated, injected corruptions at frames 5, 72 and 144 were selectively recovered, the six-second MPEG-4 video fully decoded, and the encrypted output round-trip passed with zero plaintext creative uploads. The corrected candidate changes the preview output name from final.mp4.age to preview.mp4.age; that exact candidate is being rerun.
+The full 144-frame 640×360 preview finalizer smoke passed on run 49985443206: all frames were validated, injected corruptions at frames 5, 72 and 144 were selectively recovered, the six-second MPEG-4 video fully decoded, and encrypted output round-trip passed with zero plaintext creative uploads. The corrected preview.mp4.age candidate is being exercised in run 49988445181.
 
 These are sample-based estimates, not a completed final film or a runtime guarantee.
 
