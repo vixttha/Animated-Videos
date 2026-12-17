@@ -36,7 +36,7 @@ The first film specification is AV-0001, The Seedkeeper: six seconds, 144 frames
 - Verified engine: Blender 5.2.5 Cycles CPU; Eevee Next is unavailable in the headless runner.
 - Preview profile: 640×360, 16 samples, denoising off.
 - Final benchmark profile: 1920×1080, 16 samples, OpenImageDenoise on.
-- 1080p sample benchmark: three representative frames; conservative 144-frame storage estimate 157.07 MiB, within the 460 MiB project budget; adaptive estimate three workers.
+- 1080p sample benchmark: three representative frames; conservative 144-frame storage estimate 155.89 MiB, within the 460 MiB project budget; adaptive estimate three workers.
 - Preview acceptance: a full encrypted 144-frame preview, corruption recovery, FFmpeg assembly, full decode and fresh-runner reproduction are being verified.
 
 GitHub Actions is used only for first-party software development and acceptance testing. The manual workflow is preview-only. The 1080p profile is used for bounded benchmark samples; full final-film production is not enabled on GitHub-hosted Actions. See the owner authorization addendum.
