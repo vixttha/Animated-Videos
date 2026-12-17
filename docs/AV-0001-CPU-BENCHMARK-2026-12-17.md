@@ -10,7 +10,8 @@
 - Fresh-runner reproduction job: 154087388891 — passed
 - Full preview finalizer job: 154087388859 — in progress at record update
 - Sanitized benchmark report artifact: 17084804226
-- Sanitized preview finalizer report artifact: 17086208586 (clean-runner reproduction report)
+- Clean-runner reproduction report artifact: 17086208586
+- Corrected preview finalizer report: pending job 154087388859
 - Benchmark workflow candidate commit: 507fba61f0369ffc314e5d1309818eb8af6c155d
 - Scene specification fingerprint: 1c295a8b6a152aa4f01d6ce5785ecb35b98579c2f9990279b39b1010253522e5
 - Blender: 5.2.5 LTS
