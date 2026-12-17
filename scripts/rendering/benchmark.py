@@ -75,7 +75,18 @@ def run_benchmark(blender: str, output_root: Path, *, preview_frames: str = "1,3
                 ])
                 measured = json.loads(timing.read_text(encoding="utf-8"))
                 frame_seconds = {item["frame"]: item["seconds"] for item in measured["frames"]}
-                plan = build_plan(list(range(1, 145)), frame_seconds)
+                preview_sizes = {int(item["frame"]): int(item["size_bytes"]) for item in measured["frames"]}
+                max_preview_frame_bytes = max(preview_sizes.values())
+                conservative_preview_sizes = {frame: max_preview_frame_bytes for frame in range(1, 145)}
+                plan = build_plan(
+                    list(range(1, 145)), frame_seconds,
+                    max_runners=8, github_concurrency_limit=20,
+                    target_job_seconds=2400, job_timeout_seconds=19800,
+                    frame_size_samples=conservative_preview_sizes,
+                    max_chunk_bytes=240 * 1024 * 1024,
+                )
+                estimated_preview_artifact_bytes = max_preview_frame_bytes * 144
+                preview_storage_budget_passed = estimated_preview_artifact_bytes <= 460 * 1024 * 1024
                 records.append({
                     "engine": engine, "status": "available",
                     "preview_frames_tested": measured["frame_count"],
@@ -86,6 +97,8 @@ def run_benchmark(blender: str, output_root: Path, *, preview_frames: str = "1,3
                     "frame_sizes_bytes": {str(item["frame"]): item["size_bytes"] for item in measured["frames"]},
                     "perceptual_hashes": {str(frame): perceptual_hash_png(engine_dir / f"frame_{frame:04d}.png") for frame in preview_frame_numbers},
                     "estimated_full_preview_seconds": round(statistics.mean(frame_seconds.values()) * 144, 3),
+                    "estimated_artifact_bytes": estimated_preview_artifact_bytes,
+                    "storage_budget_passed": preview_storage_budget_passed,
                     "adaptive_preview_plan": plan,
                     "engine_wall_seconds": round(time.monotonic() - engine_started, 3),
                 })

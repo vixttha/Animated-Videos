@@ -72,6 +72,8 @@ class WorkflowPolicyTests(unittest.TestCase):
         self.assertIn("max_chunk_bytes=240 * 1024 * 1024", benchmark)
         self.assertIn("estimated_artifact_bytes = max_final_frame_bytes * 144", benchmark)
         self.assertIn("storage_budget_passed = estimated_artifact_bytes <= storage_budget_bytes", benchmark)
+        self.assertIn("estimated_preview_artifact_bytes = max_preview_frame_bytes * 144", benchmark)
+        self.assertIn("preview_storage_budget_passed", benchmark)
 
     def test_final_video_upload_precedes_intermediate_artifact_deletion(self):
         workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
