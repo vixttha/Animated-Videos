@@ -95,7 +95,7 @@ jobs:
         run: |
           set -euo pipefail
           python - "$RUNNER_TEMP/benchmark/benchmark-report.json" "$PROFILE" "$GITHUB_OUTPUT" <<'PY'
-          import json, math, sys
+          import json, sys
           from scripts.rendering.adaptive_planner import build_plan
           report = json.load(open(sys.argv[1], encoding="utf-8"))
           profile = sys.argv[2]
