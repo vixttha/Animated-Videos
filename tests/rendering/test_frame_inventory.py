@@ -75,6 +75,20 @@ class FrameInventoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fingerprint"):
             plan_recovery(inventory, [1, 2], **changed)
 
+    def test_rejects_unexpected_files_and_oversized_pngs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "unexpected.txt").write_text("not a frame")
+            with self.assertRaisesRegex(ValueError, "unexpected entries"):
+                scan_inventory(root, [1], job_fingerprint="j", scene_fingerprint="s", settings_fingerprint="t", profile="preview", expected_size=(8, 8))
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            path = root / "frame_0001.png"
+            path.write_bytes(b"\\x89PNG\\r\\n\\x1a\\n" + b"x" * (64 * 1024 * 1024))
+            with self.assertRaisesRegex(ValueError, "64 MiB"):
+                inspect_frame(path, 1, (8, 8))
+
     def test_corrupt_png_is_rejected(self):
         (self.frames / "frame_0003.png").write_bytes(png(8, 8)[:-4])
         with self.assertRaises(ValueError):
