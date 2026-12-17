@@ -55,6 +55,7 @@ def build_settings_fingerprint(
         "color_mode": "RGB",
         "bit_depth": 8,
         "color_management": "Standard",
+        "png_compression": 100,
         "blender_version": blender_version,
         "blender_archive_sha256": BLENDER_ARCHIVE_SHA256,
         "render_script_sha256": file_sha256(ROOT / "scripts" / "rendering" / "render_chunk.py"),

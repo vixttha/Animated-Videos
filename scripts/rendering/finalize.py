@@ -153,6 +153,8 @@ def finalize_production(
             raise ValueError("scene manifest lamp timing mismatch")
         if scene_manifest.get("render", {}).get("engine") != engine:
             raise ValueError("scene render engine mismatch")
+        if scene_manifest.get("render", {}).get("png_compression") != 100:
+            raise ValueError("scene PNG compression must use the verified lossless storage profile")
         if engine == "CYCLES" and scene_manifest.get("render", {}).get("samples") != samples:
             raise ValueError("scene render sample count mismatch")
         expected_asset_ids = {

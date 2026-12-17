@@ -69,6 +69,7 @@ def build_scene_spec(profile: str) -> dict[str, Any]:
         "render_defaults": {
             "engine": "CYCLES", "device": "CPU", "samples": 16,
             "denoising": False, "transparent": False, "color_management": "Standard",
+            "png_compression": 100,
         },
         "source_documents": [{"path": path, "blob_sha": sha} for path, sha in SOURCE_DOCUMENTS.items()],
         "rights": {"original_assets_only": True, "audio_required": False, "av_law_001": "unresolved"},
@@ -381,7 +382,7 @@ def build_scene(profile: str, output: Path, manifest_path: Path, engine: str = "
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
     scene.render.image_settings.color_depth = "8"
-    scene.render.image_settings.compression = 15
+    scene.render.image_settings.compression = spec["render_defaults"]["png_compression"]
     scene.render.film_transparent = False
     scene.view_settings.view_transform = "Standard"
     scene.view_settings.exposure = 0.0
@@ -407,7 +408,7 @@ def build_scene(profile: str, output: Path, manifest_path: Path, engine: str = "
         "object_names": sorted(obj.name for obj in scene.objects),
         "rig": {"root_fixed": True, "feet_fixed": True, "head_pivot": head_pivot.name, "lamp_shoulder": shoulder.name, "lamp_elbow": elbow.name},
         "animation": spec["animation"],
-        "render": {"engine": engine, "device": "CPU" if engine == "CYCLES" else "SOFTWARE_OR_DRIVER", "samples": samples if engine == "CYCLES" else None, "color_management": "Standard", "audio_required": False},
+        "render": {"engine": engine, "device": "CPU" if engine == "CYCLES" else "SOFTWARE_OR_DRIVER", "samples": samples if engine == "CYCLES" else None, "color_management": "Standard", "png_compression": spec["render_defaults"]["png_compression"], "audio_required": False},
         "source_documents": spec["source_documents"],
         "scene_spec_fingerprint_sha256": _canonical_hash(spec),
         "authoring_script_sha256": _file_sha256(Path(__file__)),
