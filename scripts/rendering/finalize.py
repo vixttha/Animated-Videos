@@ -17,6 +17,7 @@ from scripts.rendering.assemble_video import assemble_video
 from scripts.rendering.failure_recovery import build_resume_plan
 from scripts.rendering.frame_inventory import plan_recovery, scan_inventory
 from scripts.rendering.render_job_contract import DEFAULT_JOB, fingerprint, load_job, validate_job
+from scripts.rendering.render_fingerprints import build_scene_fingerprint, build_settings_fingerprint
 from scripts.rendering.secure_output import (
     SecureOutputError, assert_ciphertext_only, decrypt_file, encrypt_file,
     safe_extract_frame_archive, validate_identity,
@@ -126,24 +127,26 @@ def finalize_production(
         }
         if not expected_asset_ids.issubset(set(scene_manifest.get("asset_ids", []))):
             raise ValueError("scene manifest asset register is incomplete")
-        scene_fingerprint = fingerprint({
-            "scene_spec_fingerprint_sha256": scene_manifest.get("scene_spec_fingerprint_sha256"),
-            "scene_sha256": scene_manifest.get("scene_sha256"),
-        })
-        if not isinstance(scene_fingerprint, str) or len(scene_fingerprint) != 64:
-            raise ValueError("scene fingerprint is missing")
+        scene_fingerprint = build_scene_fingerprint(scene_manifest)
         expected_size = (640, 360) if profile == "preview" else (1920, 1080)
-        settings_fingerprint = fingerprint({
-            "profile": profile, "resolution": list(expected_size), "engine": engine,
-            "samples": samples if engine == "CYCLES" else None,
-            "frame_rate": 24, "frame_start": 1, "frame_end": 144,
-            "blender_version": scene_manifest.get("blender_version"),
-            "blender_archive_sha256": "6a93f1316ea794dec3027129fbc05f48b368184be25a8f993dd0301a6020a204",
-            "render_script_sha256": _sha256(Path(__file__).with_name("render_chunk.py")),
-            "png_decoder_script_sha256": _sha256(Path(__file__).parents[1] / "g1" / "png_to_ppm.py"),
-        })
+        settings_fingerprint = build_settings_fingerprint(
+            profile, engine, samples, scene_manifest.get("blender_version", ""),
+        )
 
         receipts = _load_worker_receipts(chunks_dir)
+        assigned_frames = []
+        for receipt in receipts.values():
+            if receipt.get("engine") != engine or receipt.get("profile") != profile:
+                raise ValueError("worker receipt render profile/engine mismatch")
+            if receipt.get("job_fingerprint") != job["job_fingerprint"]:
+                raise ValueError("worker receipt job fingerprint mismatch")
+            if receipt.get("scene_fingerprint_sha256") != scene_fingerprint:
+                raise ValueError("worker receipt scene fingerprint mismatch")
+            if receipt.get("settings_fingerprint_sha256") != settings_fingerprint:
+                raise ValueError("worker receipt settings fingerprint mismatch")
+            assigned_frames.extend(receipt["frames"])
+        if len(assigned_frames) != len(set(assigned_frames)):
+            raise ValueError("worker receipts assign a frame more than once")
         archive_receipts = []
         for worker_id, receipt in sorted(receipts.items()):
             archive = Path(chunks_dir) / f"chunk-{worker_id}.tar.age"

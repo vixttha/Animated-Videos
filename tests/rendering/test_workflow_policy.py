@@ -1,0 +1,41 @@
+from __future__ import annotations
+
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class WorkflowPolicyTests(unittest.TestCase):
+    def test_production_workflow_is_manual_only_and_standard_runner_only(self):
+        workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
+        self.assertRegex(workflow, r"workflow_dispatch:")
+        self.assertNotRegex(workflow, r"(?m)^\s*pull_request:")
+        self.assertNotRegex(workflow, r"self-hosted|gpu-larger|ubuntu-latest")
+        self.assertEqual(workflow.count("runs-on: ubuntu-24.04"), 3)
+        self.assertRegex(workflow, r"max-parallel: 8")
+        self.assertRegex(workflow, r"timeout-minutes: 330")
+        self.assertIn("ANIMO_OUTPUT_AGE_IDENTITY", workflow)
+        self.assertIn("assert_ciphertext_only", workflow)
+
+    def test_production_artifacts_are_encrypted_and_short_lived(self):
+        workflow = (ROOT / ".github/workflows/v002-adaptive-render.yml").read_text(encoding="utf-8")
+        self.assertIn("scene.blend.age", workflow)
+        self.assertIn("scene-manifest.json.age", workflow)
+        self.assertIn("chunk-${{ matrix.worker_id }}.tar.age", workflow)
+        self.assertIn("final.mp4.age", (ROOT / "scripts/rendering/finalize.py").read_text(encoding="utf-8"))
+        self.assertNotRegex(workflow, r"(?m)^\s*path:.*\.blend$")
+        self.assertNotRegex(workflow, r"(?m)^\s*path:.*\.png$")
+        self.assertGreaterEqual(workflow.count("retention-days: 1"), 3)
+
+    def test_synthetic_integration_injects_one_bounded_worker_failure(self):
+        workflow = (ROOT / ".github/workflows/v002-render-integration.yml").read_text(encoding="utf-8")
+        self.assertIn("simulate_failure", workflow)
+        self.assertIn("--fail-after 3", workflow)
+        self.assertIn("continue-on-error", workflow)
+        self.assertIn("clean_runner_reproduction", (ROOT / "scripts/rendering/integration_assemble.py").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
